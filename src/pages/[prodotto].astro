@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import NotifyForm from '../components/NotifyForm.astro';
+import waiting from '../assets/personaggio/personaggio-muro.jpg';
 
 // One page per file in src/content/prodotti/.
 export async function getStaticPaths() {
@@ -16,13 +18,26 @@ const inArrivo = p.data.status === 'in-arrivo';
 
 <BaseLayout title={p.data.seoTitle} description={p.data.description}>
   <section class="section">
-    <div class="container">
-      {inArrivo && <p class="badge">In arrivo</p>}
-      <h1>{p.data.title}</h1>
-      <p class="lead">{p.data.tagline}</p>
-      <div class="body">
-        <Content />
+    <div class="container intro">
+      <div>
+        {inArrivo && <p class="badge">In arrivo</p>}
+        <h1>{p.data.title}</h1>
+        <p class="lead">{p.data.tagline}</p>
+        <div class="body">
+          <Content />
+        </div>
       </div>
+      {inArrivo && (
+        <Image
+          src={waiting}
+          alt="Giuseppe Corso disegnato a matita, appoggiato al muro a braccia conserte, in attesa"
+          widths={[260, 520]}
+          sizes="(min-width: 48rem) 260px, 60vw"
+          loading="eager"
+          fetchpriority="high"
+          class="character"
+        />
+      )}
     </div>
   </section>
 
@@ -51,4 +66,7 @@ const inArrivo = p.data.status === 'in-arrivo';
     text-transform: uppercase;
   }
   .body { max-width: 40rem; }
+  .intro { display: grid; gap: 2.5rem; align-items: center; }
+  .character { justify-self: center; width: min(60vw, 260px); height: auto; mix-blend-mode: multiply; }
+  @media (min-width: 48rem) { .intro { grid-template-columns: 1fr auto; gap: 4rem; } }
 </style>

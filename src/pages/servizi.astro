@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Reviews from '../components/Reviews.astro';
-import character from '../assets/personaggio/personaggio-attrezzi.jpg';
+import character from '../assets/personaggio/personaggio-presenta.jpg';
 import { SITE, PRICE_NOTE, whatsappLink } from '../site';
 
 // Services with a fixed starting price: each one has its own landing page.
@@ -61,9 +61,9 @@ const jsonLd = {
       </div>
       <Image
         src={character}
-        alt="Giuseppe Corso disegnato a matita con un portatile aperto in mano"
-        widths={[340, 680]}
-        sizes="(min-width: 48rem) 340px, 70vw"
+        alt="Giuseppe Corso disegnato a matita che indica con la mano aperta i servizi"
+        widths={[380, 760]}
+        sizes="(min-width: 48rem) 380px, 80vw"
         loading="eager"
         fetchpriority="high"
         class="character"
@@ -133,7 +133,7 @@ const jsonLd = {
 <style>
   .intro-inner { display: grid; gap: 2.5rem; align-items: center; }
   .intro h1 { font-size: clamp(2.1rem, 4.3vw, 3.2rem); }
-  .character { justify-self: center; width: min(70vw, 340px); height: auto; mix-blend-mode: multiply; }
+  .character { justify-self: center; width: min(80vw, 380px); height: auto; mix-blend-mode: multiply; }
   @media (min-width: 48rem) {
     .intro-inner { grid-template-columns: 1fr auto; gap: 4rem; }
   }
