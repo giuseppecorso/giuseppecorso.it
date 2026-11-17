@@ -17,16 +17,16 @@ const jsonLd = {
 
 <LandingPage
   title="Sito web per B&B e case vacanze, online in 48 ore — Giuseppe Corso"
-  description="Sito web per B&B, case vacanze e affittacamere: responsive, con SEO inclusa, online in 48 ore dalla consegna di foto e testi. Da 490 €, preventivo gratuito."
+  description="Sito web per B&B, case vacanze e affittacamere: responsive, con SEO inclusa, online in 48 ore dalla consegna delle foto, testi inclusi se non li hai. Da 490 €, preventivo gratuito."
   jsonLd={jsonLd}
   eyebrow="Siti web per B&B e case vacanze"
   headline={['Il sito del tuo B&B,', 'online in 48 ore.']}
-  lead="Un sito professionale, responsive e ottimizzato SEO, con cui gli ospiti ti scrivono direttamente. Tu mi mandi foto, logo e testi; io lo metto online in due giorni."
+  lead="Un sito professionale, responsive e ottimizzato SEO, con cui gli ospiti ti scrivono direttamente. Tu mi mandi le foto; i testi, se non li hai, li scrivo io. In due giorni è online."
   points={[
     'Online in 48 ore dalla consegna del materiale',
     'Responsive: perfetto su telefono, tablet e computer',
     'SEO inclusa: ottimizzato per farsi trovare su Google',
-    'Non hai foto o testi pronti? Li preparo io',
+    'Testi facoltativi: se non li hai, li scrivo io',
   ]}
   plansTitle="Due formule, prezzo chiaro"
   plansNote="I prezzi sono di partenza: quello definitivo lo trovi nel preventivo, gratuito, prima di iniziare. Le 48 ore si contano da quando ho ricevuto tutto il materiale."
@@ -34,9 +34,10 @@ const jsonLd = {
     {
       name: 'Sito base',
       price: 'da 490 €',
-      note: 'Online in 48 ore. Il materiale lo fornisci tu.',
+      note: 'Online in 48 ore. Tu mandi le foto, i testi sono facoltativi.',
       items: [
-        'Mi mandi foto, logo e testi',
+        'Mi mandi le foto e, se ce l\'hai, il logo',
+        'Testi: se non li hai, li scrivo io dalle tue informazioni',
         'Tutte le sezioni che servono: alloggio, galleria, servizi, dove siamo, contatti',
         'Modulo con cui gli ospiti ti chiedono disponibilità',
         'Responsive e con ottimizzazione SEO di base',
@@ -45,11 +46,11 @@ const jsonLd = {
     {
       name: 'Sito completo',
       price: 'da 890 €',
-      note: 'Testi e immagini li preparo io.',
+      note: 'Più pagine, e le immagini le preparo io.',
       featured: true,
       items: [
         'Tutto quello che c\'è nel sito base',
-        'Testi scritti da me a partire dalle tue informazioni',
+        'Un testo dedicato per ogni pagina',
         'Immagini scelte e preparate, se non hai foto pronte',
         'Più pagine: una per ogni alloggio o servizio',
       ],
@@ -67,20 +68,20 @@ const jsonLd = {
   steps={[
     { title: 'Mi scrivi', text: 'Mi racconti la tua struttura dal modulo qui sotto: bastano due righe.' },
     { title: 'Ricevi il preventivo', text: 'Gratuito e senza impegno, con prezzo e tempi scritti.' },
-    { title: 'Mi mandi il materiale', text: 'Foto, logo e testi. Se non li hai, li preparo io con la formula completa.' },
+    { title: 'Mi mandi il materiale', text: 'Le foto e, se ce l\'hai, il logo. I testi sono facoltativi: se non li hai, li scrivo io.' },
     { title: 'Il sito va online', text: 'In 48 ore per il sito base. Lo guardi, mi dici cosa ritoccare e lo sistemo.' },
   ]}
   faq={[
-    { q: 'Davvero 48 ore?', a: 'Sì, per il sito base, contate da quando ho ricevuto foto, logo e testi. Se manca del materiale, o se lo preparo io, i tempi li trovi scritti nel preventivo.' },
-    { q: 'Non ho foto né testi: posso avere il sito lo stesso?', a: 'Sì. Con la formula completa scrivo i testi partendo dalle informazioni che mi dai e preparo le immagini.' },
+    { q: 'Davvero 48 ore?', a: 'Sì, per il sito base, contate da quando ho ricevuto le foto e le informazioni sulla struttura. Se mancano le foto, i tempi li trovi scritti nel preventivo.' },
+    { q: 'Non ho foto né testi: posso avere il sito lo stesso?', a: 'Sì. I testi li scrivo io già nel sito base, partendo dalle informazioni che mi dai. Se non hai foto, con la formula completa preparo io le immagini.' },
     { q: 'Gli ospiti possono contattarmi dal sito?', a: 'Sì: il sito ha un modulo con cui ti chiedono disponibilità e prezzo. Se ti serve altro, per esempio un calendario, scrivimelo e lo valuto nel preventivo.' },
     { q: 'Ho già un dominio o un sito vecchio. È un problema?', a: 'No. Dimmelo nella richiesta: nel preventivo trovi come procedere.' },
-    { q: 'Ti occupi anche della parte fiscale?', a: 'No, ma sto preparando Kit Host Italia, un template per tenere in ordine la parte fiscale di B&B e case vacanze: lo trovi nel menu del sito.' },
+    { q: 'Ti occupi anche della parte fiscale?', a: 'No, ma sto preparando Kit Host Italia, un template per tenere in ordine la parte fiscale di B&B e case vacanze: lo trovi nella pagina Servizi.' },
   ]}
   topic="sito"
   whatsappText="Ciao Giuseppe, vorrei un preventivo per il sito della mia struttura."
   formTitle="Raccontami la tua struttura"
-  formLead="Dimmi che tipo di struttura hai e se hai già foto e testi: ti rispondo con un preventivo."
+  formLead="Dimmi che tipo di struttura hai e se hai già le foto: ti rispondo con un preventivo."
 >
   <Image
     slot="media"

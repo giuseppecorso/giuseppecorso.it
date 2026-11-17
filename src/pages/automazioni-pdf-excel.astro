@@ -14,8 +14,8 @@ const register = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Automazioni da PDF a Excel',
-  serviceType: 'Automazione di attività d\'ufficio: estrazione dati da PDF, report Excel, macro VBA e script Python',
+  name: 'Estrazione dati da PDF e automazioni Excel',
+  serviceType: 'Automazione di attività d\'ufficio: estrazione dati da qualsiasi PDF verso Excel o CSV, macro VBA e script Python',
   provider: { '@type': 'Person', name: SITE.name, url: 'https://giuseppecorso.it/' },
   areaServed: 'IT',
   offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: 150, offerCount: 2 },
@@ -23,13 +23,14 @@ const jsonLd = {
 ---
 
 <LandingPage
-  title="Automazioni da PDF a Excel, macro VBA e Python — Giuseppe Corso"
-  description="Fatture, bolle, report in PDF copiati a mano in Excel? Li trasformo in un file Excel ordinato e controllato, in automatico. Prova gratuita sui tuoi file, automazioni da 150 €."
+  title="Estrazione dati da PDF a Excel, macro VBA e Python — Giuseppe Corso"
+  description="Fatture, bolle, estratti conto, moduli: estraggo in automatico i dati da qualsiasi PDF e li porto in Excel o CSV, ordinati e controllati. Prova gratuita sui tuoi file, da 150 €."
   jsonLd={jsonLd}
   eyebrow="Automazioni per l'ufficio"
   headline={['Dai PDF a Excel', 'in un clic.']}
-  lead="Fatture, bolle, estratti conto, report: se ogni mese copi a mano dati da PDF a Excel, costruisco lo strumento che lo fa al posto tuo. E controlla che i numeri tornino."
+  lead="Fatture, bolle, estratti conto, contratti, moduli, report: se copi a mano dati da un PDF, costruisco lo strumento che li estrae al posto tuo e li porta in Excel o in un file da importare dove ti serve. E controlla che i numeri tornino."
   points={[
+    'Qualsiasi PDF con dati da estrarre, non solo le fatture',
     'Prova gratuita: mandami tre file e ti dico se si può fare',
     'Controllo dei totali: gli errori vengono segnalati, mai corretti a caso',
     'Python o Excel/VBA: lo strumento gira sul tuo computer',
@@ -50,7 +51,7 @@ const jsonLd = {
     {
       name: 'Automazione semplice',
       price: 'da 150 €',
-      note: 'Un tipo di documento, un file Excel.',
+      note: 'Un tipo di documento, un file Excel o CSV.',
       featured: true,
       items: [
         'Legge tutti i PDF di una cartella',
@@ -66,6 +67,7 @@ const jsonLd = {
       items: [
         'Più tipi di documento o di fornitore',
         'Incrocio con altri file Excel o CSV',
+        'Dati pronti da importare nel tuo gestionale',
         'Macro VBA dentro i tuoi file di lavoro',
         'Report mensili pronti da inviare',
       ],
