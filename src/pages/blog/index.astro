@@ -37,14 +37,17 @@ const count = (c: string) => posts.filter((p) => p.data.category === c).length;
           class="character"
         />
       </div>
+      <div class="blog-layout">
       <!-- filters appear only with JavaScript; without it every article is listed -->
       <div class="filters" role="group" aria-label="Filtra gli articoli per categoria" data-filters hidden>
+        <p class="filters-title" aria-hidden="true">Categorie</p>
         <button type="button" aria-pressed="true" data-cat="">Tutti <span>{posts.length}</span></button>
         {CATEGORIES.map((c) => (
           <button type="button" aria-pressed="false" data-cat={c}>{c} <span>{count(c)}</span></button>
         ))}
       </div>
 
+      <div class="results">
       <div class="posts" data-posts data-page={PAGE}>
         {posts.map((p, i) => (
           <article class:list={['card card--link post-card', { featured: i === 0 }]} data-cat={p.data.category}>
@@ -60,6 +63,8 @@ const count = (c: string) => posts.filter((p) => p.data.category === c).length;
       </div>
       <p class="empty" data-empty hidden>Nessun articolo in questa categoria.</p>
       <p class="more-row"><button type="button" class="btn btn--ghost" data-more hidden>Mostra altri articoli</button></p>
+      </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -69,7 +74,10 @@ const count = (c: string) => posts.filter((p) => p.data.category === c).length;
   .intro h1 { font-size: clamp(2rem, 3.6vw, 2.75rem); max-width: 20em; }
   .character { justify-self: center; width: min(60vw, 260px); height: auto; mix-blend-mode: multiply; }
   @media (min-width: 48rem) { .intro { grid-template-columns: 1fr auto; gap: 4rem; } }
-  .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.5rem; }
+  .blog-layout { margin-top: 2.5rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .filters[hidden] { display: none; }
+  .filters-title { display: none; }
   .filters button {
     font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
     padding: .45rem 1rem; border-radius: 999px; border: 2px solid var(--accent);
@@ -80,7 +88,16 @@ const count = (c: string) => posts.filter((p) => p.data.category === c).length;
   .filters button:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
 
   .posts { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
-  @media (min-width: 48rem) { .posts { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 48rem) { .posts { grid-template-columns: repeat(2, 1fr); } }
+
+  /* wide screens: categories in a vertical column on the left */
+  @media (min-width: 64rem) {
+    .blog-layout { display: grid; grid-template-columns: 13rem 1fr; gap: 2.5rem; align-items: start; }
+    .filters { flex-direction: column; flex-wrap: nowrap; position: sticky; top: 1.5rem; }
+    .filters-title { display: block; margin: 0 0 .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .filters button { text-align: left; display: flex; justify-content: space-between; border-radius: 10px; }
+    .posts { margin-top: 0; }
+  }
   .post-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
   .post-card[hidden] { display: none; }
   .post-card :global(.thumb) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #faf7f2; border-bottom: 1px solid var(--line); }
