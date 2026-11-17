@@ -1,0 +1,88 @@
+---
+// About page, shared by /chi-sono/ and /en/about/.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import photo from '../assets/personaggio/personaggio-seduto.jpg';
+import { SITE } from '../site';
+import { UI, href, langOf } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+
+const c = {
+  it: {
+    title: 'Chi sono — Giuseppe Corso, ingegnere e sviluppatore',
+    description: 'Giuseppe Corso, ingegnere e sviluppatore web: siti WordPress e WooCommerce dal 2013, automazioni con Python ed Excel/VBA, applicazioni su misura con Java, Python e Angular.',
+    alt: 'Giuseppe Corso disegnato a matita, seduto su un muretto con le gambe penzoloni',
+    eyebrow: 'Chi sono',
+    lead: "Ingegnere con formazione informatica. Realizzo siti web, applicazioni e automazioni che eliminano il lavoro ripetitivo e rendono più efficiente l'attività di aziende e professionisti.",
+    pathTitle: 'Il mio percorso',
+    path: [
+      "Dal 2013 realizzo siti aziendali e negozi online con WordPress e WooCommerce, curando personalizzazioni in HTML, CSS e PHP e l'ottimizzazione per i motori di ricerca. Dal 2018 al 2022 ho gestito un e-commerce PrestaShop con cataloghi di migliaia di articoli: importazioni massive dai listini dei fornitori, automazioni per la vendita su eBay e analisi dei dati di ordini, clienti e resi.",
+      "Mi sono laureato in Ingegneria dell'Innovazione per le Imprese Digitali, con curriculum informatico, all'Università degli Studi di Palermo. Dal 2023 lavoro nel settore delle risorse umane, dove gestisco flussi di dati su presenze e contratti e automatizzo le attività ripetitive con Python ed Excel/VBA: estrazione di dati da Excel e PDF, caricamenti massivi, controlli di quadratura e report mensili.",
+      'Accanto al lavoro realizzo siti web, automazioni e applicazioni su misura con Java/Spring Boot, Python e Angular, per aziende e professionisti.',
+    ],
+    howTitle: 'Come lavoro',
+    how: "Parto dal problema, non dalla tecnologia. Sono esperto anche nella realizzazione di progetti AI-assisted, cioè sviluppati con il supporto dell'intelligenza artificiale.",
+  },
+  en: {
+    title: 'About — Giuseppe Corso, engineer and web developer',
+    description: 'Giuseppe Corso, engineer and web developer: WordPress and WooCommerce websites since 2013, automations with Python and Excel/VBA, custom applications with Java, Python and Angular.',
+    alt: 'Pencil drawing of Giuseppe Corso sitting on a low wall, legs dangling',
+    eyebrow: 'About',
+    lead: 'An engineer with a background in computer science. I build websites, applications and automations that remove repetitive work and make businesses and professionals more efficient.',
+    pathTitle: 'My background',
+    path: [
+      'I have been building business websites and online stores with WordPress and WooCommerce since 2013, handling HTML, CSS and PHP customization and search engine optimization. From 2018 to 2022 I ran a PrestaShop e-commerce store with catalogs of thousands of products: bulk imports from supplier price lists, eBay sales automations and analysis of order, customer and return data.',
+      'I hold a degree in Engineering for Digital Business Innovation (Ingegneria dell\'Innovazione per le Imprese Digitali), computer science track, from the University of Palermo. Since 2023 I have worked in human resources, where I manage attendance and contract data flows and automate repetitive tasks with Python and Excel/VBA: data extraction from Excel and PDF files, bulk uploads, reconciliation checks and monthly reports.',
+      'Alongside my job, I build websites, automations and custom applications with Java/Spring Boot, Python and Angular for businesses and professionals.',
+    ],
+    howTitle: 'How I work',
+    how: 'I start from the problem, not from the technology. I am also experienced in delivering AI-assisted projects, developed with the support of artificial intelligence.',
+  },
+}[lang];
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <section class="section">
+    <div class="container about">
+      <Image
+        src={photo}
+        alt={c.alt}
+        widths={[400, 800]}
+        sizes="(min-width: 56rem) 400px, 75vw"
+        loading="eager"
+        fetchpriority="high"
+        class="photo"
+      />
+      <div class="text">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1>Giuseppe Corso</h1>
+        <p class="lead">{c.lead}</p>
+
+        <h2>{c.pathTitle}</h2>
+        {c.path.map((p) => <p>{p}</p>)}
+
+        <h2>{c.howTitle}</h2>
+        <p>{c.how}</p>
+
+        <div class="btn-row">
+          <a class="btn btn--primary" href={href('/contatti/', lang)}>{UI[lang].nav.contact}</a>
+          <a class="btn btn--ghost" href={SITE.linkedin} rel="noopener">LinkedIn</a>
+          <a class="btn btn--ghost" href={SITE.github} rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about { display: grid; gap: 2.5rem; align-items: start; }
+  .photo { width: min(75vw, 400px); height: auto; justify-self: center; mix-blend-mode: multiply; margin-top: -2rem; }
+  @media (min-width: 56rem) {
+    .about { grid-template-columns: 400px 1fr; gap: 3.5rem; }
+    .photo { position: sticky; top: 2rem; }
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  h2 { font-size: 1.6rem; margin-top: 2.75rem; }
+  .text p { max-width: 38rem; }
+</style>

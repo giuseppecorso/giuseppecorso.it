@@ -1,0 +1,54 @@
+---
+// "Message sent" page, shared by /contatti/grazie/ and /en/contact/thanks/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href, langOf } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const c = {
+  it: {
+    title: 'Messaggio inviato — Giuseppe Corso',
+    description: 'Il tuo messaggio è stato inviato.',
+    eyebrow: 'Messaggio inviato',
+    h1: ['Grazie, messaggio', 'ricevuto'],
+    lead: "Riceverai una risposta all'indirizzo email che hai indicato. Se non la trovi, controlla anche la cartella della posta indesiderata.",
+    projects: 'Guarda i progetti',
+    home: 'Torna alla home',
+  },
+  en: {
+    title: 'Message sent — Giuseppe Corso',
+    description: 'Your message has been sent.',
+    eyebrow: 'Message sent',
+    h1: ['Thank you, message', 'received'],
+    lead: "You will get a reply at the email address you entered. If you can't find it, please check your spam folder too.",
+    projects: 'See the projects',
+    home: 'Back to the home page',
+  },
+}[lang];
+---
+
+<BaseLayout title={c.title} description={c.description} noindex cta={false}>
+  <section class="section">
+    <div class="container box">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.h1[0]} <span class="mark">{c.h1[1]}</span>.</h1>
+      <p class="lead">{c.lead}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={href('/progetti/', lang)}>{c.projects}</a>
+        <a class="btn btn--ghost" href={href('/', lang)}>{c.home}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // message delivered: forget the saved draft of the contact form
+  try {
+    sessionStorage.removeItem('contact-draft');
+  } catch {
+    // ignore
+  }
+</script>
+
+<style>
+  .box { max-width: 46rem; }
+</style>

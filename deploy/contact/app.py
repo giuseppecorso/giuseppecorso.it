@@ -26,6 +26,11 @@ MAIL_TO = os.environ.get("MAIL_TO", SMTP_USER)
 
 OK_URL = "/contatti/grazie/"
 ERROR_URL = "/contatti/errore/"
+# English version of the site: the form sends lang=en and gets English pages back.
+PAGES = {
+    "it": (OK_URL, ERROR_URL),
+    "en": ("/en/contact/thanks/", "/en/contact/error/"),
+}
 
 MAX_BODY = 20_000          # bytes
 MAX_PER_HOUR = 5           # messages per IP address
@@ -108,38 +113,44 @@ class Handler(BaseHTTPRequestHandler):
             length = 0
         if length <= 0 or length > MAX_BODY:
             log("rejected: body size")
-            return self.redirect(ERROR_URL)
+            # body not read: guess the language from the page the form was sent from
+            referer = self.headers.get("Referer", "")
+            return self.redirect(PAGES["en" if "/en/" in referer else "it"][1])
 
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"), keep_blank_values=True)
         field = lambda k: (form.get(k) or [""])[0].strip()
+        lang = field("lang") if field("lang") in PAGES else "it"
+        ok_url, error_url = PAGES[lang]
 
         # Honeypot: humans never see this field. Pretend success so bots learn nothing.
         if field("website"):
             log("dropped: honeypot")
-            return self.redirect(OK_URL)
+            return self.redirect(ok_url)
 
         name = one_line(field("name"), 100)
         email = one_line(field("email"), 254)
         topic = TOPICS.get(field("topic"), TOPICS["altro"])
+        if lang == "en":
+            topic += " (EN)"  # tells the owner to reply in English
         message = field("message")[:5000]
 
         if len(name) < 2 or not EMAIL_RE.match(email) or len(message) < 10 or field("consent") != "on":
             log("rejected: validation")
-            return self.redirect(ERROR_URL)
+            return self.redirect(error_url)
 
         ip = self.headers.get("X-Real-IP", self.client_address[0])
         if too_many(ip):
             log("rejected: rate limit")
-            return self.redirect(ERROR_URL)
+            return self.redirect(error_url)
 
         try:
             send(name, email, topic, message)
         except Exception as exc:  # SMTP down, wrong password, ...
             log(f"error: {type(exc).__name__}")
-            return self.redirect(ERROR_URL)
+            return self.redirect(error_url)
 
         log("sent")
-        self.redirect(OK_URL)
+        self.redirect(ok_url)
 
 
 if __name__ == "__main__":

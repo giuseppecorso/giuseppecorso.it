@@ -1,0 +1,207 @@
+---
+// Home page, shared by / and /en/: same layout, words from COPY.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Reviews from '../components/Reviews.astro';
+import { SITE } from '../site';
+import { href, langOf } from '../i18n';
+import character from '../assets/personaggio/personaggio-benvenuto.jpg';
+
+const lang = langOf(Astro.url.pathname);
+const link = (p: string) => href(p, lang);
+
+// three most relevant websites, shown as clickable tiles
+const works = (lang === 'en' ? await getCollection('clientsEn') : await getCollection('clienti'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const COPY = {
+  it: {
+    title: 'Giuseppe Corso — Sviluppatore web Java, Python e WordPress',
+    description: 'Ingegnere con formazione informatica: siti web, automazioni e applicazioni su misura con Java/Spring Boot, Python e Angular, WordPress e WooCommerce. Progetti, servizi e contatti.',
+    jobTitle: 'Sviluppatore web',
+    eyebrow: 'Giuseppe Corso · Sviluppatore web',
+    h1: ['Soluzioni digitali che ti fanno', 'risparmiare tempo'],
+    lead: "Sono Giuseppe, ingegnere con formazione informatica. Realizzo siti web, automazioni e applicazioni su misura che semplificano il lavoro di aziende e professionisti, seguendo ogni progetto dall'analisi alla messa online.",
+    points: [
+      'Applicazioni web su misura con Java/Spring Boot, Python e Angular',
+      'Siti e negozi online responsive e ottimizzati SEO con WordPress, WooCommerce e PrestaShop, dal 2013',
+    ],
+    auto: ['Automazioni che eliminano il lavoro ripetitivo: ', 'estrazione dati da PDF', ', cataloghi, listini, eBay'],
+    ctaServices: 'Scopri i servizi',
+    ctaProjects: 'Guarda i progetti',
+    alt: 'Giuseppe Corso disegnato a matita che saluta con la mano, con la polo verde',
+    doorsEyebrow: 'Tre strade',
+    doorsTitle: 'Scegli da dove iniziare',
+    doors: [
+      { title: 'Progetti', href: '/progetti/', text: 'Applicazioni progettate e messe in produzione: e-commerce full stack, analisi statistica, automazioni. Ognuna con demo e codice sorgente.', go: 'Vedi i progetti →' },
+      { title: 'Servizi', href: '/servizi/', text: 'Siti per B&B online in 48 ore, riparazione di siti WordPress, estrazione dati da PDF. Prezzi trasparenti e preventivo gratuito.', go: 'Scopri i servizi →' },
+      { title: 'Prodotti', href: '/kit-host-italia/', strong: 'Kit Host Italia', text: 'un template per tenere in ordine la parte fiscale di B&B, case vacanze e strutture ricettive. In arrivo.', go: 'Fatti avvisare quando esce →' },
+    ],
+    worksEyebrow: 'Lavori',
+    worksTitle: ['Siti realizzati, già', 'online'],
+    worksAll: 'Vedi tutti i lavori',
+  },
+  en: {
+    title: 'Giuseppe Corso — Web developer: Java, Python and WordPress',
+    description: 'Engineer with a computer science background: websites, automations and custom applications with Java/Spring Boot, Python, Angular, WordPress and WooCommerce. Projects, services and contact.',
+    jobTitle: 'Web developer',
+    eyebrow: 'Giuseppe Corso · Web developer',
+    h1: ['Digital solutions that', 'save you time'],
+    lead: "I'm Giuseppe, an engineer with a background in computer science. I build websites, automations and custom applications that make work simpler for businesses and professionals, and I follow every project from analysis to launch.",
+    points: [
+      'Custom web applications with Java/Spring Boot, Python and Angular',
+      'Responsive, SEO-optimized websites and online stores with WordPress, WooCommerce and PrestaShop, since 2013',
+    ],
+    auto: ['Automations that remove repetitive work: ', 'PDF data extraction', ', product catalogs, price lists, eBay'],
+    ctaServices: 'Explore the services',
+    ctaProjects: 'See the projects',
+    alt: 'Pencil drawing of Giuseppe Corso waving, wearing a green polo shirt',
+    doorsEyebrow: 'Three ways in',
+    doorsTitle: 'Choose where to start',
+    doors: [
+      { title: 'Projects', href: '/progetti/', text: 'Applications designed and running in production: a full-stack e-commerce, statistical analysis, automations. Each one with a demo and source code.', go: 'See the projects →' },
+      { title: 'Services', href: '/servizi/', text: 'B&B websites live in 48 hours, WordPress website repair, PDF data extraction. Transparent pricing and a free quote.', go: 'Explore the services →' },
+      { title: 'About', href: '/chi-sono/', text: 'An engineer with a computer science background, building websites since 2013 and automating data workflows with Python and Excel/VBA.', go: 'Read more →' },
+    ],
+    worksEyebrow: 'Work',
+    worksTitle: ['Websites built and', 'live'],
+    worksAll: 'See all work',
+  },
+}[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: 'https://giuseppecorso.it/',
+  email: `mailto:${SITE.email}`,
+  jobTitle: COPY.jobTitle,
+  knowsAbout: ['Java', 'Spring Boot', 'Python', 'Angular', 'SQL', 'WordPress', 'WooCommerce', 'PrestaShop', 'Excel VBA'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Università degli Studi di Palermo' },
+  sameAs: [SITE.github, SITE.linkedin, SITE.fiverr],
+};
+---
+
+<BaseLayout title={COPY.title} description={COPY.description} jsonLd={jsonLd}>
+  <section class="section hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">{COPY.eyebrow}</p>
+        <h1>{COPY.h1[0]} <span class="mark">{COPY.h1[1]}</span>.</h1>
+        <p class="lead">{COPY.lead}</p>
+        <ul class="checklist">
+          {COPY.points.map((x) => <li>{x}</li>)}
+          <li>{COPY.auto[0]}<a href={link('/automazioni-pdf-excel/')}>{COPY.auto[1]}</a>{COPY.auto[2]}</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={link('/servizi/')}>{COPY.ctaServices}</a>
+          <a class="btn btn--ghost" href={link('/progetti/')}>{COPY.ctaProjects}</a>
+        </div>
+      </div>
+      <Image
+        src={character}
+        alt={COPY.alt}
+        widths={[360, 720]}
+        sizes="(min-width: 48rem) 360px, 70vw"
+        loading="eager"
+        fetchpriority="high"
+        class="character"
+      />
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="ingressi">
+    <div class="container">
+      <p class="eyebrow">{COPY.doorsEyebrow}</p>
+      <h2 id="ingressi">{COPY.doorsTitle}</h2>
+      <div class="grid grid--3 doors">
+        {COPY.doors.map((d, i) => (
+          <article class="card card--link">
+            <p class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+            <h3><a class="stretch" href={d.href.startsWith('/kit-host') ? d.href : link(d.href)}>{d.title}</a></h3>
+            <p>{'strong' in d && d.strong && <><strong>{d.strong}</strong>: </>}{d.text}</p>
+            <p class="go" aria-hidden="true">{d.go}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lavori">
+    <div class="container">
+      <div class="works-head">
+        <div>
+          <p class="eyebrow">{COPY.worksEyebrow}</p>
+          <h2 id="lavori">{COPY.worksTitle[0]} <span class="mark">{COPY.worksTitle[1]}</span></h2>
+        </div>
+        <a class="btn btn--ghost" href={link('/progetti/#clienti')}>{COPY.worksAll}</a>
+      </div>
+      <div class="grid grid--3 works">
+        {
+          works.map((w) => (
+            <article class="card card--link work">
+              <Image
+                src={w.data.screenshot}
+                alt={w.data.screenshotAlt}
+                widths={[400, 800]}
+                sizes="(min-width: 48rem) 320px, 92vw"
+                loading="lazy"
+                class="shot"
+              />
+              <div class="work-body">
+                <h3><a class="stretch" href={link('/progetti/#clienti')}>{w.data.title}</a></h3>
+                <p>{w.data.business}</p>
+                <ul class="tags">{w.data.tech.slice(0, 3).map((t) => <li>{t}</li>)}</ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Reviews />
+
+  {lang === 'it' && (
+    <section class="section band band--sun" aria-labelledby="kit">
+      <div class="container kit">
+        <div>
+          <p class="eyebrow">In arrivo</p>
+          <h2 id="kit">Kit Host Italia</h2>
+          <p class="lead">
+            Un template per aiutare chi gestisce B&B, case vacanze e strutture ricettive a tenere in ordine la
+            parte fiscale.
+          </p>
+        </div>
+        <a class="btn btn--solid" href="/kit-host-italia/">Fatti avvisare quando esce</a>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .hero { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .hero-inner { display: grid; gap: 2.5rem; align-items: center; }
+  .hero h1 { font-size: clamp(2.1rem, 4.3vw, 3.2rem); max-width: 17em; }
+  .character { justify-self: center; width: min(70vw, 360px); height: auto; mix-blend-mode: multiply; }
+  @media (min-width: 48rem) {
+    .hero-inner { grid-template-columns: 1fr auto; gap: 3rem; }
+  }
+  .doors { margin-top: 2rem; }
+  .num { font-family: var(--font-display); font-size: 1rem; color: var(--accent); margin: 0 0 1.25rem; letter-spacing: .08em; }
+  .go { margin: 0; }
+
+  .works-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; margin-bottom: 2rem; }
+  .works-head h2 { margin: 0; }
+  .work { padding: 0; overflow: hidden; }
+  .work :global(.shot) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+  .work-body { padding: 1.25rem 1.5rem 1.5rem; }
+  .work-body p { margin: 0 0 .9rem; color: var(--muted); }
+
+  .kit { display: grid; gap: 1.5rem; align-items: center; }
+  .kit h2 { margin-bottom: .5rem; }
+  .kit .lead { margin: 0; }
+  @media (min-width: 56rem) { .kit { grid-template-columns: 1fr auto; gap: 3rem; } }
+</style>

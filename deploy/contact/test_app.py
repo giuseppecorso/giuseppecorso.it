@@ -101,6 +101,15 @@ class ContactTest(unittest.TestCase):
         finally:
             app.send = original
 
+    def test_english_form_gets_english_pages(self):
+        self.assertEqual(self.post({**VALID, "lang": "en"}), (303, "/en/contact/thanks/"))
+        self.assertEqual(sent[0][2], "Un sito web nuovo (EN)")
+        self.assertEqual(self.post({**VALID, "lang": "en", "consent": ""})[1], "/en/contact/error/")
+
+    def test_unknown_lang_falls_back_to_italian(self):
+        self.assertEqual(self.post({**VALID, "lang": "fr"}), (303, app.OK_URL))
+        self.assertEqual(sent[0][2], "Un sito web nuovo")
+
     def test_other_paths_are_404(self):
         self.assertEqual(self.post(VALID, path="/other")[0], 404)
 

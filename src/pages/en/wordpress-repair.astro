@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import LandingPage from '../../components/LandingPage.astro';
+import '../../styles/landing-repair.css';
+import character from '../../assets/personaggio/personaggio-attrezzi.jpg';
+import { SITE } from '../../site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'WordPress and WooCommerce website repair',
+  serviceType: 'Website support and repair',
+  provider: { '@type': 'Person', name: SITE.name, url: 'https://giuseppecorso.it/en/' },
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: 49, offerCount: 2 },
+};
+---
+
+<LandingPage
+  title="WordPress and WooCommerce website repair, from €49 — Giuseppe Corso"
+  description="Is your WordPress website or WooCommerce store not working? I find the cause and fix it: errors, slow pages, plugin conflicts. Free diagnosis and quote, fixes from €49."
+  jsonLd={jsonLd}
+  eyebrow="WordPress website repair"
+  headline={['Is your WordPress website broken?', "I'll get it working again."]}
+  lead="Errors after an update, slow pages, a store that no longer receives orders: I find the cause and fix it. I have been working with WordPress since 2013."
+  points={[
+    'Free diagnosis and quote',
+    'Fixes from €49',
+    'Support for WooCommerce and PrestaShop too',
+  ]}
+  plansTitle="Clear costs, before any work begins"
+  plansNote="I analyze the problem and tell you what needs to be done and what it costs. If the problem cannot be solved, you know before spending anything."
+  plans={[
+    {
+      name: 'Single fix',
+      price: 'from €49',
+      note: 'For a well-defined problem.',
+      featured: true,
+      items: [
+        'Errors or pages that will not load',
+        'Layout broken after an update',
+        'Conflicts between plugins or with the theme',
+        'Forms or buttons that do not work',
+      ],
+    },
+    {
+      name: 'Custom work',
+      price: 'on quote',
+      note: 'For more complex jobs.',
+      items: [
+        'Speed optimization',
+        'WooCommerce store: cart, payments, shipping',
+        'PrestaShop catalogs: imports and data fixes',
+        'Technical SEO: speed, crawl errors, structured data',
+        'Making the website work properly on smartphones',
+      ],
+    },
+  ]}
+  includedTitle="My method"
+  included={[
+    { title: 'I fix the cause', text: "I don't stop at the symptom: I find where the problem comes from, so it doesn't come back with the next update." },
+    { title: 'Backup first', text: 'Before any work I take a backup, so the website can be restored at any time.' },
+    { title: 'A clear report', text: 'When the job is done, I explain in plain language what was wrong and what I changed.' },
+  ]}
+  steps={[
+    { title: 'Describe the problem', text: 'In the form at the bottom of the page, tell me what happens, since when, and the website address.' },
+    { title: 'Diagnosis and quote', text: 'Free and with no obligation: what needs to be done, the cost and the timeline.' },
+    { title: 'The fix', text: 'I work with the access you provide, after taking a backup.' },
+    { title: 'Final check', text: 'You check that everything works as expected. If something needs a touch-up, I take care of it.' },
+  ]}
+  faq={[
+    { q: 'How long does a fix take?', a: 'It depends on the problem: the timeline is stated in the quote. Fiverr reviews mention fast delivery.' },
+    { q: 'What access do you need?', a: 'Administrator access to the website and, for some problems, access to the hosting. I use them only for the job: afterwards you can change the passwords.' },
+    { q: 'Do you work on websites built by others?', a: 'Yes, I work on any WordPress website, whoever built it.' },
+    { q: 'Can I hire you through Fiverr?', a: 'Yes. If you prefer the quote and payment to be handled by the platform, you will find the link to my Fiverr profile at the bottom of the page.' },
+  ]}
+  topic="riparazione"
+  whatsappText="Hi Giuseppe, I have a problem with my WordPress website."
+  formTitle="Describe your website problem"
+  formLead="Tell me what is happening and the website address: you will receive a free diagnosis and quote."
+>
+  <Image
+    slot="media"
+    src={character}
+    alt="Pencil drawing of Giuseppe Corso holding an open laptop"
+    widths={[340, 680]}
+    sizes="(min-width: 56rem) 340px, 70vw"
+    loading="eager"
+    fetchpriority="high"
+    class="repair-character"
+  />
+</LandingPage>

@@ -1,34 +1,37 @@
 ---
 // Real reviews copied verbatim from the Fiverr gig page (read on 16/11/2026).
 // Never edit the quotes and never add reviews that are not on Fiverr.
+// The quotes stay in their original language on both versions of the site.
 import { SITE } from '../site';
+import { UI, langOf } from '../i18n';
 
-const average = '4,8';
+const r = UI[langOf(Astro.url.pathname)].reviews;
+const average = r.average;
 const reviews = [
   {
     user: 'fiv_francesco',
-    country: 'Italia',
+    country: 'IT',
     stars: 5,
     text: 'Persona super consigliata, competente e disponibile. Ha risolto problemi che altri non erano riusciti a risolvere. Consegna tempestiva e massima proattività. Ancora una volta consigliato!',
     lang: 'it',
   },
   {
     user: 'marcrocks284',
-    country: 'Spagna',
+    country: 'ES',
     stars: 5,
     text: 'Very happy with the outcome, extremely fast and efficient. Excellent work!',
     lang: 'en',
   },
   {
     user: 'albionthyka',
-    country: 'Italia',
+    country: 'IT',
     stars: 4,
     text: 'Sono soddisfatto, spero di continuare una collaborazione proficua per entrambi. Consegna rapida, il sito ha ripreso di funzionare, Ottimo.',
     lang: 'it',
   },
   {
     user: 'adceland',
-    country: 'Messico',
+    country: 'MX',
     stars: 5,
     text: 'Grazie Giuseppe a presto!',
     lang: 'it',
@@ -40,31 +43,31 @@ const reviews = [
   <div class="container">
     <div class="reviews-head">
       <div>
-        <p class="eyebrow">Recensioni</p>
-        <h2 id="recensioni">Cosa dicono i clienti</h2>
+        <p class="eyebrow">{r.eyebrow}</p>
+        <h2 id="recensioni">{r.title}</h2>
       </div>
       <p class="score">
         <span class="big" aria-hidden="true">{average}</span>
         <span>
           <span class="stars" aria-hidden="true">★★★★★</span><br />
-          <span class="visually-hidden">Voto medio {average} su 5. </span>{reviews.length} recensioni su Fiverr
+          <span class="visually-hidden">{r.averageLabel(average)}</span>{r.count(reviews.length)}
         </span>
       </p>
     </div>
     <ul class="grid grid--2 list">
       {
-        reviews.map((r) => (
+        reviews.map((x) => (
           <li class="card review">
-            <p class="stars" aria-label={`${r.stars} stelle su 5`}>
-              {'★'.repeat(r.stars)}<span class="off">{'★'.repeat(5 - r.stars)}</span>
+            <p class="stars" aria-label={r.stars(x.stars)}>
+              {'★'.repeat(x.stars)}<span class="off">{'★'.repeat(5 - x.stars)}</span>
             </p>
-            <blockquote lang={r.lang}>{r.text}</blockquote>
-            <p class="who"><strong>{r.user}</strong> · {r.country}</p>
+            <blockquote lang={x.lang}>{x.text}</blockquote>
+            <p class="who"><strong>{x.user}</strong> · {r.countries[x.country]}</p>
           </li>
         ))
       }
     </ul>
-    <p class="source"><a href={SITE.fiverr} rel="noopener">Leggi le recensioni originali su Fiverr →</a></p>
+    <p class="source"><a href={SITE.fiverr} rel="noopener">{r.source}</a></p>
   </div>
 </section>
 
@@ -82,5 +85,4 @@ const reviews = [
   .who { margin: auto 0 0; color: var(--muted); font-size: .95rem; }
   .source { margin: 1.75rem 0 0; }
   .source a { color: #fff; font-weight: 500; }
-  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

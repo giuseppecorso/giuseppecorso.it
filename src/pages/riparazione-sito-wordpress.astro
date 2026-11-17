@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import LandingPage from '../components/LandingPage.astro';
+import '../styles/landing-repair.css';
 import character from '../assets/personaggio/personaggio-attrezzi.jpg';
 import { SITE } from '../site';
 
@@ -90,6 +91,3 @@ const jsonLd = {
   />
 </LandingPage>
 
-<style is:global>
-  .repair-character { width: min(70vw, 340px); height: auto; margin: 0 auto; mix-blend-mode: multiply; }
-</style>

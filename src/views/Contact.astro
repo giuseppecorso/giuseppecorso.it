@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { SITE, whatsappLink } from '../site';
+import { UI, langOf } from '../i18n';
+
+// Contact page, shared by /contatti/ and /en/contact/.
+const lang = langOf(Astro.url.pathname);
+const c = {
+  it: {
+    title: 'Contatti — Giuseppe Corso, sviluppatore web',
+    description: "Contatta Giuseppe Corso per un nuovo sito web, la riparazione di un sito WordPress, un'automazione o una proposta di lavoro: modulo, email, WhatsApp, LinkedIn e Fiverr.",
+    eyebrow: 'Contatti',
+    h1: ['Parliamo del', 'tuo progetto'],
+    lead: "Un nuovo sito, un intervento su un sito esistente, un'automazione o una proposta di lavoro: descrivi la tua esigenza e riceverai una risposta personale, con tempi e costi.",
+    points: ['Preventivo gratuito e senza impegno', 'Risposta personale, senza intermediari', 'Nessuna newsletter: la tua email serve solo per risponderti'],
+    formTitle: 'Invia una richiesta',
+    otherEyebrow: 'Oppure',
+    otherTitle: 'Altri canali di contatto',
+    copy: 'Copia indirizzo',
+    copied: 'Indirizzo copiato.',
+    mail: 'Apri il programma di posta',
+    whatsappTitle: 'WhatsApp e telefono',
+    whatsappText: `Per una domanda rapida, scrivimi su WhatsApp o chiamami al ${SITE.phone}.`,
+    linkedin: 'Per recruiter e aziende: percorso professionale e messaggi diretti.',
+    github: 'Il codice sorgente dei miei progetti pubblici.',
+    fiverr: 'Per incarichi con preventivo e pagamento gestiti dalla piattaforma.',
+    profile: 'Vai al profilo →',
+  },
+  en: {
+    title: 'Contact — Giuseppe Corso, web developer',
+    description: 'Contact Giuseppe Corso about a new website, a WordPress repair, an automation or a job offer: contact form, email, WhatsApp, LinkedIn and Fiverr.',
+    eyebrow: 'Contact',
+    h1: ["Let's talk about", 'your project'],
+    lead: 'A new website, work on an existing one, an automation or a job offer: describe what you need and you will get a personal reply with timeline and cost.',
+    points: ['Free, no-obligation quote', 'A personal reply, no middlemen', 'No newsletters: your email is used only to reply to you'],
+    formTitle: 'Send a request',
+    otherEyebrow: 'Or',
+    otherTitle: 'Other ways to reach me',
+    copy: 'Copy address',
+    copied: 'Address copied.',
+    mail: 'Open your email app',
+    whatsappTitle: 'WhatsApp and phone',
+    whatsappText: `For a quick question, message me on WhatsApp or call me on ${SITE.phone}.`,
+    linkedin: 'For recruiters and companies: professional background and direct messages.',
+    github: 'Source code of my public projects.',
+    fiverr: 'For jobs with quote and payment handled by the platform.',
+    profile: 'Go to the profile →',
+  },
+}[lang];
+const t = UI[lang];
+---
+
+<BaseLayout title={c.title} description={c.description} cta={false}>
+  <section class="section">
+    <div class="container layout">
+      <div>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1>{c.h1[0]} <span class="mark">{c.h1[1]}</span>.</h1>
+        <p class="lead">{c.lead}</p>
+        <ul class="checklist">{c.points.map((x) => <li>{x}</li>)}</ul>
+      </div>
+
+      <div class="card form-card">
+        <h2>{c.formTitle}</h2>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="altri">
+    <div class="container">
+      <p class="eyebrow">{c.otherEyebrow}</p>
+      <h2 id="altri">{c.otherTitle}</h2>
+      <div class="grid grid--2 channels">
+        <article class="card">
+          <h3>Email</h3>
+          <p class="address">{SITE.email}</p>
+          <div class="email-actions">
+            <button type="button" class="btn btn--solid btn--small" data-copy={SITE.email} data-done={c.copied} hidden>{c.copy}</button>
+            <a class="btn btn--ghost btn--small" href={`mailto:${SITE.email}`}>{c.mail}</a>
+            <span class="copied" role="status" aria-live="polite"></span>
+          </div>
+        </article>
+        <article class="card card--link">
+          <h3><a class="stretch" href={whatsappLink(t.whatsapp.text)} rel="noopener">{c.whatsappTitle}</a></h3>
+          <p>{c.whatsappText}</p>
+          <p class="go" aria-hidden="true">{t.whatsapp.label} →</p>
+        </article>
+        <article class="card card--link">
+          <h3><a class="stretch" href={SITE.linkedin} rel="noopener">LinkedIn</a></h3>
+          <p>{c.linkedin}</p>
+          <p class="go" aria-hidden="true">{c.profile}</p>
+        </article>
+        <article class="card card--link">
+          <h3><a class="stretch" href={SITE.github} rel="noopener">GitHub</a></h3>
+          <p>{c.github}</p>
+          <p class="go" aria-hidden="true">{c.profile}</p>
+        </article>
+        <article class="card card--link">
+          <h3><a class="stretch" href={SITE.fiverr} rel="noopener">Fiverr</a></h3>
+          <p>{c.fiverr}</p>
+          <p class="go" aria-hidden="true">{c.profile}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Progressive enhancement: the copy button only appears when the Clipboard API exists.
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector<HTMLElement>('.copied');
+  if (button && status && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      status.textContent = button.dataset.done ?? '';
+    });
+  }
+</script>
+
+<style>
+  .layout { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 56rem) { .layout { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }
+  .form-card { border-top: 4px solid var(--accent); box-shadow: 0 10px 30px rgba(35, 38, 43, .08); }
+  .form-card h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
+  .channels { margin-top: 2rem; }
+  .channels p { margin: 0 0 .9rem; }
+  .channels .go { margin: 0; }
+  .address { font-family: var(--font-display); font-size: 1.35rem; overflow-wrap: anywhere; user-select: all; }
+  .email-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .email-actions .btn { font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; }
+  .copied { color: var(--muted); font-size: .9rem; }
+</style>

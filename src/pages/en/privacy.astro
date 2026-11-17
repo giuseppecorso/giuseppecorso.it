@@ -1,0 +1,87 @@
+---
+// English version of /privacy/: same content, translated.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../site';
+---
+
+<BaseLayout
+  title="Privacy policy — Giuseppe Corso"
+  description="What data giuseppecorso.it collects, why, for how long and how to ask for it to be deleted. No profiling cookies."
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>Privacy policy</h1>
+      <p>Last updated: November 16, 2026.</p>
+
+      <h2>Who processes the data</h2>
+      <p>
+        The data controller is Giuseppe Corso. For any request about your data, write to
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <h2>Contact form</h2>
+      <ul>
+        <li><strong>Data collected:</strong> name, email address, type of request and message text.</li>
+        <li><strong>Why:</strong> to reply to your request and, if you ask for one, to prepare a quote.</li>
+        <li><strong>Legal basis:</strong> your consent, given by ticking the box in the form, and pre-contractual steps taken at your request.</li>
+        <li><strong>How long:</strong> for the time needed to handle the request and any working relationship that follows; the message is then deleted.</li>
+      </ul>
+      <p>
+        The form is handled by a small program installed on a server administered directly by the data controller:
+        the message is forwarded to the mailbox of the giuseppecorso.it domain and is neither stored on the server nor
+        shared with anyone else. To limit spam, the program keeps the IP address the message was sent from in memory for
+        one hour, without recording it.
+      </p>
+
+      <h2>"Notify me" form</h2>
+      <ul>
+        <li><strong>Data collected:</strong> your email address.</li>
+        <li><strong>Why:</strong> to let you know when the product you chose becomes available.</li>
+        <li><strong>Legal basis:</strong> your consent, given by ticking the box in the form and confirming through the link you receive by email. Without confirmation the subscription is not active.</li>
+        <li><strong>How long:</strong> until the notice is sent, or until you unsubscribe.</li>
+        <li><strong>How to unsubscribe:</strong> with the link in every email, or by writing to {SITE.email}.</li>
+      </ul>
+      <p>
+        The list is managed with listmonk, software installed on a server administered directly by the data controller:
+        your address is not passed on to email marketing services or anyone else. Emails are sent through the mail service
+        of the giuseppecorso.it domain.
+      </p>
+
+      <h2>Browsing the site</h2>
+      <p>
+        This site does not use profiling cookies and does not set third-party cookies. For technical and security reasons
+        the web server records standard access data (IP address, date and time, requested page, browser type), which is
+        not used to identify you.
+      </p>
+
+      <h2>Visit statistics</h2>
+      <p>
+        To know how many people visit the site and which pages they read, I use Umami, statistics software installed on a
+        server administered directly by the data controller. Umami uses no cookies, stores nothing on your device, does not
+        follow you across other sites and does not record your IP address: it only collects aggregate data (page visited,
+        referring site, device and browser type, country). The data is not shared with anyone. If you have enabled the
+        "Do Not Track" option in your browser, your visit is not counted.
+      </p>
+
+      <h2>External links</h2>
+      <p>
+        The site links to external services (GitHub, LinkedIn, Fiverr, client websites). When you follow those links, the
+        privacy policies of those services apply.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask at any time to access, correct or delete your data or to restrict its use, and you can withdraw your
+        consent, by writing to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You also have the right to lodge a
+        complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali,
+        garanteprivacy.it).
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 44rem; }
+  .prose h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+  .prose li { margin-bottom: .4rem; }
+</style>

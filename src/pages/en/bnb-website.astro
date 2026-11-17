@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import LandingPage from '../../components/LandingPage.astro';
+import '../../styles/landing-bnb.css';
+import example from '../../assets/clienti/sunset-erice-beach.png';
+import { SITE } from '../../site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Website for B&Bs and holiday rentals',
+  serviceType: 'Website design for hospitality businesses',
+  provider: { '@type': 'Person', name: SITE.name, url: 'https://giuseppecorso.it/en/' },
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: 490, offerCount: 2 },
+};
+---
+
+<LandingPage
+  title="Website for B&Bs and holiday rentals, live in 48 hours — Giuseppe Corso"
+  description="Websites for B&Bs, holiday rentals and guesthouses: responsive, SEO included, live within 48 hours of receiving your photos, copywriting included. From €490, free quote."
+  jsonLd={jsonLd}
+  eyebrow="Websites for B&Bs and holiday rentals"
+  headline={['Your B&B website,', 'live in 48 hours.']}
+  lead="A professional, responsive, SEO-optimized website, with the option of adding a direct booking system. Everything I need to build it is listed"
+  leadLink={{ href: '#cosa-mi-serve', text: 'in the dedicated section' }}
+  points={[
+    'Live within 48 hours of receiving the materials',
+    'Responsive: adapts to smartphones, tablets and computers',
+    'SEO included: optimized for Google search',
+    'Copywriting included, if your texts are not ready',
+  ]}
+  plansTitle="Two packages, clear pricing"
+  plansNote="Prices shown are starting prices: the final amount is stated in the free quote, before any work begins. The 48 hours start once the essential materials have been received."
+  plans={[
+    {
+      name: 'Basic website',
+      price: 'from €490',
+      note: 'Live within 48 hours of receiving your photos.',
+      items: [
+        'Photos and logo provided by you',
+        'Copywriting based on the information about your property',
+        'All the essential sections: accommodation, gallery, services, location and contact',
+        'Inquiry form for guests to check availability',
+        'Responsive, with basic SEO optimization',
+      ],
+    },
+    {
+      name: 'Complete website',
+      price: 'from €890',
+      note: 'More pages, with images prepared by me.',
+      featured: true,
+      items: [
+        'Everything included in the basic website',
+        'Dedicated copy for every page',
+        'Image selection and preparation, if you have no photos',
+        'A dedicated page for each unit or service',
+      ],
+    },
+  ]}
+  includedTitle="A website that works for you"
+  included={[
+    { title: 'Responsive', text: 'Many guests search on their phones: the site is designed for small screens first and adapts to tablets and computers.' },
+    { title: 'Fast', text: 'Lightweight pages that load quickly, even on slow connections.' },
+    { title: 'SEO included', text: 'Titles, descriptions and structured data for every page, a sitemap and Google Search Console setup: the foundations for being found.' },
+    { title: 'Direct inquiries', text: 'Guest inquiries come straight to you, with no middlemen and no booking-platform commissions.' },
+    { title: 'Secure', text: 'HTTPS secure connection, as visitors and search engines expect.' },
+    { title: 'One point of contact', text: 'You deal directly with the person building your website, from first contact to delivery.' },
+  ]}
+  steps={[
+    { title: 'Request', text: 'Describe your property in the form at the bottom of the page: a few details are enough.' },
+    { title: 'Quote', text: 'Free and with no obligation, with price and timeline in writing.' },
+    { title: 'Materials', text: 'Photos and, if available, your logo. For the copy, the essential information about your property is enough: writing is included.' },
+    { title: 'Launch', text: 'The basic website is live in 48 hours. You review it and I apply the agreed changes.' },
+  ]}
+  faq={[
+    { q: 'Is the website really live in 48 hours?', a: 'Yes, for the basic website: the 48 hours start once I have received your photos and the information about your property. For the complete website, the timeline is stated in the quote.' },
+    { q: 'I have no photos or texts: can I still get a website?', a: 'Yes. Copywriting is already included in the basic website, based on the information you provide. If you have no photos, the complete package includes selecting and preparing the images.' },
+    { q: 'Can guests book directly on the website?', a: 'Every website includes an availability inquiry form. On request, I integrate a direct booking system with an availability calendar: the best solution and its cost are stated in the quote.' },
+    { q: 'I already have a domain or an old website: is that a problem?', a: 'No. Mention it in your request: the quote explains how we move to the new website.' },
+    { q: 'Do you work with properties outside Italy?', a: 'Yes. I work remotely, by email, WhatsApp and phone, with accommodation businesses wherever they are.' },
+  ]}
+  topic="sito"
+  whatsappText="Hi Giuseppe, I'd like a quote for my property's website."
+  formTitle="Tell me about your property"
+  formLead="Tell me what type of property you run and whether you already have photos: you will receive a free quote."
+>
+  <Image
+    slot="media"
+    src={example}
+    alt="Example: home page of a holiday home website with an aerial view of the sea"
+    widths={[480, 960]}
+    sizes="(min-width: 56rem) 480px, 92vw"
+    loading="eager"
+    fetchpriority="high"
+    class="hero-shot"
+  />
+
+  <section slot="intro" id="cosa-mi-serve" class="section section--soft" aria-labelledby="requisiti">
+    <div class="container">
+      <p class="eyebrow">What I need</p>
+      <h2 id="requisiti">The materials for your website</h2>
+      <p class="lead">The 48 hours start once the essential materials have been received.</p>
+      <div class="grid grid--2 requirements">
+        <div class="card card--top">
+          <h3>Essential</h3>
+          <ul class="checklist">
+            <li>Photos of the property: rooms, bathrooms, common areas and outdoor spaces, ideally in high resolution</li>
+            <li>Name and type of property (B&B, holiday rental, guesthouse)</li>
+            <li>Address and directions</li>
+            <li>List of units, with the number of guests, beds and amenities for each</li>
+            <li>Services offered: breakfast, parking, Wi-Fi, air conditioning and similar</li>
+            <li>Contact details to show guests: email, phone, WhatsApp</li>
+            <li>Registration or license number required by local regulations (for example, the CIN code in Italy)</li>
+          </ul>
+        </div>
+        <div class="card card--top">
+          <h3>Optional</h3>
+          <ul class="checklist">
+            <li>Logo</li>
+            <li>Descriptive texts: otherwise I write them, based on the information you provide</li>
+            <li>A domain you already own, or the name you would like</li>
+            <li>Links to your Booking, Airbnb, Google and social media profiles</li>
+            <li>Check-in and check-out times and house rules</li>
+            <li>For direct booking: any booking system or channel manager you already use</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section slot="example" class="section section--soft" aria-labelledby="esempio">
+    <div class="container example">
+      <div>
+        <p class="eyebrow">Recent work</p>
+        <h2 id="esempio">Sunset Erice Beach</h2>
+        <p class="lead">Holiday home. Website built from scratch, with a presentation of the apartment, a photo gallery and a quote request form.</p>
+        <div class="btn-row">
+          <a class="btn btn--solid" href="https://sunsetericebeach.it/" rel="noopener">Visit the website</a>
+          <a class="btn btn--ghost" href="/en/projects/#clienti">More websites</a>
+        </div>
+      </div>
+      <Image src={example} alt="" widths={[520, 1040]} sizes="(min-width: 56rem) 520px, 92vw" loading="lazy" class="example-shot" />
+    </div>
+  </section>
+</LandingPage>

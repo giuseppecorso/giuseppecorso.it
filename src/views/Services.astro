@@ -1,0 +1,184 @@
+---
+// Services page, shared by /servizi/ and /en/services/.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Reviews from '../components/Reviews.astro';
+import character from '../assets/personaggio/personaggio-presenta.jpg';
+import { SITE, whatsappLink } from '../site';
+import { UI, href, langOf, tel } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const t = UI[lang];
+const link = (p: string) => href(p, lang);
+
+const c = {
+  it: {
+    title: 'Servizi e prodotti — siti web, riparazioni WordPress, automazioni | Giuseppe Corso',
+    description: 'Siti per B&B da 490 €, riparazioni WordPress da 49 €, estrazione dati da PDF a Excel da 150 €. E poi WooCommerce, PrestaShop, applicazioni web su misura. Preventivo gratuito.',
+    catalog: 'Servizi di Giuseppe Corso',
+    eyebrow: 'Servizi e prodotti',
+    h1: ['Servizi concreti,', 'prezzi chiari'],
+    lead: 'Siti web, negozi online, riparazioni e automazioni per aziende, professionisti e strutture ricettive. Esperienza con WordPress dal 2013, sviluppo su misura in Java e Python, preventivo gratuito per ogni richiesta.',
+    whatsapp: 'Ciao Giuseppe, ti scrivo dalla pagina dei servizi.',
+    alt: 'Giuseppe Corso disegnato a matita che indica con la mano aperta i servizi',
+    services: [
+      { href: '/sito-web-bb/', title: 'Sito web per B&B e case vacanze', price: 'da 490 €', text: 'Responsive e ottimizzato SEO, online in 48 ore dalla ricezione delle fotografie. Redazione dei testi inclusa.' },
+      { href: '/riparazione-sito-wordpress/', title: 'Riparazione siti WordPress', price: 'da 49 €', text: 'Errori, lentezza, conflitti tra plugin: diagnosi e preventivo gratuiti prima di ogni intervento.' },
+      { href: '/automazioni-pdf-excel/', title: 'Estrazione dati da PDF', price: 'da 150 €', text: 'Fatture, bolle, moduli e report: i dati vengono estratti in automatico e verificati in Excel. Prova gratuita sui tuoi documenti.' },
+    ],
+    pricedEyebrow: 'Con prezzo chiaro',
+    pricedTitle: 'Tre servizi pronti da chiedere',
+    go: "Scopri l'offerta →",
+    quoteEyebrow: 'Su preventivo',
+    quoteTitle: 'Altri servizi offerti',
+    others: [
+      { title: 'WordPress e WooCommerce', text: 'Siti e negozi online responsive e ottimizzati SEO, personalizzazioni di temi e plugin in HTML, CSS e PHP.' },
+      { title: 'PrestaShop', text: 'Negozi nuovi e cataloghi con migliaia di articoli: importazioni ed esportazioni da listini, automazioni per la vendita su eBay, pulizia dei dati.' },
+    ],
+    apps: { title: 'Applicazioni web su misura', text: 'Gestionali e strumenti interni sviluppati con Java/Spring Boot, Python e Angular, dalla progettazione alla messa in produzione.', link: 'Guarda i progetti' },
+    fiverr: ['Preferisci un incarico con pagamento gestito da una piattaforma? Gli stessi servizi sono disponibili', 'sul mio profilo Fiverr'],
+  },
+  en: {
+    title: 'Services — websites, WordPress repair, PDF automation | Giuseppe Corso',
+    description: 'B&B websites from €490, WordPress repair from €49, PDF-to-Excel data extraction from €150. Plus WooCommerce, PrestaShop and custom web applications. Free quote.',
+    catalog: 'Services by Giuseppe Corso',
+    eyebrow: 'Services',
+    h1: ['Practical services,', 'clear prices'],
+    lead: 'Websites, online stores, repairs and automations for businesses, professionals and hospitality providers. Working with WordPress since 2013, custom development in Java and Python, and a free quote for every request.',
+    whatsapp: "Hi Giuseppe, I'm writing from your services page.",
+    alt: 'Pencil drawing of Giuseppe Corso pointing to the services with an open hand',
+    services: [
+      { href: '/sito-web-bb/', title: 'Websites for B&Bs and holiday rentals', price: 'from €490', text: 'Responsive and SEO-optimized, live within 48 hours of receiving your photos. Copywriting included.' },
+      { href: '/riparazione-sito-wordpress/', title: 'WordPress website repair', price: 'from €49', text: 'Errors, slow pages, plugin conflicts: free diagnosis and quote before any work begins.' },
+      { href: '/automazioni-pdf-excel/', title: 'PDF data extraction', price: 'from €150', text: 'Invoices, delivery notes, forms and reports: the data is extracted automatically and checked in Excel. Free trial on your own documents.' },
+    ],
+    pricedEyebrow: 'Clear starting prices',
+    pricedTitle: 'Three services, ready to order',
+    go: 'See the offer →',
+    quoteEyebrow: 'On quote',
+    quoteTitle: 'More services',
+    others: [
+      { title: 'WordPress and WooCommerce', text: 'Responsive, SEO-optimized websites and online stores; theme and plugin customization in HTML, CSS and PHP.' },
+      { title: 'PrestaShop', text: 'New stores and catalogs with thousands of products: imports and exports from supplier price lists, eBay sales automations, data cleanup.' },
+    ],
+    apps: { title: 'Custom web applications', text: 'Management tools and internal applications built with Java/Spring Boot, Python and Angular, from design to production.', link: 'See the projects' },
+    fiverr: ['Prefer a job with payment handled by a platform? The same services are available', 'on my Fiverr profile'],
+  },
+}[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: c.catalog,
+  url: new URL(link('/servizi/'), 'https://giuseppecorso.it').href,
+  itemListElement: c.services.map((s) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: s.title, url: new URL(link(s.href), 'https://giuseppecorso.it').href },
+  })),
+};
+---
+
+<BaseLayout title={c.title} description={c.description} jsonLd={jsonLd}>
+  <section class="section intro">
+    <div class="container intro-inner">
+      <div>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1>{c.h1[0]} <span class="mark">{c.h1[1]}</span></h1>
+        <p class="lead">{c.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={link('/contatti/')}>{t.landing.quote}</a>
+          <a class="btn btn--whatsapp" href={whatsappLink(c.whatsapp)} rel="noopener">{t.whatsapp.label}</a>
+        </div>
+        <p class="phone-line">{t.landing.phoneLead} <a href={tel}>{t.landing.callMe} {SITE.phone}</a></p>
+      </div>
+      <Image
+        src={character}
+        alt={c.alt}
+        widths={[380, 760]}
+        sizes="(min-width: 48rem) 380px, 80vw"
+        loading="eager"
+        fetchpriority="high"
+        class="character"
+      />
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="prezzo-chiaro">
+    <div class="container">
+      <p class="eyebrow">{c.pricedEyebrow}</p>
+      <h2 id="prezzo-chiaro">{c.pricedTitle}</h2>
+      <div class="grid grid--3 services">
+        {c.services.map((s) => (
+          <div class="card card--link card--top service">
+            <h3><a class="stretch" href={link(s.href)}>{s.title}</a></h3>
+            <p class="price">{s.price}</p>
+            <p>{s.text}</p>
+            <p class="go" aria-hidden="true">{c.go}</p>
+          </div>
+        ))}
+      </div>
+      <p class="note">{t.priceNote}</p>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="preventivo">
+    <div class="container">
+      <p class="eyebrow">{c.quoteEyebrow}</p>
+      <h2 id="preventivo">{c.quoteTitle}</h2>
+      <div class="grid grid--3 services">
+        {c.others.map((o) => (
+          <div class="card">
+            <h3>{o.title}</h3>
+            <p>{o.text}</p>
+          </div>
+        ))}
+        <div class="card">
+          <h3>{c.apps.title}</h3>
+          <p>{c.apps.text} <a href={link('/progetti/')}>{c.apps.link}</a>.</p>
+        </div>
+      </div>
+      <p class="fiverr">{c.fiverr[0]} <a href={SITE.fiverr} rel="noopener">{c.fiverr[1]}</a>.</p>
+    </div>
+  </section>
+
+  {lang === 'it' && (
+    <section class="section band band--sun" aria-labelledby="prodotti">
+      <div class="container kit">
+        <div>
+          <p class="eyebrow">Prodotti · in arrivo</p>
+          <h2 id="prodotti">Kit Host Italia</h2>
+          <p class="lead">
+            Un template per aiutare chi gestisce B&B, case vacanze e strutture ricettive a tenere in ordine la
+            parte fiscale.
+          </p>
+        </div>
+        <a class="btn btn--solid" href="/kit-host-italia/">Fatti avvisare quando esce</a>
+      </div>
+    </section>
+  )}
+
+  <Reviews />
+</BaseLayout>
+
+<style>
+  .intro-inner { display: grid; gap: 2.5rem; align-items: center; }
+  .intro h1 { font-size: clamp(2.1rem, 4.3vw, 3.2rem); }
+  .character { justify-self: center; width: min(80vw, 380px); height: auto; mix-blend-mode: multiply; }
+  @media (min-width: 48rem) {
+    .intro-inner { grid-template-columns: 1fr auto; gap: 4rem; }
+  }
+  .phone-line { margin: 1rem 0 0; color: var(--muted); }
+  .btn--whatsapp { background: #1f7a4a; border-color: #1f7a4a; color: #fff; }
+  .btn--whatsapp:hover { background: #17603a; border-color: #17603a; color: #fff; }
+
+  .services { margin-top: 2rem; }
+  .service .price { font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; margin: .25rem 0 .75rem; color: var(--accent-dark); }
+  .service .go { margin: 0; }
+  .note { margin: 1.5rem 0 0; color: #e9f5f3; }
+  .fiverr { margin: 1.75rem 0 0; max-width: 46rem; }
+
+  .kit { display: grid; gap: 1.5rem; align-items: center; }
+  .kit h2 { margin-bottom: .5rem; }
+  .kit .lead { margin: 0; }
+  @media (min-width: 56rem) { .kit { grid-template-columns: 1fr auto; gap: 3rem; } }
+</style>

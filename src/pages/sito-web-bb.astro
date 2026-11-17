@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import LandingPage from '../components/LandingPage.astro';
+import '../styles/landing-bnb.css';
 import example from '../assets/clienti/sunset-erice-beach.png';
 import { SITE } from '../site';
 
@@ -144,11 +145,3 @@ const jsonLd = {
   </section>
 </LandingPage>
 
-<style is:global>
-  .hero-shot, .example-shot { width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(35, 38, 43, .18); }
-  .hero-shot { transform: rotate(1.5deg); }
-  .requirements { margin-top: 2rem; }
-  .requirements .checklist { margin: 0; }
-  .example { display: grid; gap: 2.5rem; align-items: center; }
-  @media (min-width: 56rem) { .example { grid-template-columns: 1fr 1fr; gap: 4rem; } }
-</style>

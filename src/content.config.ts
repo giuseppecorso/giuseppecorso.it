@@ -1,39 +1,50 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const link = z.object({ label: z.string(), url: z.string() });
 
 // Software projects: one Markdown file each. Body = "what I built".
+// Italian files in src/content/progetti, English ones (same file names) in src/content/en/progetti.
+const projectSchema = z.object({
+  title: z.string(),
+  order: z.number(),
+  summary: z.string(),
+  problem: z.string(),
+  tech: z.array(z.string()),
+  links: z.array(link).default([]),
+  note: z.string().optional(),
+});
 const progetti = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/progetti' }),
-  schema: z.object({
-    title: z.string(),
-    order: z.number(),
-    summary: z.string(),
-    problem: z.string(),
-    tech: z.array(z.string()),
-    links: z.array(link).default([]),
-    note: z.string().optional(),
-  }),
+  schema: projectSchema,
+});
+const projectsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/en/progetti' }),
+  schema: projectSchema,
 });
 
 // Websites I built (clients' and my own): shown after software projects.
+const clientSchema = ({ image }: SchemaContext) =>
+  z.object({
+    title: z.string(),
+    order: z.number(),
+    business: z.string(),
+    work: z.string(),
+    tech: z.array(z.string()),
+    screenshot: image(),
+    screenshotAlt: z.string(),
+    url: z.string().optional(),
+    // optional link to the full technical card on the same page
+    detailUrl: z.string().optional(),
+  });
 const clienti = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/clienti' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      order: z.number(),
-      business: z.string(),
-      work: z.string(),
-      tech: z.array(z.string()),
-      screenshot: image(),
-      screenshotAlt: z.string(),
-      url: z.string().optional(),
-      // optional link to the full technical card on the same page
-      detailUrl: z.string().optional(),
-    }),
+  schema: clientSchema,
+});
+const clientsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/en/clienti' }),
+  schema: clientSchema,
 });
 
 // Products: one Markdown file = one sales page at /<file-name>/.
@@ -50,4 +61,4 @@ const prodotti = defineCollection({
   }),
 });
 
-export const collections = { progetti, clienti, prodotti };
+export const collections = { progetti, projectsEn, clienti, clientsEn, prodotti };

@@ -1,30 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import View from '../../views/Thanks.astro';
 ---
 
-<BaseLayout title="Messaggio inviato — Giuseppe Corso" description="Il tuo messaggio è stato inviato." noindex cta={false}>
-  <section class="section">
-    <div class="container box">
-      <p class="eyebrow">Messaggio inviato</p>
-      <h1>Grazie, messaggio <span class="mark">ricevuto</span>.</h1>
-      <p class="lead">Riceverai una risposta all'indirizzo email che hai indicato. Se non la trovi, controlla anche la cartella della posta indesiderata.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/progetti/">Guarda i progetti</a>
-        <a class="btn btn--ghost" href="/">Torna alla home</a>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
-
-<script>
-  // message delivered: forget the saved draft of the contact form
-  try {
-    sessionStorage.removeItem('contact-draft');
-  } catch {
-    // ignore
-  }
-</script>
-
-<style>
-  .box { max-width: 46rem; }
-</style>
+<View />

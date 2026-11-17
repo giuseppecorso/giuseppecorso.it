@@ -1,61 +1,58 @@
 ---
 // Contact form: plain HTML POST to the small endpoint on the VPS (deploy/contact),
 // which emails the message. Works without JavaScript.
+import { UI, href, langOf } from '../i18n';
+
 interface Props {
   /** pre-selected request type: sito | riparazione | lavoro | altro */
   topic?: 'sito' | 'riparazione' | 'automazione' | 'lavoro' | 'altro';
   submitLabel?: string;
 }
-const { topic = 'altro', submitLabel = 'Invia il messaggio' } = Astro.props;
-const topics = [
-  ['sito', 'Un nuovo sito web'],
-  ['riparazione', 'Un intervento su un sito esistente'],
-  ['automazione', "Un'automazione (PDF, Excel, dati)"],
-  ['lavoro', 'Una proposta di lavoro'],
-  ['altro', 'Altro'],
-];
+const lang = langOf(Astro.url.pathname);
+const f = UI[lang].form;
+const { topic = 'altro', submitLabel = f.submit } = Astro.props;
+const topics = Object.entries(f.topics);
 ---
 
 <form class="contact-form" method="post" action="/api/contact" id="modulo">
+  <!-- tells the endpoint which thank-you / error page to show -->
+  <input type="hidden" name="lang" value={lang} />
   <!-- honeypot: must stay empty, bots fill it -->
   <div class="hp" aria-hidden="true">
-    <label for="cf-website">Lascia vuoto questo campo</label>
+    <label for="cf-website">{f.honeypot}</label>
     <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="two">
     <div class="field">
-      <label for="cf-name">Nome</label>
+      <label for="cf-name">{f.name}</label>
       <input id="cf-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" />
     </div>
     <div class="field">
-      <label for="cf-email">Email</label>
-      <input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="nome@esempio.it" />
+      <label for="cf-email">{f.email}</label>
+      <input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder={f.emailPlaceholder} />
     </div>
   </div>
 
   <div class="field">
-    <label for="cf-topic">Di cosa hai bisogno?</label>
+    <label for="cf-topic">{f.topic}</label>
     <select id="cf-topic" name="topic">
       {topics.map(([value, label]) => <option value={value} selected={value === topic}>{label}</option>)}
     </select>
   </div>
 
   <div class="field">
-    <label for="cf-message">Messaggio</label>
-    <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="5000" placeholder="Descrivi brevemente la tua esigenza"></textarea>
+    <label for="cf-message">{f.message}</label>
+    <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="5000" placeholder={f.messagePlaceholder}></textarea>
   </div>
 
   <label class="consent">
     <input type="checkbox" name="consent" required />
-    <span>
-      Acconsento all'uso dei miei dati per ricevere una risposta.
-      Ho letto l'<a href="/privacy/">informativa sulla privacy</a>.
-    </span>
+    <span>{f.consent}<a href={href('/privacy/', lang)}>{f.privacyLink}</a>.</span>
   </label>
 
   <button class="btn btn--primary" type="submit">{submitLabel}</button>
-  <p class="hint">Riceverai risposta via email. Nessuna newsletter, nessun dato ceduto a terzi.</p>
+  <p class="hint">{f.hint}</p>
 </form>
 
 <script>

@@ -5,6 +5,7 @@ import '@fontsource-variable/fraunces/wght.css';
 import '../styles/global.css';
 import logo from '../assets/logo-volto.png';
 import { SITE, whatsappLink } from '../site';
+import { UI, alternateOf, href, langOf, tel } from '../i18n';
 
 interface Props {
   title: string;
@@ -16,26 +17,48 @@ interface Props {
 }
 
 const { title, description, jsonLd, noindex = false, cta = true } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImageUrl = new URL('/og.jpg', Astro.site);
 const path = Astro.url.pathname;
+const lang = langOf(path);
+const t = UI[lang];
+const canonical = new URL(path, Astro.site);
+const ogImageUrl = new URL('/og.jpg', Astro.site);
+
+// the same page in the other language (hreflang), and where the language switch leads
+const alternate = alternateOf(path);
+const itPath = lang === 'it' ? path : alternate;
+const enPath = lang === 'en' ? path : alternate;
+const switchHref = alternate ?? (lang === 'it' ? '/en/' : '/');
+
+const link = (itHref: string) => href(itHref, lang);
+const current = (itHref: string) => {
+  const target = link(itHref);
+  const home = lang === 'it' ? '/' : '/en/';
+  return (target === home ? path === home : path.startsWith(target)) ? 'page' : undefined;
+};
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && itPath && enPath && (
+      <>
+        <link rel="alternate" hreflang="it" href={new URL(itPath, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(itPath, Astro.site)} />
+      </>
+    )}
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -51,23 +74,24 @@ const path = Astro.url.pathname;
     {jsonLd &&<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <a class="skip-link" href="#main">Vai al contenuto</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand" aria-current={path === '/' ? 'page' : undefined}>
+        <a href={link('/')} class="brand" aria-current={current('/')}>
           <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} loading="eager" class="brand-mark" />
           <span class="brand-name"><span>Giuseppe</span> <b>Corso</b></span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu" hidden>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.menu.open} data-open={t.menu.open} data-close={t.menu.close} hidden>
           <span class="bars" aria-hidden="true"></span>
         </button>
-        <nav id="menu" aria-label="Principale">
+        <nav id="menu" aria-label={t.menu.label}>
           <ul>
-            <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
-            <li><a href="/progetti/" aria-current={path.startsWith('/progetti') ? 'page' : undefined}>Progetti</a></li>
-            <li><a href="/servizi/" aria-current={path.startsWith('/servizi') ? 'page' : undefined}>Servizi</a></li>
-            <li><a href="/chi-sono/" aria-current={path.startsWith('/chi-sono') ? 'page' : undefined}>Chi sono</a></li>
-            <li><a class="btn btn--primary btn--small" href="/contatti/" aria-current={path.startsWith('/contatti') ? 'page' : undefined}>Contattami</a></li>
+            <li><a href={link('/')} aria-current={current('/')}>{t.nav.home}</a></li>
+            <li><a href={link('/progetti/')} aria-current={current('/progetti/')}>{t.nav.projects}</a></li>
+            <li><a href={link('/servizi/')} aria-current={current('/servizi/')}>{t.nav.services}</a></li>
+            <li><a href={link('/chi-sono/')} aria-current={current('/chi-sono/')}>{t.nav.about}</a></li>
+            <li><a class="lang-switch" href={switchHref} hreflang={t.switchTo.lang} lang={t.switchTo.lang} title={t.switchTo.title}><span class="visually-hidden">{t.switchTo.title}: </span>{t.switchTo.label}</a></li>
+            <li><a class="btn btn--primary btn--small" href={link('/contatti/')} aria-current={current('/contatti/')}>{t.nav.contact}</a></li>
           </ul>
         </nav>
       </div>
@@ -84,7 +108,7 @@ const path = Astro.url.pathname;
         const set = (open) => {
           nav.classList.toggle('open', open);
           button.setAttribute('aria-expanded', String(open));
-          button.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+          button.setAttribute('aria-label', open ? button.dataset.close : button.dataset.open);
         };
         button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
         document.addEventListener('keydown', (e) => {
@@ -101,12 +125,12 @@ const path = Astro.url.pathname;
       <section class="section band band--ink closing" aria-labelledby="closing-title">
         <div class="container closing-inner">
           <div>
-            <h2 id="closing-title">Hai un progetto da far partire, o un sito da sistemare?</h2>
-            <p class="lead">Descrivimi la tua esigenza: riceverai una risposta personale, con tempi e costi definiti.</p>
+            <h2 id="closing-title">{t.closing.title}</h2>
+            <p class="lead">{t.closing.lead}</p>
           </div>
           <div class="btn-row">
-            <a class="btn btn--primary" href="/contatti/">Richiedi un preventivo</a>
-            <a class="btn btn--light" href="/progetti/">Guarda i progetti</a>
+            <a class="btn btn--primary" href={link('/contatti/')}>{t.closing.cta}</a>
+            <a class="btn btn--light" href={link('/progetti/')}>{t.closing.projects}</a>
           </div>
         </div>
       </section>
@@ -116,33 +140,33 @@ const path = Astro.url.pathname;
       <div class="container footer-grid">
         <div class="footer-brand">
           <p class="footer-name"><span>Giuseppe</span> <b>Corso</b></p>
-          <p>Siti web, automazioni e applicazioni su misura per aziende e professionisti.</p>
+          <p>{t.footer.tagline}</p>
           <ul>
             <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li><a href={`tel:${SITE.phone.replace(/ /g, '')}`}>{SITE.phone}</a></li>
+            <li><a href={tel}>{SITE.phone}</a></li>
           </ul>
         </div>
         <nav aria-labelledby="f-servizi">
-          <h2 id="f-servizi">Servizi</h2>
+          <h2 id="f-servizi">{t.footer.services}</h2>
           <ul>
-            <li><a href="/sito-web-bb/">Siti per B&B e case vacanze</a></li>
-            <li><a href="/riparazione-sito-wordpress/">Riparazione siti WordPress</a></li>
-            <li><a href="/automazioni-pdf-excel/">Estrazione dati da PDF</a></li>
-            <li><a href="/servizi/">Tutti i servizi</a></li>
+            <li><a href={link('/sito-web-bb/')}>{t.footer.bnb}</a></li>
+            <li><a href={link('/riparazione-sito-wordpress/')}>{t.footer.repair}</a></li>
+            <li><a href={link('/automazioni-pdf-excel/')}>{t.footer.pdf}</a></li>
+            <li><a href={link('/servizi/')}>{t.footer.allServices}</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-sito">
-          <h2 id="f-sito">Il sito</h2>
+          <h2 id="f-sito">{t.footer.site}</h2>
           <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/progetti/">Progetti</a></li>
-            <li><a href="/kit-host-italia/">Kit Host Italia</a></li>
-            <li><a href="/chi-sono/">Chi sono</a></li>
-            <li><a href="/contatti/">Contatti</a></li>
+            <li><a href={link('/')}>{t.nav.home}</a></li>
+            <li><a href={link('/progetti/')}>{t.nav.projects}</a></li>
+            {lang === 'it' && <li><a href="/kit-host-italia/">{t.footer.kitHost}</a></li>}
+            <li><a href={link('/chi-sono/')}>{t.nav.about}</a></li>
+            <li><a href={link('/contatti/')}>{lang === 'it' ? 'Contatti' : 'Contact'}</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-profili">
-          <h2 id="f-profili">Profili</h2>
+          <h2 id="f-profili">{t.footer.profiles}</h2>
           <ul>
             <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
             <li><a href={SITE.github} rel="noopener">GitHub</a></li>
@@ -153,12 +177,12 @@ const path = Astro.url.pathname;
       <div class="container">
         <div class="footer-bottom">
           <p>© {new Date().getFullYear()} {SITE.name}</p>
-          <a href="/privacy/">Privacy</a>
+          <a href={link('/privacy/')}>{t.footer.privacy}</a>
         </div>
       </div>
     </footer>
 
-    <a class="wa-float" href={whatsappLink('Ciao Giuseppe, ti scrivo dal tuo sito.')} rel="noopener" aria-label="Scrivimi su WhatsApp">
+    <a class="wa-float" href={whatsappLink(t.whatsapp.text)} rel="noopener" aria-label={t.whatsapp.label}>
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
         <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
         <path d="M9.2 8.2c.3-.3.8-.3 1 .1l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.4.7.1 1-.6.7-1.5 1-2.4.7a7 7 0 0 1-4.7-4.7c-.3-.9 0-1.8.7-2.4Z" fill="currentColor" />
@@ -172,6 +196,9 @@ const path = Astro.url.pathname;
   #menu ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
   #menu a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
   #menu a:not(.btn):hover, #menu a:not(.btn)[aria-current='page'] { color: var(--accent); text-decoration: underline; }
+  /* language switch: a small outlined pill, so it does not read as a page of the menu */
+  #menu .lang-switch { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .7rem; font-size: .85rem; font-weight: 600; letter-spacing: .06em; }
+  #menu .lang-switch:hover { border-color: var(--accent); text-decoration: none; }
   .closing-inner { display: grid; gap: 1.5rem; align-items: center; }
   .closing h2 { margin-bottom: .5rem; }
   .closing .lead { margin: 0; }
@@ -220,6 +247,7 @@ const path = Astro.url.pathname;
     :global(.has-menu) #menu.open { display: block; }
     #menu ul { flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 0 .75rem; }
     #menu a:not(.btn) { display: block; padding: .85rem .25rem; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
+    #menu .lang-switch { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .85rem .25rem; font-size: 1.1rem; }
     #menu .btn { display: block; text-align: center; margin-top: 1rem; }
   }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; padding-bottom: 1rem; }

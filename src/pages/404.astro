@@ -19,6 +19,7 @@ import character from '../assets/personaggio/personaggio-perso.jpg';
           <a class="btn btn--primary" href="/">Torna alla home</a>
           <a class="btn btn--ghost" href="/progetti/">Guarda i progetti</a>
         </div>
+        <p class="en" lang="en">Page not found. <a href="/en/">Go to the English version of the site</a>.</p>
       </div>
       <Image
         src={character}
@@ -33,6 +34,7 @@ import character from '../assets/personaggio/personaggio-perso.jpg';
 
 <style>
   .lost { display: grid; gap: 2.5rem; align-items: center; }
+  .en { margin: 1.75rem 0 0; color: var(--muted); }
   .character { justify-self: center; width: min(70vw, 340px); height: auto; mix-blend-mode: multiply; }
   @media (min-width: 48rem) {
     .lost { grid-template-columns: 1fr auto; gap: 4rem; }
