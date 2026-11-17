@@ -17,26 +17,26 @@ const jsonLd = {
 ---
 
 <LandingPage
-  title="Sito web per B&B e case vacanze, online in 48 ore — Giuseppe Corso"
-  description="Sito web per B&B, case vacanze e affittacamere: responsive, con SEO inclusa, online in 48 ore dalla ricezione delle fotografie, redazione dei testi inclusa. Da 490 €, preventivo gratuito."
+  title="Sito web per B&B e case vacanze, bozza in 48 ore — Giuseppe Corso"
+  description="Sito web per B&B, case vacanze e affittacamere: bozza online in 48 ore, sito pronto in 7 giorni lavorativi. Responsive, SEO e testi inclusi. Da 490 €."
   jsonLd={jsonLd}
   eyebrow="Siti web per B&B e case vacanze"
-  headline={['Il sito del tuo B&B,', 'online in 48 ore.']}
+  headline={['Il sito del tuo B&B,', 'in bozza in 48 ore.']}
   lead="Un sito professionale, responsive e ottimizzato SEO, con la possibilità di integrare un sistema di prenotazione diretta. Tutto ciò che mi occorre per realizzarlo è elencato"
   leadLink={{ href: '#cosa-mi-serve', text: 'nella sezione dedicata' }}
   points={[
-    'Online in 48 ore dalla consegna del materiale',
+    'Bozza online in 48 ore, sito pronto in 7 giorni lavorativi',
     'Responsive: si adatta a smartphone, tablet e computer',
     'SEO inclusa: ottimizzato per la ricerca su Google',
     'Redazione dei testi inclusa, se non sono già disponibili',
   ]}
   plansTitle="Due formule, prezzo chiaro"
-  plansNote="I prezzi indicati sono di partenza: l'importo definitivo è riportato nel preventivo gratuito, prima dell'avvio dei lavori. Le 48 ore decorrono dalla ricezione del materiale indispensabile."
+  plansNote="I prezzi indicati sono di partenza: l'importo definitivo è riportato nel preventivo gratuito, prima dell'avvio dei lavori. I tempi decorrono dalla ricezione del materiale indispensabile e non comprendono quelli delle tue revisioni. Manutenzione facoltativa: 30 € al mese."
   plans={[
     {
       name: 'Sito base',
       price: 'da 490 €',
-      note: 'Online in 48 ore dalla ricezione delle fotografie.',
+      note: 'Bozza online in 48 ore, sito pronto in 7 giorni lavorativi.',
       items: [
         'Fotografie e logo forniti da te',
         'Redazione dei testi a partire dalle informazioni sulla struttura',
@@ -71,13 +71,15 @@ const jsonLd = {
     { title: 'Richiesta', text: 'Descrivi la tua struttura nel modulo in fondo alla pagina: bastano poche informazioni.' },
     { title: 'Preventivo', text: 'Gratuito e senza impegno, con prezzo e tempi definiti per iscritto.' },
     { title: 'Materiale', text: 'Fotografie e, se disponibile, il logo. Per i testi bastano le informazioni essenziali sulla struttura: la redazione è inclusa.' },
-    { title: 'Pubblicazione', text: 'Il sito base è online in 48 ore. Lo verifichi e applico le modifiche concordate.' },
+    { title: 'Pubblicazione', text: 'Entro 48 ore la bozza del sito base è online. La verifichi, applico le modifiche concordate e in 7 giorni lavorativi il sito è pronto.' },
   ]}
   faq={[
-    { q: 'Il sito è davvero online in 48 ore?', a: 'Sì, per il sito base: le 48 ore decorrono dalla ricezione delle fotografie e delle informazioni sulla struttura. Per la formula completa i tempi sono indicati nel preventivo.' },
+    { q: 'In quanto tempo è pronto il sito?', a: 'Per il sito base la bozza è online entro 48 ore e il sito è pronto entro 7 giorni lavorativi. I tempi decorrono dalla ricezione delle fotografie e delle informazioni sulla struttura e non comprendono quelli delle tue revisioni. Per la formula completa i tempi sono indicati nel preventivo.' },
     { q: 'Non ho foto né testi: posso avere il sito lo stesso?', a: 'Sì. La redazione dei testi è inclusa già nel sito base, a partire dalle informazioni che mi fornisci. Se non disponi di fotografie, la formula completa comprende la selezione e la preparazione delle immagini.' },
     { q: 'Gli ospiti possono prenotare direttamente dal sito?', a: 'Ogni sito include un modulo per le richieste di disponibilità. Su richiesta integro un sistema di prenotazione diretta con calendario delle disponibilità: la soluzione più adatta e il relativo costo sono indicati nel preventivo.' },
     { q: 'Ho già un dominio o un vecchio sito: è un problema?', a: 'No. Indicalo nella richiesta: nel preventivo trovi le modalità di passaggio al nuovo sito.' },
+    { q: 'Chi si occupa di dominio e hosting?', a: 'Li attivo e li configuro io su Serverplan, intestati a te. Il costo annuale di dominio e hosting è a tuo carico.' },
+    { q: 'Dopo la pubblicazione il sito va mantenuto?', a: 'WordPress, il tema e i plugin vanno aggiornati con regolarità per restare sicuri. Puoi scegliere la manutenzione facoltativa a 30 € al mese: aggiornamento mensile di WordPress, tema e plugin, con una copia di sicurezza prima di ogni intervento. Gli altri interventi sono su preventivo.' },
     { q: 'Ti occupi anche degli aspetti fiscali?', a: 'No. Sto però preparando Kit Host Italia, un template per tenere in ordine la parte fiscale di B&B e case vacanze: lo trovi nella pagina Servizi.' },
   ]}
   topic="sito"
@@ -100,7 +102,7 @@ const jsonLd = {
     <div class="container">
       <p class="eyebrow">Cosa mi serve</p>
       <h2 id="requisiti">Il materiale per realizzare il sito</h2>
-      <p class="lead">Le 48 ore decorrono dalla ricezione del materiale indispensabile.</p>
+      <p class="lead">I tempi decorrono dalla ricezione del materiale indispensabile.</p>
       <div class="grid grid--2 requirements">
         <div class="card card--top">
           <h3>Indispensabile</h3>

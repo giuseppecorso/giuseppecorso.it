@@ -32,11 +32,18 @@ const COPY = {
     ctaServices: 'Scopri i servizi',
     ctaProjects: 'Guarda i progetti',
     alt: 'Giuseppe Corso disegnato a matita che saluta con la mano, con la polo verde',
+    focusEyebrow: 'Servizi in evidenza',
+    focusTitle: 'Due problemi che risolvo in tempi rapidi',
+    focus: [
+      { href: '/riparazione-sito-wordpress/', title: 'Il tuo sito WordPress ha un problema?', price: 'da 49 €', text: 'Errori, lentezza, conflitti tra plugin: diagnosi e preventivo gratuiti prima di ogni intervento.' },
+      { href: '/automazioni-pdf-excel/', title: 'Dati da PDF a Excel, in automatico', price: 'da 150 €', text: 'Fatture, bolle, moduli e report: i dati vengono estratti e verificati in Excel. Prova gratuita sui tuoi documenti.' },
+    ],
+    focusGo: 'Scopri il servizio →',
     doorsEyebrow: 'Tre strade',
     doorsTitle: 'Scegli da dove iniziare',
     doors: [
       { title: 'Progetti', href: '/progetti/', text: 'Applicazioni progettate e messe in produzione: e-commerce full stack, analisi statistica, automazioni. Ognuna con demo e codice sorgente.', go: 'Vedi i progetti →' },
-      { title: 'Servizi', href: '/servizi/', text: 'Siti per B&B online in 48 ore, riparazione di siti WordPress, estrazione dati da PDF. Prezzi trasparenti e preventivo gratuito.', go: 'Scopri i servizi →' },
+      { title: 'Servizi', href: '/servizi/', text: 'Riparazione di siti WordPress, estrazione dati da PDF, siti per B&B. Prezzi trasparenti e preventivo gratuito.', go: 'Scopri i servizi →' },
       { title: 'Prodotti', href: '/kit-host-italia/', strong: 'Kit Host Italia', text: 'un template per tenere in ordine la parte fiscale di B&B, case vacanze e strutture ricettive. In arrivo.', go: 'Fatti avvisare quando esce →' },
     ],
     worksEyebrow: 'Lavori',
@@ -58,11 +65,18 @@ const COPY = {
     ctaServices: 'Explore the services',
     ctaProjects: 'See the projects',
     alt: 'Pencil drawing of Giuseppe Corso waving, wearing a green polo shirt',
+    focusEyebrow: 'Featured services',
+    focusTitle: 'Two problems I solve quickly',
+    focus: [
+      { href: '/riparazione-sito-wordpress/', title: 'Is your WordPress website broken?', price: 'from €49', text: 'Errors, slow pages, plugin conflicts: free diagnosis and quote before any work begins.' },
+      { href: '/automazioni-pdf-excel/', title: 'PDF data to Excel, automatically', price: 'from €150', text: 'Invoices, delivery notes, forms and reports: the data is extracted and checked in Excel. Free trial on your own documents.' },
+    ],
+    focusGo: 'See the service →',
     doorsEyebrow: 'Three ways in',
     doorsTitle: 'Choose where to start',
     doors: [
       { title: 'Projects', href: '/progetti/', text: 'Applications designed and running in production: a full-stack e-commerce, statistical analysis, automations. Each one with a demo and source code.', go: 'See the projects →' },
-      { title: 'Services', href: '/servizi/', text: 'B&B websites live in 48 hours, WordPress website repair, PDF data extraction. Transparent pricing and a free quote.', go: 'Explore the services →' },
+      { title: 'Services', href: '/servizi/', text: 'WordPress website repair, PDF data extraction, B&B websites. Transparent pricing and a free quote.', go: 'Explore the services →' },
       { title: 'About', href: '/chi-sono/', text: 'An engineer with a computer science background, building websites since 2013 and automating data workflows with Python and Excel/VBA.', go: 'Read more →' },
     ],
     worksEyebrow: 'Work',
@@ -109,6 +123,23 @@ const jsonLd = {
         fetchpriority="high"
         class="character"
       />
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="in-evidenza">
+    <div class="container">
+      <p class="eyebrow">{COPY.focusEyebrow}</p>
+      <h2 id="in-evidenza">{COPY.focusTitle}</h2>
+      <div class="grid grid--2 focus">
+        {COPY.focus.map((f) => (
+          <article class="card card--link card--top">
+            <h3><a class="stretch" href={link(f.href)}>{f.title}</a></h3>
+            <p class="price">{f.price}</p>
+            <p>{f.text}</p>
+            <p class="go" aria-hidden="true">{COPY.focusGo}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -189,6 +220,8 @@ const jsonLd = {
   @media (min-width: 48rem) {
     .hero-inner { grid-template-columns: 1fr auto; gap: 3rem; }
   }
+  .focus { margin-top: 2rem; }
+  .focus .price { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; margin: .25rem 0 .75rem; color: var(--accent-dark); }
   .doors { margin-top: 2rem; }
   .num { font-family: var(--font-display); font-size: 1rem; color: var(--accent); margin: 0 0 1.25rem; letter-spacing: .08em; }
   .go { margin: 0; }
