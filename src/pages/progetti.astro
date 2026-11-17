@@ -17,8 +17,8 @@ const rendered = await Promise.all(progetti.map(async (p) => ({ p, Content: (awa
       <p class="eyebrow">Portfolio</p>
       <h1>Progetti</h1>
       <p class="lead">
-        Scorri le schede e clicca sulla lente di quella che ti interessa: trovi il problema, cosa ho costruito, le
-        tecnologie e dove vederla.
+        Una selezione di applicazioni e siti realizzati. Apri i dettagli di ogni scheda per conoscere il problema
+        affrontato, la soluzione sviluppata, le tecnologie utilizzate e i link alle demo.
       </p>
     </div>
   </section>
@@ -29,7 +29,7 @@ const rendered = await Promise.all(progetti.map(async (p) => ({ p, Content: (awa
       <div class="carousel-head">
         <div>
           <p class="eyebrow">Software</p>
-          <h2 id="software">Applicazioni che ho costruito</h2>
+          <h2 id="software">Applicazioni sviluppate</h2>
         </div>
         <div class="carousel-controls">
           <button type="button" class="ctl" data-direction="previous" aria-label="Scheda precedente">←</button>
@@ -97,7 +97,7 @@ const rendered = await Promise.all(progetti.map(async (p) => ({ p, Content: (awa
         <p class="summary">{p.data.summary}</p>
         <h3>Il problema</h3>
         <p>{p.data.problem}</p>
-        <h3>Cosa ho costruito</h3>
+        <h3>La soluzione</h3>
         <Content />
         {p.data.note && <p class="note">{p.data.note}</p>}
         <ul class="tags" aria-label="Tecnologie">

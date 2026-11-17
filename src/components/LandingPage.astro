@@ -43,10 +43,10 @@ const p = Astro.props;
         <p class="lead">{p.lead}{p.leadLink && <> <a href={p.leadLink.href}>{p.leadLink.text}</a>.</>}</p>
         <ul class="checklist">{p.points.map((x) => <li>{x}</li>)}</ul>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#modulo">Chiedi un preventivo gratuito</a>
+          <a class="btn btn--primary" href="#modulo">Richiedi un preventivo gratuito</a>
           <a class="btn btn--whatsapp" href={whatsappLink(p.whatsappText)} rel="noopener">Scrivimi su WhatsApp</a>
         </div>
-        <p class="phone-line">Preferisci parlarne? <a href={`tel:${SITE.phone.replace(/ /g, '')}`}>Chiamami al {SITE.phone}</a></p>
+        <p class="phone-line">Preferisci un confronto diretto? <a href={`tel:${SITE.phone.replace(/ /g, '')}`}>Chiamami al {SITE.phone}</a></p>
       </div>
       <div class="hero-media"><slot name="media" /></div>
     </div>
@@ -65,7 +65,7 @@ const p = Astro.props;
             <p class="price">{plan.price}</p>
             <p class="plan-note">{plan.note}</p>
             <ul class="checklist">{plan.items.map((x) => <li>{x}</li>)}</ul>
-            <a class="btn btn--primary" href="#modulo">Chiedi il preventivo</a>
+            <a class="btn btn--primary" href="#modulo">Richiedi il preventivo</a>
           </article>
         ))}
       </div>
@@ -113,7 +113,7 @@ const p = Astro.props;
   <section class="section" aria-labelledby="faq">
     <div class="container faq">
       <p class="eyebrow">Domande frequenti</p>
-      <h2 id="faq">Prima di scrivermi</h2>
+      <h2 id="faq">Le risposte prima di iniziare</h2>
       {p.faq.map((f) => (
         <details>
           <summary>{f.q}</summary>
@@ -131,10 +131,10 @@ const p = Astro.props;
         <p class="lead">{p.formLead}</p>
         <ul class="checklist">
           <li>Preventivo gratuito e senza impegno</li>
-          <li>Ti rispondo io, per email</li>
-          <li>Prezzo e tempi scritti prima di iniziare</li>
+          <li>Risposta personale via email</li>
+          <li>Prezzo e tempi concordati per iscritto prima di iniziare</li>
         </ul>
-        <p>Oppure <a href={whatsappLink(p.whatsappText)} rel="noopener">scrivimi su WhatsApp</a> o chiamami al <a href={`tel:${SITE.phone.replace(/ /g, '')}`}>{SITE.phone}</a>.</p>
+        <p>In alternativa, <a href={whatsappLink(p.whatsappText)} rel="noopener">scrivimi su WhatsApp</a> o chiamami al <a href={`tel:${SITE.phone.replace(/ /g, '')}`}>{SITE.phone}</a>.</p>
       </div>
       <div class="card form-card">
         <ContactForm topic={p.topic} submitLabel="Chiedi il preventivo" />

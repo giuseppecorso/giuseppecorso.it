@@ -17,13 +17,13 @@ const services = [
     href: '/riparazione-sito-wordpress/',
     title: 'Riparazione siti WordPress',
     price: 'da 49 €',
-    text: 'Errori, lentezza, plugin in conflitto: diagnosi e preventivo gratuiti prima di iniziare.',
+    text: 'Errori, lentezza, conflitti tra plugin: diagnosi e preventivo gratuiti prima di ogni intervento.',
   },
   {
     href: '/automazioni-pdf-excel/',
     title: 'Estrazione dati da PDF',
     price: 'da 150 €',
-    text: 'Fatture, bolle, moduli, report: i dati copiati a mano finiscono da soli in Excel, controllati. Prova gratuita sui tuoi file.',
+    text: 'Fatture, bolle, moduli e report: i dati vengono estratti in automatico e verificati in Excel. Prova gratuita sui tuoi documenti.',
   },
 ];
 
@@ -48,16 +48,16 @@ const jsonLd = {
     <div class="container intro-inner">
       <div>
         <p class="eyebrow">Servizi e prodotti</p>
-        <h1>Tutto quello che posso <span class="mark">fare per te</span></h1>
+        <h1>Servizi concreti, <span class="mark">prezzi chiari</span></h1>
         <p class="lead">
-          Siti web, negozi online, riparazioni e automazioni: lavoro con WordPress dal 2013 e sviluppo applicazioni
-          su misura. Prezzi chiari e preventivo gratuito.
+          Siti web, negozi online, riparazioni e automazioni per aziende, professionisti e strutture ricettive.
+          Esperienza con WordPress dal 2013, sviluppo su misura in Java e Python, preventivo gratuito per ogni richiesta.
         </p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/contatti/">Chiedi un preventivo gratuito</a>
+          <a class="btn btn--primary" href="/contatti/">Richiedi un preventivo gratuito</a>
           <a class="btn btn--whatsapp" href={whatsappLink('Ciao Giuseppe, ti scrivo dalla pagina dei servizi.')} rel="noopener">Scrivimi su WhatsApp</a>
         </div>
-        <p class="phone-line">Preferisci parlarne? <a href={`tel:${SITE.phone.replace(/ /g, '')}`}>Chiamami al {SITE.phone}</a></p>
+        <p class="phone-line">Preferisci un confronto diretto? <a href={`tel:${SITE.phone.replace(/ /g, '')}`}>Chiamami al {SITE.phone}</a></p>
       </div>
       <Image
         src={character}
@@ -104,11 +104,11 @@ const jsonLd = {
         </div>
         <div class="card">
           <h3>Applicazioni web su misura</h3>
-          <p>Gestionali e strumenti interni con Java/Spring Boot, Python e Angular, dal codice al server. <a href="/progetti/">Guarda i progetti</a>.</p>
+          <p>Gestionali e strumenti interni sviluppati con Java/Spring Boot, Python e Angular, dalla progettazione alla messa in produzione. <a href="/progetti/">Guarda i progetti</a>.</p>
         </div>
       </div>
       <p class="fiverr">
-        Preferisci un incarico con pagamento gestito da una piattaforma? Trovi gli stessi servizi <a href={SITE.fiverr} rel="noopener">sul mio profilo Fiverr</a>.
+        Preferisci un incarico con pagamento gestito da una piattaforma? Gli stessi servizi sono disponibili <a href={SITE.fiverr} rel="noopener">sul mio profilo Fiverr</a>.
       </p>
     </div>
   </section>

@@ -27,6 +27,7 @@ pnpm-debug.log*
 CLAUDE.md
 STATO.md
 brand/
+fiverr/
 
 # Python
 __pycache__/

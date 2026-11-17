@@ -7,7 +7,7 @@ import { SITE } from '../site';
 
 <BaseLayout
   title="Chi sono — Giuseppe Corso, ingegnere e sviluppatore"
-  description="Giuseppe Corso: laurea in Ingegneria dell'Innovazione per le Imprese Digitali a Palermo, sviluppatore web con Java, Python e Angular, siti WordPress dal 2013."
+  description="Giuseppe Corso, ingegnere e sviluppatore web: siti WordPress e WooCommerce dal 2013, automazioni con Python ed Excel/VBA, applicazioni su misura con Java, Python e Angular."
 >
   <section class="section">
     <div class="container about">
@@ -24,33 +24,27 @@ import { SITE } from '../site';
         <p class="eyebrow">Chi sono</p>
         <h1>Giuseppe Corso</h1>
         <p class="lead">
-          Ingegnere con curriculum informatico. Costruisco applicazioni web e strumenti che tolgono lavoro
-          ripetitivo alle persone.
+          Ingegnere con formazione informatica. Realizzo siti web, applicazioni e automazioni che eliminano il lavoro
+          ripetitivo e rendono più efficiente l'attività di aziende e professionisti.
         </p>
 
-        <h2>Il percorso</h2>
-        <ul class="timeline">
-          <li>
-            <span class="when">Dal 2013</span>
-            Realizzo siti aziendali e negozi online in WordPress e WooCommerce, con personalizzazioni in HTML, CSS e PHP e ottimizzazione per i motori di ricerca.
-          </li>
-          <li>
-            <span class="when">2018 – 2022</span>
-            Gestisco un e-commerce PrestaShop con cataloghi di migliaia di articoli: importazioni massive dai listini dei fornitori, automazioni per la vendita su eBay, pulizia dei dati, query SQL su ordini, clienti e resi.
-          </li>
-          <li>
-            <span class="when">2020 – 2024</span>
-            Laurea in Ingegneria dell'Innovazione per le Imprese Digitali, curriculum informatico, all'Università degli Studi di Palermo.
-          </li>
-          <li>
-            <span class="when">Dal 2023</span>
-            Lavoro nel settore delle risorse umane (HR): gestisco flussi di dati su presenze e contratti e automatizzo le attività ripetitive con Python ed Excel/VBA: estrazione di dati da Excel e PDF, caricamenti massivi, controlli di quadratura e report mensili.
-          </li>
-          <li>
-            <span class="when">Oggi</span>
-            Accanto al lavoro realizzo siti web, automazioni e applicazioni su misura con Java/Spring Boot, Python e Angular, per aziende e professionisti.
-          </li>
-        </ul>
+        <h2>Il mio percorso</h2>
+        <p>
+          Dal 2013 realizzo siti aziendali e negozi online con WordPress e WooCommerce, curando personalizzazioni in
+          HTML, CSS e PHP e l'ottimizzazione per i motori di ricerca. Dal 2018 al 2022 ho gestito un e-commerce
+          PrestaShop con cataloghi di migliaia di articoli: importazioni massive dai listini dei fornitori, automazioni
+          per la vendita su eBay e analisi dei dati di ordini, clienti e resi.
+        </p>
+        <p>
+          Mi sono laureato in Ingegneria dell'Innovazione per le Imprese Digitali, con curriculum informatico,
+          all'Università degli Studi di Palermo. Dal 2023 lavoro nel settore delle risorse umane, dove gestisco flussi
+          di dati su presenze e contratti e automatizzo le attività ripetitive con Python ed Excel/VBA: estrazione di
+          dati da Excel e PDF, caricamenti massivi, controlli di quadratura e report mensili.
+        </p>
+        <p>
+          Accanto al lavoro realizzo siti web, automazioni e applicazioni su misura con Java/Spring Boot, Python e
+          Angular, per aziende e professionisti.
+        </p>
 
         <h2>Come lavoro</h2>
         <p>
@@ -59,7 +53,7 @@ import { SITE } from '../site';
         </p>
 
         <div class="btn-row">
-          <a class="btn btn--primary" href="/contatti/">Scrivimi</a>
+          <a class="btn btn--primary" href="/contatti/">Contattami</a>
           <a class="btn btn--ghost" href={SITE.linkedin} rel="noopener">LinkedIn</a>
           <a class="btn btn--ghost" href={SITE.github} rel="noopener">GitHub</a>
         </div>
@@ -78,8 +72,4 @@ import { SITE } from '../site';
   h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
   h2 { font-size: 1.6rem; margin-top: 2.75rem; }
   .text p { max-width: 38rem; }
-  .timeline { list-style: none; padding: 0; margin: 0; max-width: 38rem; }
-  .timeline li { padding: 1rem 0; border-top: 1px solid var(--line); }
-  .timeline li:last-child { border-bottom: 1px solid var(--line); }
-  .when { display: block; font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .25rem; }
 </style>

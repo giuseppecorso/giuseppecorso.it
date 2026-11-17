@@ -13,4 +13,4 @@ export const SITE = {
 export const whatsappLink = (text: string) => `${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /** How prices are invoiced (no VAT number for now). */
-export const PRICE_NOTE = "Prezzi senza IVA: lavoro con prestazione occasionale e ritenuta d'acconto.";
+export const PRICE_NOTE = "Prezzi senza IVA: prestazione occasionale con ritenuta d'acconto.";

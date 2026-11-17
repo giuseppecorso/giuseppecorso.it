@@ -28,23 +28,23 @@ const jsonLd = {
   jsonLd={jsonLd}
   eyebrow="Automazioni per l'ufficio"
   headline={['Dai PDF a Excel', 'in un clic.']}
-  lead="Fatture, bolle, estratti conto, contratti, moduli, report: se copi a mano dati da un PDF, costruisco lo strumento che li estrae al posto tuo e li porta in Excel o in un file da importare dove ti serve. E controlla che i numeri tornino."
+  lead="Fatture, bolle, estratti conto, contratti, moduli, report: se copi a mano i dati dai PDF, realizzo uno strumento che li estrae in automatico, li organizza in Excel o in un file pronto da importare e verifica che i totali corrispondano."
   points={[
-    'Qualsiasi PDF con dati da estrarre, non solo le fatture',
-    'Prova gratuita: mandami tre file e ti dico se si può fare',
-    'Controllo dei totali: gli errori vengono segnalati, mai corretti a caso',
-    'Python o Excel/VBA: lo strumento gira sul tuo computer',
+    'Funziona con qualsiasi PDF contenente dati, non solo con le fatture',
+    'Prova gratuita: con tre documenti di esempio verifico la fattibilità',
+    'Controllo dei totali: le anomalie vengono segnalate, mai corrette arbitrariamente',
+    'Python o Excel/VBA: lo strumento funziona sul tuo computer',
   ]}
   plansTitle="Tre passi, nessuna sorpresa"
-  plansNote="Ogni PDF è diverso: il prezzo definitivo lo trovi nel preventivo, dopo la prova gratuita sui tuoi file."
+  plansNote="Ogni documento ha una struttura diversa: il prezzo definitivo è indicato nel preventivo, dopo la prova gratuita sui tuoi file."
   plans={[
     {
       name: 'Prova gratuita',
       price: '0 €',
-      note: 'Per capire se si può fare.',
+      note: 'Per verificare la fattibilità.',
       items: [
-        'Mi mandi tre file di esempio',
-        'Ti dico se i dati si possono estrarre in modo affidabile',
+        'Invii tre documenti di esempio',
+        'Verifico se i dati si possono estrarre in modo affidabile',
         'Ricevi il preventivo con prezzo e tempi',
       ],
     },
@@ -55,9 +55,9 @@ const jsonLd = {
       featured: true,
       items: [
         'Legge tutti i PDF di una cartella',
-        'Crea il file Excel con le colonne che ti servono',
+        'Genera il file Excel con le colonne di cui hai bisogno',
         'Controlla i totali e segnala le anomalie',
-        'Istruzioni per usarlo da solo',
+        'Istruzioni per l\'uso in autonomia',
       ],
     },
     {
@@ -73,28 +73,28 @@ const jsonLd = {
       ],
     },
   ]}
-  includedTitle="Cosa fa per te"
+  includedTitle="I vantaggi"
   included={[
-    { title: 'Ti restituisce ore', text: 'Il lavoro che oggi fai a mano ogni mese diventa un clic. Tu controlli solo le righe segnalate.' },
-    { title: 'Non indovina', text: 'Se un totale non torna o un campo manca, la riga viene segnalata con il motivo. Nessun numero aggiustato in silenzio.' },
-    { title: 'Resta tuo', text: 'Lo strumento gira sul tuo computer: i tuoi documenti non passano da servizi online.' },
+    { title: 'Tempo recuperato', text: 'Il lavoro che oggi svolgi a mano ogni mese si riduce a un clic: a te resta solo il controllo delle righe segnalate.' },
+    { title: 'Dati affidabili', text: 'Se un totale non corrisponde o un campo manca, la riga viene segnalata con il motivo. Nessun valore viene modificato senza avvisarti.' },
+    { title: 'Documenti riservati', text: 'Lo strumento lavora sul tuo computer: i tuoi documenti non passano da servizi online.' },
   ]}
   steps={[
-    { title: 'Mi descrivi il lavoro', text: 'Che documenti ricevi, cosa copi oggi a mano e in quale file Excel.' },
-    { title: 'Prova gratuita', text: 'Mi mandi tre file di esempio, anche con i dati sensibili oscurati: ti dico se si può fare e quanto costa.' },
-    { title: 'Costruisco lo strumento', text: 'Lo provo sui tuoi esempi finché ogni totale torna.' },
-    { title: 'Lo usi da solo', text: 'Ti consegno lo strumento e le istruzioni. Se cambia il formato dei documenti, lo aggiorno.' },
+    { title: 'Descrivi l\'attività', text: 'Indica quali documenti ricevi, quali dati copi oggi a mano e in quale file.' },
+    { title: 'Prova gratuita', text: 'Invii tre documenti di esempio, anche con i dati sensibili oscurati: ricevi una valutazione di fattibilità e il preventivo.' },
+    { title: 'Sviluppo', text: 'Realizzo lo strumento e lo collaudo sui tuoi esempi finché tutti i controlli risultano corretti.' },
+    { title: 'Consegna', text: 'Ricevi lo strumento con le istruzioni per usarlo in autonomia. Gli eventuali aggiornamenti futuri si concordano nel preventivo.' },
   ]}
   faq={[
-    { q: 'Funziona con qualsiasi PDF?', a: 'Funziona bene con i PDF creati da un programma, come fatture e report. I documenti scansionati o fotografati sono più difficili: con la prova gratuita lo scopri prima di spendere.' },
-    { q: 'Ho bisogno di installare qualcosa?', a: 'Dipende dalla soluzione: con una macro Excel no; con uno script Python ti preparo tutto io e ti spiego come avviarlo con un doppio clic.' },
-    { q: 'I miei dati restano riservati?', a: 'Lo strumento lavora sul tuo computer. Per la prova bastano file di esempio: puoi oscurare nomi e dati personali prima di mandarmeli.' },
-    { q: 'E se un mese il formato cambia?', a: 'Lo strumento segnala i documenti che non riesce a leggere invece di riempire il file con dati sbagliati. L\'aggiornamento lo concordiamo nel preventivo.' },
+    { q: 'Funziona con qualsiasi PDF?', a: 'Funziona al meglio con i PDF generati da un programma, come fatture e report. I documenti scansionati o fotografati richiedono più lavoro: la prova gratuita chiarisce la fattibilità prima di qualsiasi spesa.' },
+    { q: 'Devo installare qualcosa?', a: 'Dipende dalla soluzione: una macro Excel non richiede installazioni; per uno script Python preparo io l\'ambiente e lo strumento si avvia con un doppio clic.' },
+    { q: 'I miei dati restano riservati?', a: 'Lo strumento lavora sul tuo computer. Per la prova sono sufficienti documenti di esempio, nei quali puoi oscurare nomi e dati personali.' },
+    { q: 'Cosa succede se il formato dei documenti cambia?', a: 'Lo strumento segnala i documenti che non riesce a interpretare, invece di inserire dati errati. Le modalità di aggiornamento sono definite nel preventivo.' },
   ]}
   topic="automazione"
   whatsappText="Ciao Giuseppe, vorrei automatizzare un lavoro con PDF ed Excel."
-  formTitle="Raccontami cosa copi a mano"
-  formLead="Dimmi che documenti ricevi e cosa ci fai ogni mese: ti rispondo e organizziamo la prova gratuita."
+  formTitle="Descrivi i documenti da automatizzare"
+  formLead="Indica quali documenti ricevi e come li elabori oggi: ti rispondo per organizzare la prova gratuita."
 >
   <Image
     slot="media"
@@ -109,11 +109,11 @@ const jsonLd = {
 
   <section slot="example" class="section section--soft" aria-labelledby="demo">
     <div class="container">
-      <p class="eyebrow">Demo con dati inventati</p>
+      <p class="eyebrow">Demo con dati di fantasia</p>
       <h2 id="demo">Tre fatture PDF, un registro Excel</h2>
       <p class="lead">
-        Ho creato tre fatture di fornitori immaginari e ho fatto girare lo strumento. La terza ha un errore messo
-        apposta: il totale stampato è più alto di 10 €. Ecco il risultato.
+        Ho generato tre fatture di fornitori immaginari e le ho elaborate con lo strumento. La terza contiene un errore
+        intenzionale: il totale riportato supera di 10 € quello corretto. Ecco il registro ottenuto.
       </p>
       <div class="table-wrap" role="region" aria-label="Registro fatture creato dallo strumento" tabindex="0">
         <table>

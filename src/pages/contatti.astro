@@ -6,27 +6,27 @@ import { SITE, whatsappLink } from '../site';
 
 <BaseLayout
   title="Contatti — Giuseppe Corso, sviluppatore web"
-  description="Scrivi a Giuseppe Corso: modulo di contatto, email, LinkedIn, GitHub e Fiverr. Per un sito web, la riparazione di un sito WordPress o una proposta di lavoro."
+  description="Contatta Giuseppe Corso per un nuovo sito web, la riparazione di un sito WordPress, un'automazione o una proposta di lavoro: modulo, email, WhatsApp, LinkedIn e Fiverr."
   cta={false}
 >
   <section class="section">
     <div class="container layout">
       <div>
         <p class="eyebrow">Contatti</p>
-        <h1>Parliamone: <span class="mark">scrivimi</span>.</h1>
+        <h1>Parliamo del <span class="mark">tuo progetto</span>.</h1>
         <p class="lead">
-          Un sito da fare, un sito da sistemare o una proposta di lavoro: raccontami cosa ti serve e ti rispondo
-          per email con tempi e costi.
+          Un nuovo sito, un intervento su un sito esistente, un'automazione o una proposta di lavoro: descrivi la tua
+          esigenza e riceverai una risposta personale, con tempi e costi.
         </p>
         <ul class="checklist">
           <li>Preventivo gratuito e senza impegno</li>
-          <li>Ti rispondo io, non un call center</li>
-          <li>Niente newsletter: uso la tua email solo per risponderti</li>
+          <li>Risposta personale, senza intermediari</li>
+          <li>Nessuna newsletter: la tua email serve solo per risponderti</li>
         </ul>
       </div>
 
       <div class="card form-card">
-        <h2>Scrivimi da qui</h2>
+        <h2>Invia una richiesta</h2>
         <ContactForm />
       </div>
     </div>
@@ -35,7 +35,7 @@ import { SITE, whatsappLink } from '../site';
   <section class="section section--soft" aria-labelledby="altri">
     <div class="container">
       <p class="eyebrow">Oppure</p>
-      <h2 id="altri">Altri modi per trovarmi</h2>
+      <h2 id="altri">Altri canali di contatto</h2>
       <div class="grid grid--2 channels">
         <article class="card">
           <h3>Email</h3>
@@ -48,12 +48,12 @@ import { SITE, whatsappLink } from '../site';
         </article>
         <article class="card card--link">
           <h3><a class="stretch" href={whatsappLink('Ciao Giuseppe, ti scrivo dal tuo sito.')} rel="noopener">WhatsApp e telefono</a></h3>
-          <p>Per una domanda veloce: scrivimi su WhatsApp o chiamami al {SITE.phone}.</p>
+          <p>Per una domanda rapida, scrivimi su WhatsApp o chiamami al {SITE.phone}.</p>
           <p class="go" aria-hidden="true">Scrivimi su WhatsApp →</p>
         </article>
         <article class="card card--link">
           <h3><a class="stretch" href={SITE.linkedin} rel="noopener">LinkedIn</a></h3>
-          <p>Per recruiter e aziende: il mio percorso professionale e un messaggio diretto.</p>
+          <p>Per recruiter e aziende: percorso professionale e messaggi diretti.</p>
           <p class="go" aria-hidden="true">Vai al profilo →</p>
         </article>
         <article class="card card--link">
@@ -63,7 +63,7 @@ import { SITE, whatsappLink } from '../site';
         </article>
         <article class="card card--link">
           <h3><a class="stretch" href={SITE.fiverr} rel="noopener">Fiverr</a></h3>
-          <p>Se preferisci un incarico con preventivo e pagamento gestiti dalla piattaforma.</p>
+          <p>Per incarichi con preventivo e pagamento gestiti dalla piattaforma.</p>
           <p class="go" aria-hidden="true">Vai al profilo →</p>
         </article>
       </div>

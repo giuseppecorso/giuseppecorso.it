@@ -8,8 +8,8 @@ interface Props {
 }
 const { topic = 'altro', submitLabel = 'Invia il messaggio' } = Astro.props;
 const topics = [
-  ['sito', 'Un sito web nuovo'],
-  ['riparazione', 'Sistemare un sito esistente'],
+  ['sito', 'Un nuovo sito web'],
+  ['riparazione', 'Un intervento su un sito esistente'],
   ['automazione', "Un'automazione (PDF, Excel, dati)"],
   ['lavoro', 'Una proposta di lavoro'],
   ['altro', 'Altro'],
@@ -43,7 +43,7 @@ const topics = [
 
   <div class="field">
     <label for="cf-message">Messaggio</label>
-    <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="5000" placeholder="Raccontami in due righe cosa ti serve"></textarea>
+    <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="5000" placeholder="Descrivi brevemente la tua esigenza"></textarea>
   </div>
 
   <label class="consent">
@@ -55,7 +55,7 @@ const topics = [
   </label>
 
   <button class="btn btn--primary" type="submit">{submitLabel}</button>
-  <p class="hint">Ti rispondo per email. Nessuna newsletter, nessun dato ceduto ad altri.</p>
+  <p class="hint">Riceverai risposta via email. Nessuna newsletter, nessun dato ceduto a terzi.</p>
 </form>
 
 <script>

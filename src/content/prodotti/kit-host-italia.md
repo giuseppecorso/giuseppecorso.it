@@ -7,6 +7,6 @@ status: in-arrivo
 listId: 5d8da7b3-fa61-46ff-9c7d-5353b42eed67
 ---
 
-Ci sto lavorando. Contenuti, anteprima e prezzo arriveranno su questa pagina man mano che il kit prende forma.
+Il kit è in fase di sviluppo: contenuti, anteprima e prezzo saranno pubblicati su questa pagina man mano che il progetto avanza.
 
-Se vuoi essere tra i primi a saperlo, lascia la tua email qui sotto: ti scrivo una volta sola, quando esce.
+Lascia la tua email per essere tra i primi a saperlo: riceverai un'unica comunicazione, al momento dell'uscita.
