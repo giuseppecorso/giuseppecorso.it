@@ -42,7 +42,7 @@ export const UI = {
     skip: 'Vai al contenuto',
     menu: { label: 'Principale', open: 'Apri il menu', close: 'Chiudi il menu' },
     nav: { home: 'Home', projects: 'Progetti', services: 'Servizi', about: 'Chi sono', contact: 'Contattami' },
-    switchTo: { label: 'EN', title: 'English version', lang: 'en' },
+    switchTo: { label: 'English', title: 'English version', lang: 'en', flag: 'gb' },
     closing: {
       title: 'Hai un progetto da far partire, o un sito da sistemare?',
       lead: 'Descrivimi la tua esigenza: riceverai una risposta personale, con tempi e costi definiti.',
@@ -118,7 +118,7 @@ export const UI = {
     skip: 'Skip to content',
     menu: { label: 'Main', open: 'Open the menu', close: 'Close the menu' },
     nav: { home: 'Home', projects: 'Projects', services: 'Services', about: 'About', contact: 'Contact me' },
-    switchTo: { label: 'IT', title: 'Versione italiana', lang: 'it' },
+    switchTo: { label: 'Italiano', title: 'Versione italiana', lang: 'it', flag: 'it' },
     closing: {
       title: 'Have a project to launch, or a website to fix?',
       lead: 'Tell me what you need: you will get a personal reply with a clear timeline and cost.',

@@ -90,7 +90,28 @@ const current = (itHref: string) => {
             <li><a href={link('/progetti/')} aria-current={current('/progetti/')}>{t.nav.projects}</a></li>
             <li><a href={link('/servizi/')} aria-current={current('/servizi/')}>{t.nav.services}</a></li>
             <li><a href={link('/chi-sono/')} aria-current={current('/chi-sono/')}>{t.nav.about}</a></li>
-            <li><a class="lang-switch" href={switchHref} hreflang={t.switchTo.lang} lang={t.switchTo.lang} title={t.switchTo.title}><span class="visually-hidden">{t.switchTo.title}: </span>{t.switchTo.label}</a></li>
+            <li>
+              <a class="lang-switch" href={switchHref} hreflang={t.switchTo.lang} lang={t.switchTo.lang} title={t.switchTo.title}>
+                {/* inline SVG flags: emoji flags are not drawn on Windows */}
+                {t.switchTo.flag === 'gb' ? (
+                  <svg class="flag" viewBox="0 0 60 30" width="21" height="14" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+                    <clipPath id="flag-gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+                    <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
+                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+                    <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flag-gb-t)" stroke="#c8102e" stroke-width="4" />
+                    <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+                    <path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6" />
+                  </svg>
+                ) : (
+                  <svg class="flag" viewBox="0 0 3 2" width="21" height="14" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+                    <rect width="1" height="2" fill="#009246" />
+                    <rect x="1" width="1" height="2" fill="#fff" />
+                    <rect x="2" width="1" height="2" fill="#ce2b37" />
+                  </svg>
+                )}
+                <span>{t.switchTo.label}</span>
+              </a>
+            </li>
             <li><a class="btn btn--primary btn--small" href={link('/contatti/')} aria-current={current('/contatti/')}>{t.nav.contact}</a></li>
           </ul>
         </nav>
@@ -197,8 +218,9 @@ const current = (itHref: string) => {
   #menu a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
   #menu a:not(.btn):hover, #menu a:not(.btn)[aria-current='page'] { color: var(--accent); text-decoration: underline; }
   /* language switch: a small outlined pill, so it does not read as a page of the menu */
-  #menu .lang-switch { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .7rem; font-size: .85rem; font-weight: 600; letter-spacing: .06em; }
-  #menu .lang-switch:hover { border-color: var(--accent); text-decoration: none; }
+  #menu a.lang-switch { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem; font-size: .9rem; }
+  .flag { flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(35, 38, 43, .2); }
+  #menu a.lang-switch:hover { border-color: var(--accent); text-decoration: none; }
   .closing-inner { display: grid; gap: 1.5rem; align-items: center; }
   .closing h2 { margin-bottom: .5rem; }
   .closing .lead { margin: 0; }
@@ -247,7 +269,7 @@ const current = (itHref: string) => {
     :global(.has-menu) #menu.open { display: block; }
     #menu ul { flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 0 .75rem; }
     #menu a:not(.btn) { display: block; padding: .85rem .25rem; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
-    #menu .lang-switch { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .85rem .25rem; font-size: 1.1rem; }
+    #menu a.lang-switch { display: flex; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .85rem .25rem; font-size: 1.1rem; }
     #menu .btn { display: block; text-align: center; margin-top: 1rem; }
   }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; padding-bottom: 1rem; }
