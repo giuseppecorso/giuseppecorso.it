@@ -15,8 +15,8 @@ const register = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Estrazione dati da PDF e automazioni Excel',
-  serviceType: 'Automazione di attività d\'ufficio: estrazione dati da qualsiasi PDF verso Excel o CSV, macro VBA e script Python',
+  name: 'Automazione documenti PDF: estrazione ed elaborazione dati',
+  serviceType: 'Automazione di processi d\'ufficio basati su PDF: lettura, elaborazione dei dati secondo regole e modelli del cliente, consegna in Excel, CSV o gestionale',
   provider: { '@type': 'Person', name: SITE.name, url: 'https://giuseppecorso.it/' },
   areaServed: 'IT',
   offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: 150, offerCount: 2 },
@@ -24,14 +24,15 @@ const jsonLd = {
 ---
 
 <LandingPage
-  title="Estrazione dati da PDF a Excel, macro VBA e Python — Giuseppe Corso"
-  description="Fatture, bolle, estratti conto, moduli: estraggo in automatico i dati da qualsiasi PDF e li porto in Excel o CSV, ordinati e controllati. Prova gratuita sui tuoi file, da 150 €."
+  title="Automazione documenti PDF: estrazione ed elaborazione dati — Giuseppe Corso"
+  description="Fatture, bolle, estratti conto, moduli: leggo i tuoi PDF, elaboro i dati con le tue regole e li consegno nel tuo modello Excel o CSV. Prova gratuita, da 150 €."
   jsonLd={jsonLd}
-  eyebrow="Automazioni per l'ufficio"
-  headline={['Dai PDF a Excel', 'in un clic.']}
-  lead="Fatture, bolle, estratti conto, contratti, moduli, report: se copi a mano i dati dai PDF, realizzo uno strumento che li estrae in automatico, li organizza in Excel o in un file pronto da importare e verifica che i totali corrispondano."
+  eyebrow="Automazione dei processi d'ufficio"
+  headline={['Dai tuoi PDF al file che ti serve,', 'senza ricopiare a mano.']}
+  lead="Fatture, bolle, estratti conto, contratti, moduli, report: se oggi ricopi a mano i dati dai PDF e poi li rielabori, realizzo uno strumento che li legge in automatico, li elabora secondo le tue regole e li consegna nel formato che usi già: il tuo modello Excel, un CSV o un file pronto da importare nel gestionale."
   points={[
     'Funziona con qualsiasi PDF contenente dati, non solo con le fatture',
+    'Risultato nel tuo modello: Excel, CSV, import del gestionale o report',
     'Prova gratuita: con tre documenti di esempio verifico la fattibilità',
     'Controllo dei totali: le anomalie vengono segnalate, mai corrette arbitrariamente',
     'Python o Excel/VBA: lo strumento funziona sul tuo computer',
@@ -52,11 +53,11 @@ const jsonLd = {
     {
       name: 'Automazione semplice',
       price: 'da 150 €',
-      note: 'Un tipo di documento, un file Excel o CSV.',
+      note: 'Un tipo di documento, compilato nel tuo modello Excel o CSV.',
       featured: true,
       items: [
         'Legge tutti i PDF di una cartella',
-        'Genera il file Excel con le colonne di cui hai bisogno',
+        'Compila il tuo modello Excel o CSV con le colonne e i calcoli di cui hai bisogno',
         'Controlla i totali e segnala le anomalie',
         'Istruzioni per l\'uso in autonomia',
       ],
@@ -81,7 +82,7 @@ const jsonLd = {
     { title: 'Documenti riservati', text: 'Lo strumento lavora sul tuo computer: i tuoi documenti non passano da servizi online.' },
   ]}
   steps={[
-    { title: 'Descrivi l\'attività', text: 'Indica quali documenti ricevi, quali dati copi oggi a mano e in quale file.' },
+    { title: 'Descrivi l\'attività', text: 'Indica quali documenti ricevi, quali dati copi oggi a mano e in quale file o modello li riporti.' },
     { title: 'Prova gratuita', text: 'Invii tre documenti di esempio, anche con i dati sensibili oscurati: ricevi una valutazione di fattibilità e il preventivo.' },
     { title: 'Sviluppo', text: 'Realizzo lo strumento e lo collaudo sui tuoi esempi finché tutti i controlli risultano corretti.' },
     { title: 'Consegna', text: 'Ricevi lo strumento con le istruzioni per usarlo in autonomia. Gli eventuali aggiornamenti futuri si concordano nel preventivo.' },
@@ -107,6 +108,31 @@ const jsonLd = {
     fetchpriority="high"
     class="hero-invoice"
   />
+
+  <section slot="intro" class="section section--soft" aria-labelledby="come-funziona">
+    <div class="container">
+      <p class="eyebrow">Come funziona</p>
+      <h2 id="come-funziona">Lettura, elaborazione, consegna</h2>
+      <p class="lead">Lo strumento non si limita a copiare i dati: li trasforma secondo le esigenze del tuo lavoro.</p>
+      <div class="grid grid--3 flow">
+        <div class="card card--top">
+          <p class="flow-num" aria-hidden="true">01</p>
+          <h3>Lettura</h3>
+          <p>Legge tutti i PDF di una cartella e ne estrae i dati che ti servono: intestazioni, righe, importi, date, codici.</p>
+        </div>
+        <div class="card card--top">
+          <p class="flow-num" aria-hidden="true">02</p>
+          <h3>Elaborazione</h3>
+          <p>Applica le tue regole: calcoli, controlli di quadratura, raggruppamenti, incroci con altri file Excel o CSV.</p>
+        </div>
+        <div class="card card--top">
+          <p class="flow-num" aria-hidden="true">03</p>
+          <h3>Consegna</h3>
+          <p>Compila il tuo modello Excel, prepara il file da importare nel gestionale o il report pronto da inviare, segnalando le anomalie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section slot="example" class="section section--soft" aria-labelledby="demo">
     <div class="container">

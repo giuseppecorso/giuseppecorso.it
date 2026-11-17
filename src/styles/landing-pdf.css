@@ -8,3 +8,8 @@
 .table-wrap tr.bad td { background: #fde2e1; }
 .table-wrap tr.bad td:last-child { font-weight: 600; color: #8a1f1a; }
 .downloads { margin: 1.25rem 0 0; }
+
+/* "How it works": read, process, deliver */
+.flow { margin-top: 2rem; }
+.flow-num { font-family: var(--font-display); font-size: 1rem; color: var(--accent); margin: 0 0 1rem; letter-spacing: .08em; }
+.flow h3 { margin-top: 0; }

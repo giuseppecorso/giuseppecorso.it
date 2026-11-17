@@ -34,3 +34,6 @@ fisco/
 # Python
 __pycache__/
 *.pyc
+
+# old site backup (contains secrets), never commit
+backup-*.tar.gz

@@ -15,22 +15,23 @@ const register = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'PDF data extraction and Excel automation',
-  serviceType: 'Office task automation: data extraction from any PDF into Excel or CSV, VBA macros and Python scripts',
+  name: 'PDF document automation: data extraction and processing',
+  serviceType: 'Automation of PDF-based office workflows: reading, processing data to the client\'s rules and templates, delivery to Excel, CSV or management software',
   provider: { '@type': 'Person', name: SITE.name, url: 'https://giuseppecorso.it/en/' },
   offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: 150, offerCount: 2 },
 };
 ---
 
 <LandingPage
-  title="PDF to Excel data extraction, VBA macros and Python — Giuseppe Corso"
-  description="Invoices, delivery notes, bank statements, forms: I automatically extract data from any PDF into Excel or CSV, organized and checked. Free trial on your files, from €150."
+  title="PDF document automation: data extraction and processing — Giuseppe Corso"
+  description="Invoices, delivery notes, bank statements, forms: I read your PDFs, process the data with your rules and deliver it in your own Excel or CSV template. Free trial, from €150."
   jsonLd={jsonLd}
-  eyebrow="Office automation"
-  headline={['From PDF to Excel', 'in one click.']}
-  lead="Invoices, delivery notes, bank statements, contracts, forms, reports: if you copy data from PDFs by hand, I build a tool that extracts it automatically, organizes it in Excel or in a file ready to import, and checks that the totals add up."
+  eyebrow="Office workflow automation"
+  headline={['From your PDFs to the file you need,', 'without retyping.']}
+  lead="Invoices, delivery notes, bank statements, contracts, forms, reports: if you copy data from PDFs by hand and then rework it, I build a tool that reads it automatically, processes it to your rules and delivers it in the format you already use: your Excel template, a CSV or a file ready to import into your management software."
   points={[
     'Works with any PDF that contains data, not just invoices',
+    'Output in your own template: Excel, CSV, software import or report',
     'Free trial: three sample documents are enough to check feasibility',
     'Total checks: anomalies are flagged, never silently corrected',
     'Python or Excel/VBA: the tool runs on your own computer',
@@ -51,11 +52,11 @@ const jsonLd = {
     {
       name: 'Simple automation',
       price: 'from €150',
-      note: 'One document type, one Excel or CSV file.',
+      note: 'One document type, filled into your Excel or CSV template.',
       featured: true,
       items: [
         'Reads every PDF in a folder',
-        'Builds the Excel file with the columns you need',
+        'Fills your Excel or CSV template with the columns and calculations you need',
         'Checks the totals and flags anomalies',
         'Instructions to use it on your own',
       ],
@@ -80,7 +81,7 @@ const jsonLd = {
     { title: 'Confidential documents', text: 'The tool runs on your computer: your documents never go through online services.' },
   ]}
   steps={[
-    { title: 'Describe the task', text: 'Tell me which documents you receive, which data you copy by hand today and into which file.' },
+    { title: 'Describe the task', text: 'Tell me which documents you receive, which data you copy by hand today and into which file or template.' },
     { title: 'Free trial', text: 'Send three sample documents, with sensitive data blacked out if you wish: you get a feasibility assessment and a quote.' },
     { title: 'Development', text: 'I build the tool and test it on your samples until every check passes.' },
     { title: 'Delivery', text: 'You receive the tool with instructions to use it on your own. Any future updates are agreed in the quote.' },
@@ -106,6 +107,31 @@ const jsonLd = {
     fetchpriority="high"
     class="hero-invoice"
   />
+
+  <section slot="intro" class="section section--soft" aria-labelledby="come-funziona">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 id="come-funziona">Read, process, deliver</h2>
+      <p class="lead">The tool does more than copy data: it transforms it to fit the way you work.</p>
+      <div class="grid grid--3 flow">
+        <div class="card card--top">
+          <p class="flow-num" aria-hidden="true">01</p>
+          <h3>Read</h3>
+          <p>Reads every PDF in a folder and extracts the data you need: headers, line items, amounts, dates, codes.</p>
+        </div>
+        <div class="card card--top">
+          <p class="flow-num" aria-hidden="true">02</p>
+          <h3>Process</h3>
+          <p>Applies your rules: calculations, reconciliation checks, grouping, cross-checks with other Excel or CSV files.</p>
+        </div>
+        <div class="card card--top">
+          <p class="flow-num" aria-hidden="true">03</p>
+          <h3>Deliver</h3>
+          <p>Fills your Excel template, prepares the import file for your management software or a report ready to send, flagging any anomalies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section slot="example" class="section section--soft" aria-labelledby="demo">
     <div class="container">
