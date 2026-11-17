@@ -7,6 +7,8 @@ date: 2026-11-17
 
 È una delle prime domande di chi apre un negozio online. PrestaShop e WordPress con WooCommerce sono entrambe piattaforme gratuite, open source e adatte a un lavoro professionale: nessuna delle due è una scelta sbagliata in assoluto. La differenza la fanno il tipo di catalogo, il peso dei contenuti e il modo in cui il negozio verrà gestito ogni giorno.
 
+![Schema di confronto: WooCommerce per pochi prodotti, molti contenuti e grafica su misura; PrestaShop per migliaia di articoli, molte varianti e listini da importare](../../assets/blog/prestashop-woocommerce.svg)
+
 ## Prima domanda: ti serve un negozio o un sito di presentazione?
 
 Se non devi vendere online, ad esempio per un sito aziendale, uno studio professionale o una struttura ricettiva, la risposta è WordPress. PrestaShop nasce esclusivamente per l'e-commerce e non offre vantaggi per un sito di presentazione.

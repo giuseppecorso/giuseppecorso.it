@@ -7,6 +7,8 @@ date: 2026-11-17
 
 eBay resta un canale di vendita concreto per molte attività, soprattutto per chi ha già un catalogo online. Prima ancora delle inserzioni conta il prodotto: domanda, concorrenza e margine al netto di commissioni e spedizione. Una volta scelto cosa vendere, la cura delle inserzioni fa la differenza.
 
+![Inserzione eBay vista da smartphone, con i tre accorgimenti evidenziati: descrizione leggibile, fotografie complete, prezzo totale con spedizione indicata](../../assets/blog/inserzione-ebay.svg)
+
 ## 1. Una descrizione leggibile da smartphone
 
 Una parte importante degli acquirenti consulta le inserzioni dallo smartphone. La descrizione deve quindi restare leggibile su uno schermo piccolo:

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" font-family="Inter, Arial, Helvetica, sans-serif">
+  <rect width="800" height="460" rx="16" fill="#faf7f2"/>
+  <text x="400" y="52" text-anchor="middle" font-size="28" font-weight="700" fill="#23262b">Quale piattaforma per il tuo negozio?</text>
+
+  <rect x="32" y="86" width="352" height="342" rx="14" fill="#ffffff" stroke="#0f6e66" stroke-width="3"/>
+  <rect x="32" y="86" width="352" height="64" rx="14" fill="#0f6e66"/>
+  <rect x="32" y="130" width="352" height="20" fill="#0f6e66"/>
+  <text x="208" y="128" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">WooCommerce</text>
+  <g font-size="23" fill="#23262b">
+    <circle cx="62" cy="196" r="7" fill="#0f6e66"/><text x="82" y="204">Pochi prodotti</text>
+    <circle cx="62" cy="256" r="7" fill="#0f6e66"/><text x="82" y="264">Molti contenuti</text>
+    <circle cx="62" cy="316" r="7" fill="#0f6e66"/><text x="82" y="324">Grafica su misura</text>
+    <circle cx="62" cy="376" r="7" fill="#0f6e66"/><text x="82" y="384">Anche sito vetrina</text>
+  </g>
+
+  <rect x="416" y="86" width="352" height="342" rx="14" fill="#ffffff" stroke="#23262b" stroke-width="3"/>
+  <rect x="416" y="86" width="352" height="64" rx="14" fill="#23262b"/>
+  <rect x="416" y="130" width="352" height="20" fill="#23262b"/>
+  <text x="592" y="128" text-anchor="middle" font-size="26" font-weight="700" fill="#ffe08a">PrestaShop</text>
+  <g font-size="23" fill="#23262b">
+    <circle cx="446" cy="196" r="7" fill="#23262b"/><text x="466" y="204">Migliaia di articoli</text>
+    <circle cx="446" cy="256" r="7" fill="#23262b"/><text x="466" y="264">Molte varianti</text>
+    <circle cx="446" cy="316" r="7" fill="#23262b"/><text x="466" y="324">Listini da importare</text>
+    <circle cx="446" cy="376" r="7" fill="#23262b"/><text x="466" y="384">Solo e-commerce</text>
+  </g>
+</svg>

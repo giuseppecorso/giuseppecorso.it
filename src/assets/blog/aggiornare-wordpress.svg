@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" font-family="Inter, Arial, Helvetica, sans-serif">
+  <rect width="800" height="500" rx="16" fill="#faf7f2"/>
+  <text x="400" y="52" text-anchor="middle" font-size="28" font-weight="700" fill="#23262b">Aggiornare WordPress in 5 passi</text>
+  <line x1="80" y1="100" x2="80" y2="440" stroke="#0f6e66" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g font-size="24" fill="#23262b">
+    <circle cx="80" cy="100" r="26" fill="#0f6e66"/><text x="80" y="109" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+    <rect x="124" y="74" width="620" height="52" rx="10" fill="#ffe08a"/><text x="144" y="108" font-weight="700">Copia di sicurezza: file e database</text>
+    <circle cx="80" cy="185" r="26" fill="#0f6e66"/><text x="80" y="194" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+    <rect x="124" y="159" width="620" height="52" rx="10" fill="#fff" stroke="#d9d3c7" stroke-width="2"/><text x="144" y="193">Un aggiornamento alla volta</text>
+    <circle cx="80" cy="270" r="26" fill="#0f6e66"/><text x="80" y="279" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+    <rect x="124" y="244" width="620" height="52" rx="10" fill="#fff" stroke="#d9d3c7" stroke-width="2"/><text x="144" y="278">Verifica home, moduli e carrello</text>
+    <circle cx="80" cy="355" r="26" fill="#0f6e66"/><text x="80" y="364" text-anchor="middle" fill="#fff" font-weight="700">4</text>
+    <rect x="124" y="329" width="620" height="52" rx="10" fill="#fff" stroke="#d9d3c7" stroke-width="2"/><text x="144" y="363">Note di versione per i salti importanti</text>
+    <circle cx="80" cy="440" r="26" fill="#0f6e66"/><text x="80" y="449" text-anchor="middle" fill="#fff" font-weight="700">5</text>
+    <rect x="124" y="414" width="620" height="52" rx="10" fill="#fff" stroke="#d9d3c7" stroke-width="2"/><text x="144" y="448">Elimina i plugin che non usi</text>
+  </g>
+</svg>

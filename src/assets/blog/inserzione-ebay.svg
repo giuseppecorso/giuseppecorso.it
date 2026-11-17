@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" font-family="Inter, Arial, Helvetica, sans-serif">
+  <rect width="800" height="520" rx="16" fill="#faf7f2"/>
+  <!-- phone -->
+  <rect x="60" y="30" width="270" height="460" rx="32" fill="#23262b"/>
+  <rect x="76" y="62" width="238" height="396" rx="10" fill="#ffffff"/>
+  <rect x="160" y="42" width="70" height="8" rx="4" fill="#4a4f57"/>
+  <!-- photo gallery -->
+  <rect x="90" y="76" width="210" height="130" rx="6" fill="#e7f1ef"/>
+  <path d="M120 186 l40 -50 l30 34 l20 -22 l40 38 z" fill="#0f6e66" opacity=".55"/>
+  <circle cx="250" cy="106" r="12" fill="#ffe08a"/>
+  <g fill="#cfe3df"><rect x="90" y="214" width="48" height="34" rx="4"/><rect x="144" y="214" width="48" height="34" rx="4"/><rect x="198" y="214" width="48" height="34" rx="4"/><rect x="252" y="214" width="48" height="34" rx="4"/></g>
+  <!-- title, price -->
+  <rect x="90" y="262" width="200" height="12" rx="6" fill="#23262b"/>
+  <rect x="90" y="282" width="150" height="12" rx="6" fill="#23262b"/>
+  <text x="90" y="324" font-size="22" font-weight="700" fill="#23262b">49,00 €</text>
+  <rect x="180" y="306" width="120" height="26" rx="13" fill="#ffe08a"/>
+  <text x="240" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#23262b">Spedizione inclusa</text>
+  <!-- description -->
+  <rect x="90" y="350" width="120" height="10" rx="5" fill="#0f6e66"/>
+  <g fill="#9aa0a6"><circle cx="96" cy="380" r="4"/><rect x="108" y="375" width="170" height="9" rx="4"/><circle cx="96" cy="402" r="4"/><rect x="108" y="397" width="150" height="9" rx="4"/><circle cx="96" cy="424" r="4"/><rect x="108" y="419" width="160" height="9" rx="4"/></g>
+
+  <!-- callouts -->
+  <g stroke="#0f6e66" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M300 160 H420"/><path d="M300 318 H420"/><path d="M290 400 H420"/>
+  </g>
+  <g font-size="24" fill="#23262b">
+    <circle cx="446" cy="160" r="22" fill="#0f6e66"/><text x="446" y="168" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+    <text x="482" y="152" font-weight="700">Fotografie complete</text>
+    <text x="482" y="182" font-size="20" fill="#4a4f57">angolazioni, dettagli, difetti</text>
+    <circle cx="446" cy="318" r="22" fill="#0f6e66"/><text x="446" y="326" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+    <text x="482" y="310" font-weight="700">Prezzo totale chiaro</text>
+    <text x="482" y="340" font-size="20" fill="#4a4f57">spedizione indicata subito</text>
+    <circle cx="446" cy="400" r="22" fill="#0f6e66"/><text x="446" y="408" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+    <text x="482" y="392" font-weight="700">Descrizione leggibile</text>
+    <text x="482" y="422" font-size="20" fill="#4a4f57">titoli ed elenchi brevi</text>
+  </g>
+</svg>

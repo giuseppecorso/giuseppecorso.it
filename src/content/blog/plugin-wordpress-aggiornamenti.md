@@ -7,6 +7,8 @@ date: 2026-11-17
 
 I plugin sono il punto di forza di WordPress e, allo stesso tempo, l'origine di molti dei suoi problemi: rallentamenti, conflitti, pagine bianche dopo un aggiornamento. Con qualche regola nella scelta e una procedura ordinata negli aggiornamenti, la maggior parte di questi problemi si evita.
 
+![I cinque passi per aggiornare WordPress: copia di sicurezza, un aggiornamento alla volta, verifica delle pagine principali, note di versione, eliminazione dei plugin inutilizzati](../../assets/blog/aggiornare-wordpress.svg)
+
 ## Come scegliere un plugin
 
 - **Installalo solo se serve.** Ogni plugin aggiunge codice da caricare e da mantenere aggiornato. Se una funzione si ottiene con le impostazioni del tema o con poche righe di CSS, è la soluzione migliore.
