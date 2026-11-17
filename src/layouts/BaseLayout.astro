@@ -63,6 +63,7 @@ const path = Astro.url.pathname;
         </button>
         <nav id="menu" aria-label="Principale">
           <ul>
+            <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
             <li><a href="/progetti/" aria-current={path.startsWith('/progetti') ? 'page' : undefined}>Progetti</a></li>
             <li><a href="/servizi/" aria-current={path.startsWith('/servizi') ? 'page' : undefined}>Servizi</a></li>
             <li><a href="/chi-sono/" aria-current={path.startsWith('/chi-sono') ? 'page' : undefined}>Chi sono</a></li>
@@ -112,19 +113,48 @@ const path = Astro.url.pathname;
     )}
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>© {new Date().getFullYear()} {SITE.name}</p>
-        <ul>
-          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          <li><a href="/servizi/">Servizi</a></li>
-          <li><a href="/sito-web-bb/">Siti per B&B</a></li>
-          <li><a href="/riparazione-sito-wordpress/">Riparazioni WordPress</a></li>
-          <li><a href="/automazioni-pdf-excel/">Automazioni PDF ed Excel</a></li>
-          <li><a href={SITE.github} rel="noopener">GitHub</a></li>
-          <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
-          <li><a href={SITE.fiverr} rel="noopener">Fiverr</a></li>
-          <li><a href="/privacy/">Privacy</a></li>
-        </ul>
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <p class="footer-name"><span>Giuseppe</span> <b>Corso</b></p>
+          <p>Siti web, automazioni e applicazioni su misura per aziende e professionisti.</p>
+          <ul>
+            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li><a href={`tel:${SITE.phone.replace(/ /g, '')}`}>{SITE.phone}</a></li>
+          </ul>
+        </div>
+        <nav aria-labelledby="f-servizi">
+          <h2 id="f-servizi">Servizi</h2>
+          <ul>
+            <li><a href="/sito-web-bb/">Siti per B&B e case vacanze</a></li>
+            <li><a href="/riparazione-sito-wordpress/">Riparazione siti WordPress</a></li>
+            <li><a href="/automazioni-pdf-excel/">Estrazione dati da PDF</a></li>
+            <li><a href="/servizi/">Tutti i servizi</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-sito">
+          <h2 id="f-sito">Il sito</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/progetti/">Progetti</a></li>
+            <li><a href="/kit-host-italia/">Kit Host Italia</a></li>
+            <li><a href="/chi-sono/">Chi sono</a></li>
+            <li><a href="/contatti/">Contatti</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-profili">
+          <h2 id="f-profili">Profili</h2>
+          <ul>
+            <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
+            <li><a href={SITE.github} rel="noopener">GitHub</a></li>
+            <li><a href={SITE.fiverr} rel="noopener">Fiverr</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© {new Date().getFullYear()} {SITE.name}</p>
+          <a href="/privacy/">Privacy</a>
+        </div>
       </div>
     </footer>
 
@@ -139,19 +169,27 @@ const path = Astro.url.pathname;
 
 <style>
   .site-header { border-bottom: 1px solid var(--line); }
-  nav ul, .footer-inner ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-  nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
-  nav a:not(.btn):hover, nav a:not(.btn)[aria-current='page'] { color: var(--accent); text-decoration: underline; }
+  #menu ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  #menu a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
+  #menu a:not(.btn):hover, #menu a:not(.btn)[aria-current='page'] { color: var(--accent); text-decoration: underline; }
   .closing-inner { display: grid; gap: 1.5rem; align-items: center; }
   .closing h2 { margin-bottom: .5rem; }
   .closing .lead { margin: 0; }
   .closing .btn-row { margin-top: 0; }
   @media (min-width: 56rem) { .closing-inner { grid-template-columns: 1fr auto; gap: 3rem; } }
-  .site-footer { background: var(--ink); border-top: 1px solid #3a3e45; padding: 2rem 0; color: #c9ccd1; font-size: .95rem; }
-  .site-footer a { color: #fff; }
-  .site-footer a:hover { color: var(--mint); }
-  .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; align-items: center; }
-  .footer-inner p { margin: 0; }
+  /* classic footer: brand and contacts, link columns, bottom bar */
+  .site-footer { background: var(--ink); color: #c9ccd1; font-size: .95rem; padding: 3.5rem 0 0; }
+  .site-footer a { color: #fff; text-decoration: none; }
+  .site-footer a:hover { color: var(--mint); text-decoration: underline; }
+  .footer-grid { display: grid; gap: 2.25rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  @media (min-width: 56rem) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 3rem; } }
+  .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .footer-grid h2 { font-family: var(--font-body); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); margin: 0 0 1rem; }
+  .footer-brand p { margin: 0 0 1rem; max-width: 22rem; }
+  .footer-name { display: inline-flex; font-weight: 800; font-size: 1.15rem; text-transform: uppercase; color: #fff; line-height: 1; }
+  .footer-name b { color: var(--mint); }
+  .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-top: 1px solid #3a3e45; font-size: .875rem; }
+  .footer-bottom p { margin: 0; }
   /* floating WhatsApp button; the footer gets extra room so it never hides the last links */
   .wa-float {
     position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
@@ -160,7 +198,7 @@ const path = Astro.url.pathname;
   }
   .wa-float:hover { background: #1ebe5a; color: #fff; }
   .wa-float:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
-  .site-footer { padding-bottom: 5.5rem; }
+  @media (max-width: 47.99rem) { .site-footer { padding-bottom: 4.5rem; } }
   @media print { .wa-float { display: none; } }
   /* hamburger: only below 48rem, and only when the script has run */
   .menu-toggle { display: none; }
@@ -178,11 +216,11 @@ const path = Astro.url.pathname;
     .menu-toggle[aria-expanded='true'] .bars { background: transparent; }
     .menu-toggle[aria-expanded='true'] .bars::before { transform: translateY(7px) rotate(45deg); }
     .menu-toggle[aria-expanded='true'] .bars::after { transform: translateY(-7px) rotate(-45deg); }
-    :global(.has-menu) nav { display: none; flex-basis: 100%; }
-    :global(.has-menu) nav.open { display: block; }
-    nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 0 .75rem; }
-    nav a:not(.btn) { display: block; padding: .85rem .25rem; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
-    nav .btn { display: block; text-align: center; margin-top: 1rem; }
+    :global(.has-menu) #menu { display: none; flex-basis: 100%; }
+    :global(.has-menu) #menu.open { display: block; }
+    #menu ul { flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 0 .75rem; }
+    #menu a:not(.btn) { display: block; padding: .85rem .25rem; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
+    #menu .btn { display: block; text-align: center; margin-top: 1rem; }
   }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; padding-bottom: 1rem; }
   .brand { display: flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; }
