@@ -49,7 +49,7 @@ const l = t.landing;
           <a class="btn btn--primary" href="#modulo">{l.quote}</a>
           <a class="btn btn--whatsapp" href={whatsappLink(p.whatsappText)} rel="noopener">{t.whatsapp.label}</a>
         </div>
-        <p class="phone-line">{l.phoneLead} <a href={tel}>{l.callMe} {SITE.phone}</a></p>
+        <p class="phone-line">{l.phoneLead} <a href={tel}>{l.callMe}</a></p>
       </div>
       <div class="hero-media"><slot name="media" /></div>
     </div>
@@ -133,7 +133,7 @@ const l = t.landing;
         <h2 id="form-title">{p.formTitle}</h2>
         <p class="lead">{p.formLead}</p>
         <ul class="checklist">{l.checklist.map((x) => <li>{x}</li>)}</ul>
-        <p>{l.orWhatsapp} <a href={whatsappLink(p.whatsappText)} rel="noopener">{l.writeWhatsapp}</a> {l.orCall} <a href={tel}>{SITE.phone}</a>.</p>
+        <p>{l.orWhatsapp} <a href={whatsappLink(p.whatsappText)} rel="noopener">{l.writeWhatsapp}</a> {l.orCall} <a href={tel}>{l.callMe.toLowerCase()}</a>.</p>
       </div>
       <div class="card form-card">
         <ContactForm topic={p.topic} submitLabel={l.submit} />
