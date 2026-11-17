@@ -21,7 +21,8 @@ const jsonLd = {
   jsonLd={jsonLd}
   eyebrow="Siti web per B&B e case vacanze"
   headline={['Il sito del tuo B&B,', 'online in 48 ore.']}
-  lead="Un sito professionale, responsive e ottimizzato SEO, con cui gli ospiti ti scrivono direttamente. Mi occorrono solo le fotografie della struttura: alla redazione dei testi posso provvedere io."
+  lead="Un sito professionale, responsive e ottimizzato SEO, con la possibilità di integrare un sistema di prenotazione diretta. Tutto ciò che mi occorre per realizzarlo è elencato"
+  leadLink={{ href: '#cosa-mi-serve', text: 'nella sezione dedicata' }}
   points={[
     'Online in 48 ore dalla consegna del materiale',
     'Responsive: perfetto su telefono, tablet e computer',
@@ -74,7 +75,7 @@ const jsonLd = {
   faq={[
     { q: 'Davvero 48 ore?', a: 'Sì, per il sito base, contate da quando ho ricevuto le foto e le informazioni sulla struttura. Se mancano le foto, i tempi li trovi scritti nel preventivo.' },
     { q: 'Non ho foto né testi: posso avere il sito lo stesso?', a: 'Sì. La redazione dei testi è inclusa già nel sito base, a partire dalle informazioni che mi fornisci. Se non disponi di fotografie, la formula completa comprende la selezione e la preparazione delle immagini.' },
-    { q: 'Gli ospiti possono contattarmi dal sito?', a: 'Sì: il sito ha un modulo con cui ti chiedono disponibilità e prezzo. Se ti serve altro, per esempio un calendario, scrivimelo e lo valuto nel preventivo.' },
+    { q: 'Gli ospiti possono prenotare direttamente dal sito?', a: 'Ogni sito include un modulo per le richieste di disponibilità. Su richiesta integro un sistema di prenotazione diretta con calendario delle disponibilità: la soluzione più adatta e il relativo costo sono indicati nel preventivo.' },
     { q: 'Ho già un dominio o un sito vecchio. È un problema?', a: 'No. Dimmelo nella richiesta: nel preventivo trovi come procedere.' },
     { q: 'Ti occupi anche della parte fiscale?', a: 'No, ma sto preparando Kit Host Italia, un template per tenere in ordine la parte fiscale di B&B e case vacanze: lo trovi nella pagina Servizi.' },
   ]}
@@ -93,6 +94,39 @@ const jsonLd = {
     fetchpriority="high"
     class="hero-shot"
   />
+
+  <section slot="intro" id="cosa-mi-serve" class="section section--soft" aria-labelledby="requisiti">
+    <div class="container">
+      <p class="eyebrow">Cosa mi serve</p>
+      <h2 id="requisiti">Il materiale per realizzare il sito</h2>
+      <p class="lead">Le 48 ore decorrono dalla ricezione del materiale indispensabile.</p>
+      <div class="grid grid--2 requirements">
+        <div class="card card--top">
+          <h3>Indispensabile</h3>
+          <ul class="checklist">
+            <li>Fotografie della struttura: camere, bagni, spazi comuni ed esterni, possibilmente in alta risoluzione</li>
+            <li>Nome e tipologia della struttura (B&B, casa vacanze, affittacamere)</li>
+            <li>Indirizzo e indicazioni per raggiungerla</li>
+            <li>Elenco degli alloggi, con numero di ospiti, posti letto e dotazioni di ciascuno</li>
+            <li>Servizi offerti: colazione, parcheggio, Wi-Fi, aria condizionata e simili</li>
+            <li>Recapiti da mostrare agli ospiti: email, telefono, WhatsApp</li>
+            <li>Codice Identificativo Nazionale (CIN) della struttura</li>
+          </ul>
+        </div>
+        <div class="card card--top">
+          <h3>Facoltativo</h3>
+          <ul class="checklist">
+            <li>Logo</li>
+            <li>Testi descrittivi: in alternativa li redigo io, a partire dalle informazioni fornite</li>
+            <li>Dominio già registrato, oppure il nome che preferisci</li>
+            <li>Link ai profili su Booking, Airbnb, Google e social</li>
+            <li>Orari di check-in e check-out e regole della casa</li>
+            <li>Per la prenotazione diretta: eventuale sistema o channel manager già in uso</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section slot="example" class="section section--soft" aria-labelledby="esempio">
     <div class="container example">
@@ -113,6 +147,8 @@ const jsonLd = {
 <style is:global>
   .hero-shot, .example-shot { width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(35, 38, 43, .18); }
   .hero-shot { transform: rotate(1.5deg); }
+  .requirements { margin-top: 2rem; }
+  .requirements .checklist { margin: 0; }
   .example { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 56rem) { .example { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 </style>
