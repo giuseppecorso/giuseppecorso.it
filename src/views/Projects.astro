@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { langOf } from '../i18n';
+import character from '../assets/personaggio/personaggio-lavagna.jpg';
 
 // Projects page, shared by /progetti/ and /en/projects/.
 const lang = langOf(Astro.url.pathname);
@@ -26,6 +27,7 @@ const c = {
     close: 'Chiudi la scheda', softwareProject: 'Progetto software',
     problem: 'Il problema', solution: 'La soluzione',
     visit: 'Visita il sito →', techDetails: 'Dettagli tecnici →',
+    alt: 'Giuseppe Corso disegnato a matita mentre traccia lo schema di un'applicazione su una lavagna digitale trasparente',
   },
   en: {
     title: 'Software projects and websites — Giuseppe Corso',
@@ -42,16 +44,28 @@ const c = {
     close: 'Close the card', softwareProject: 'Software project',
     problem: 'The problem', solution: 'The solution',
     visit: 'Visit the website →', techDetails: 'Technical details →',
+    alt: 'Pencil drawing of Giuseppe Corso sketching an application diagram on a transparent digital whiteboard',
   },
 }[lang];
 ---
 
 <BaseLayout title={c.title} description={c.description}>
   <section class="section intro">
-    <div class="container">
-      <p class="eyebrow">Portfolio</p>
-      <h1>{c.h1}</h1>
-      <p class="lead">{c.lead}</p>
+    <div class="container intro-inner">
+      <div>
+        <p class="eyebrow">Portfolio</p>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+      <Image
+        src={character}
+        alt={c.alt}
+        widths={[300, 600]}
+        sizes="(min-width: 48rem) 300px, 70vw"
+        loading="eager"
+        fetchpriority="high"
+        class="character"
+      />
     </div>
   </section>
 
@@ -322,6 +336,9 @@ const c = {
 
 <style>
   .intro { padding-bottom: 1rem; }
+  .intro-inner { display: grid; gap: 2rem; align-items: center; }
+  .character { justify-self: center; width: min(70vw, 300px); height: auto; mix-blend-mode: multiply; }
+  @media (min-width: 48rem) { .intro-inner { grid-template-columns: 1fr auto; gap: 4rem; } }
   .carousel { padding-top: 3rem; }
   .carousel-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; }
   .carousel-head h2 { margin: 0; }
