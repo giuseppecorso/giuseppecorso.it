@@ -64,11 +64,13 @@ const prodotti = defineCollection({
 // Blog (Italian only): one Markdown file = one article at /blog/<file-name>/.
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({
+  schema: ({ image }: SchemaContext) => z.object({
     title: z.string(),
     seoTitle: z.string(),
     description: z.string(),
     category: z.enum(['WordPress', 'E-commerce', 'Automazioni']),
+    // preview image on the blog index (decorative there: the title sits next to it)
+    cover: image(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
   }),

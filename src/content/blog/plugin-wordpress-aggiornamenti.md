@@ -3,6 +3,7 @@ title: "Plugin WordPress, come sceglierli e aggiornarli senza bloccare il sito"
 seoTitle: "Plugin WordPress: scelta e aggiornamenti — Giuseppe Corso"
 description: "Come scegliere i plugin WordPress, aggiornarli senza rischi e cosa fare se il sito si blocca dopo un aggiornamento: una procedura pratica in pochi passi."
 category: WordPress
+cover: "../../assets/blog/aggiornare-wordpress.svg"
 date: 2026-11-17
 ---
 

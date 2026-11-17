@@ -7,6 +7,9 @@ import character from '../../assets/personaggio/personaggio-scrittura.jpg';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const CATEGORIES = ['WordPress', 'E-commerce', 'Automazioni'];
+const PAGE = 6; // articles shown before "Mostra altri"
+const count = (c: string) => posts.filter((p) => p.data.category === c).length;
 ---
 
 <BaseLayout
@@ -34,16 +37,29 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
           class="character"
         />
       </div>
-      <div class="grid grid--3 posts">
-        {posts.map((p) => (
-          <article class="card card--link card--top">
-            <p class="date"><span class="cat">{p.data.category}</span> <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time></p>
-            <h2 class="h3"><a class="stretch" href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
-            <p>{p.data.description}</p>
-            <p class="go" aria-hidden="true">Leggi l'articolo →</p>
+      <!-- filters appear only with JavaScript; without it every article is listed -->
+      <div class="filters" role="group" aria-label="Filtra gli articoli per categoria" data-filters hidden>
+        <button type="button" aria-pressed="true" data-cat="">Tutti <span>{posts.length}</span></button>
+        {CATEGORIES.map((c) => (
+          <button type="button" aria-pressed="false" data-cat={c}>{c} <span>{count(c)}</span></button>
+        ))}
+      </div>
+
+      <div class="posts" data-posts data-page={PAGE}>
+        {posts.map((p, i) => (
+          <article class:list={['card card--link post-card', { featured: i === 0 }]} data-cat={p.data.category}>
+            <Image src={p.data.cover} alt="" loading={i === 0 ? 'eager' : 'lazy'} class="thumb" />
+            <div class="post-body">
+              <p class="date"><span class="cat">{p.data.category}</span> <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time></p>
+              <h2 class="h3"><a class="stretch" href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+              <p class="desc">{p.data.description}</p>
+              <p class="go" aria-hidden="true">Leggi l'articolo →</p>
+            </div>
           </article>
         ))}
       </div>
+      <p class="empty" data-empty hidden>Nessun articolo in questa categoria.</p>
+      <p class="more-row"><button type="button" class="btn btn--ghost" data-more hidden>Mostra altri articoli</button></p>
     </div>
   </section>
 </BaseLayout>
@@ -53,9 +69,72 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
   .intro h1 { font-size: clamp(2rem, 3.6vw, 2.75rem); max-width: 20em; }
   .character { justify-self: center; width: min(60vw, 260px); height: auto; mix-blend-mode: multiply; }
   @media (min-width: 48rem) { .intro { grid-template-columns: 1fr auto; gap: 4rem; } }
-  .posts { margin-top: 2.5rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.5rem; }
+  .filters button {
+    font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
+    padding: .45rem 1rem; border-radius: 999px; border: 2px solid var(--accent);
+    background: transparent; color: var(--accent-dark);
+  }
+  .filters button span { font-weight: 400; opacity: .8; margin-left: .2rem; }
+  .filters button[aria-pressed='true'] { background: var(--accent); color: #fff; }
+  .filters button:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
+
+  .posts { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+  @media (min-width: 48rem) { .posts { grid-template-columns: repeat(3, 1fr); } }
+  .post-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .post-card[hidden] { display: none; }
+  .post-card :global(.thumb) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #faf7f2; border-bottom: 1px solid var(--line); }
+  .post-body { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+  .post-body .go { margin-top: auto; }
+  @media (min-width: 48rem) {
+    .featured { grid-column: 1 / -1; flex-direction: row; }
+    .featured :global(.thumb) { width: 55%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+    .featured .post-body { justify-content: center; padding: 2rem 2.25rem; }
+    .featured .h3 { font-size: 1.6rem; }
+  }
+  .empty { margin-top: 1.5rem; color: var(--muted); }
+  .more-row { margin-top: 2rem; text-align: center; }
   .date { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; }
   .cat { display: inline-block; margin-right: .5rem; padding: .1rem .6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; font-size: .8rem; }
   .h3 { font-size: 1.25rem; line-height: 1.3; }
   .go { margin: 0; }
 </style>
+
+<script>
+  // Category filter + "show more". Reads/writes ?categoria= so a category can be linked directly.
+  const list = document.querySelector<HTMLElement>('[data-posts]');
+  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  const more = document.querySelector<HTMLButtonElement>('[data-more]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  if (list && filters && more && empty) {
+    const page = Number(list.dataset.page) || 6;
+    const cards = Array.from(list.querySelectorAll<HTMLElement>('.post-card'));
+    const buttons = Array.from(filters.querySelectorAll<HTMLButtonElement>('button'));
+    const valid = buttons.map((b) => b.dataset.cat);
+    let cat = new URLSearchParams(location.search).get('categoria') ?? '';
+    if (!valid.includes(cat)) cat = '';
+    let limit = page;
+
+    const render = () => {
+      const matching = cards.filter((c) => !cat || c.dataset.cat === cat);
+      cards.forEach((c) => { c.hidden = true; c.classList.remove('featured'); });
+      matching.slice(0, limit).forEach((c, i) => { c.hidden = false; if (i === 0) c.classList.add('featured'); });
+      more.hidden = matching.length <= limit;
+      empty.hidden = matching.length > 0;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      cat = b.dataset.cat ?? '';
+      limit = page;
+      const url = new URL(location.href);
+      if (cat) url.searchParams.set('categoria', cat); else url.searchParams.delete('categoria');
+      history.replaceState(null, '', url);
+      render();
+    }));
+    more.addEventListener('click', () => { limit += page; render(); });
+
+    filters.hidden = false;
+    render();
+  }
+</script>

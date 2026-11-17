@@ -3,6 +3,7 @@ title: "Errore critico su WordPress: cause e soluzioni passo per passo"
 seoTitle: "Errore critico WordPress: cause e soluzioni — Giuseppe Corso"
 description: "Il sito WordPress mostra un errore critico? Le cause più comuni, la modalità di ripristino e i passi per rimetterlo online senza perdere dati."
 category: WordPress
+cover: "../../assets/blog/errore-critico-wordpress.svg"
 date: 2026-11-17
 ---
 
