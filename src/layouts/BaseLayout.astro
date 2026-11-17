@@ -144,15 +144,15 @@ const current = (itHref: string) => {
     </main>
 
     {cta && (
-      <section class="section band band--ink closing" aria-labelledby="closing-title">
+      <section class="section band band--sun closing" aria-labelledby="closing-title">
         <div class="container closing-inner">
           <div>
             <h2 id="closing-title">{t.closing.title}</h2>
             <p class="lead">{t.closing.lead}</p>
           </div>
           <div class="btn-row">
-            <a class="btn btn--primary" href={link('/contatti/')}>{t.closing.cta}</a>
-            <a class="btn btn--light" href={link('/progetti/')}>{t.closing.projects}</a>
+            <a class="btn btn--solid" href={link('/contatti/')}>{t.closing.cta}</a>
+            <a class="btn btn--ghost" href={link('/progetti/')}>{t.closing.projects}</a>
           </div>
         </div>
       </section>
