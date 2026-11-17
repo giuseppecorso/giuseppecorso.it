@@ -233,10 +233,26 @@ const rendered = await Promise.all(progetti.map(async (p) => ({ p, Content: (awa
         toggle.setAttribute('aria-label', stopped ? 'Riprendi lo scorrimento automatico' : 'Ferma lo scorrimento automatico');
         toggle.textContent = stopped ? '▶' : '❚❚';
       });
-      carousel.addEventListener('pointerenter', () => { busy = true; });
-      carousel.addEventListener('pointerleave', () => { busy = false; });
-      carousel.addEventListener('focusin', () => { busy = true; });
-      carousel.addEventListener('focusout', () => { busy = false; });
+      // Mouse: passing over does not stop the drift; it pauses after the pointer rests for 3 s,
+      // or at once on a click/tap. It resumes when the pointer leaves. Keyboard focus pauses at once.
+      let rested = false;
+      let clicked = false;
+      let focused = false;
+      let restTimer = 0;
+      const update = () => { busy = rested || clicked || focused; };
+      const arm = () => {
+        clearTimeout(restTimer);
+        if (!rested) restTimer = window.setTimeout(() => { rested = true; update(); }, 3000);
+      };
+      carousel.addEventListener('pointerenter', arm);
+      carousel.addEventListener('pointermove', arm);
+      carousel.addEventListener('pointerdown', () => { clicked = true; update(); });
+      carousel.addEventListener('pointerleave', () => {
+        clearTimeout(restTimer);
+        rested = false; clicked = false; update();
+      });
+      carousel.addEventListener('focusin', (e) => { if ((e.target as Element).matches(':focus-visible')) { focused = true; update(); } });
+      carousel.addEventListener('focusout', () => { focused = false; update(); });
       // slow continuous drift (about 18 px per second), back and forth between the two ends.
       // Snap and smooth scrolling are switched off only while drifting, so manual scrolling still snaps.
       let direction = 1;
@@ -291,8 +307,9 @@ const rendered = await Promise.all(progetti.map(async (p) => ({ p, Content: (awa
     overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge);
     padding: 2.25rem var(--edge) 2.5rem;   /* vertical room for the lifted card and its glow */
-    scrollbar-width: thin; touch-action: pan-x pan-y;
+    scrollbar-width: none; touch-action: pan-x pan-y;   /* no scrollbar: arrows, drag and swipe remain */
   }
+  .track::-webkit-scrollbar { display: none; }
   @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
   .slide {
     position: relative; flex: 0 0 min(82vw, 25rem); scroll-snap-align: start;
