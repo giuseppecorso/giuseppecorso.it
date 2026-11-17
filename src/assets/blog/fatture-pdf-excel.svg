@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470" font-family="Inter, Arial, Helvetica, sans-serif">
+  <rect width="800" height="470" rx="16" fill="#faf7f2"/>
+  <text x="400" y="52" text-anchor="middle" font-size="28" font-weight="700" fill="#23262b">Dai PDF a Excel: tre metodi</text>
+  <!-- column headers -->
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <rect x="32" y="82" width="236" height="60" rx="12" fill="#fff" stroke="#d9d3c7" stroke-width="2"/>
+    <text x="150" y="120" fill="#23262b">A mano</text>
+    <rect x="282" y="82" width="236" height="60" rx="12" fill="#fff" stroke="#d9d3c7" stroke-width="2"/>
+    <text x="400" y="120" fill="#23262b">Power Query</text>
+    <rect x="532" y="82" width="236" height="60" rx="12" fill="#0f6e66"/>
+    <text x="650" y="120" fill="#fff">Su misura</text>
+  </g>
+  <!-- rows: label + dots (1-3) -->
+  <g font-size="20" fill="#4a4f57" text-anchor="middle">
+    <text x="400" y="188">Documenti al mese</text>
+    <text x="400" y="288">Controlli automatici</text>
+    <text x="400" y="388">Compila il tuo modello</text>
+  </g>
+  <g fill="#0f6e66">
+    <!-- volume -->
+    <circle cx="150" cy="222" r="10"/>
+    <circle cx="380" cy="222" r="10"/><circle cx="420" cy="222" r="10"/>
+    <circle cx="610" cy="222" r="10"/><circle cx="650" cy="222" r="10"/><circle cx="690" cy="222" r="10"/>
+    <!-- checks -->
+    <circle cx="610" cy="322" r="10"/><circle cx="650" cy="322" r="10"/><circle cx="690" cy="322" r="10"/>
+    <circle cx="400" cy="322" r="10"/>
+    <!-- template -->
+    <circle cx="380" cy="422" r="10"/><circle cx="420" cy="422" r="10"/>
+    <circle cx="610" cy="422" r="10"/><circle cx="650" cy="422" r="10"/><circle cx="690" cy="422" r="10"/>
+  </g>
+  <g fill="none" stroke="#c9c3b6" stroke-width="2">
+    <circle cx="130" cy="322" r="10"/><circle cx="170" cy="322" r="10"/>
+    <circle cx="130" cy="422" r="10"/><circle cx="170" cy="422" r="10"/>
+  </g>
+  <g font-size="16" fill="#4a4f57" text-anchor="middle">
+    <text x="150" y="350">a occhio</text>
+    <text x="150" y="450">a mano</text>
+  </g>
+</svg>

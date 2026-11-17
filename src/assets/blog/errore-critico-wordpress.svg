@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" font-family="Inter, Arial, Helvetica, sans-serif">
+  <rect width="800" height="520" rx="16" fill="#faf7f2"/>
+  <text x="400" y="52" text-anchor="middle" font-size="28" font-weight="700" fill="#23262b">Errore critico: cosa fare</text>
+  <!-- error box -->
+  <rect x="200" y="78" width="400" height="56" rx="10" fill="#fde2e1" stroke="#8a1f1a" stroke-width="2"/>
+  <text x="400" y="114" text-anchor="middle" font-size="22" font-weight="700" fill="#8a1f1a">Il sito mostra l'errore</text>
+  <path d="M400 134 V158" stroke="#23262b" stroke-width="3"/>
+  <!-- steps -->
+  <g font-size="22" fill="#23262b">
+    <rect x="120" y="160" width="560" height="52" rx="10" fill="#ffe08a"/>
+    <text x="140" y="194" font-weight="700">1  Email di ripristino → disattiva il plugin</text>
+    <path d="M400 212 V228" stroke="#23262b" stroke-width="3"/>
+    <rect x="120" y="230" width="560" height="52" rx="10" fill="#fff" stroke="#d9d3c7" stroke-width="2"/>
+    <text x="140" y="264">2  Leggi il registro degli errori</text>
+    <path d="M400 282 V298" stroke="#23262b" stroke-width="3"/>
+    <rect x="120" y="300" width="560" height="52" rx="10" fill="#fff" stroke="#d9d3c7" stroke-width="2"/>
+    <text x="140" y="334">3  Rinomina la cartella dei plugin</text>
+    <path d="M400 352 V368" stroke="#23262b" stroke-width="3"/>
+    <rect x="120" y="370" width="560" height="52" rx="10" fill="#fff" stroke="#d9d3c7" stroke-width="2"/>
+    <text x="140" y="404">4  Escludi il tema attivo</text>
+    <path d="M400 422 V438" stroke="#23262b" stroke-width="3"/>
+    <rect x="120" y="440" width="560" height="52" rx="10" fill="#0f6e66"/>
+    <text x="140" y="474" fill="#fff" font-weight="700">5  Ripristina la copia di sicurezza</text>
+  </g>
+</svg>

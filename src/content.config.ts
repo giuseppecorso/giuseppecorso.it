@@ -68,6 +68,7 @@ const blog = defineCollection({
     title: z.string(),
     seoTitle: z.string(),
     description: z.string(),
+    category: z.enum(['WordPress', 'E-commerce', 'Automazioni']),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
   }),
