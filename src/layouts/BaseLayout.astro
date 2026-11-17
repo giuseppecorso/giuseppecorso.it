@@ -4,7 +4,7 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/fraunces/wght.css';
 import '../styles/global.css';
 import logo from '../assets/logo-volto.png';
-import { SITE } from '../site';
+import { SITE, whatsappLink } from '../site';
 
 interface Props {
   title: string;
@@ -127,6 +127,13 @@ const path = Astro.url.pathname;
         </ul>
       </div>
     </footer>
+
+    <a class="wa-float" href={whatsappLink('Ciao Giuseppe, ti scrivo dal tuo sito.')} rel="noopener" aria-label="Scrivimi su WhatsApp">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+        <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M9.2 8.2c.3-.3.8-.3 1 .1l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.4.7.1 1-.6.7-1.5 1-2.4.7a7 7 0 0 1-4.7-4.7c-.3-.9 0-1.8.7-2.4Z" fill="currentColor" />
+      </svg>
+    </a>
   </body>
 </html>
 
@@ -145,6 +152,16 @@ const path = Astro.url.pathname;
   .site-footer a:hover { color: var(--mint); }
   .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; align-items: center; }
   .footer-inner p { margin: 0; }
+  /* floating WhatsApp button; the footer gets extra room so it never hides the last links */
+  .wa-float {
+    position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
+    display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    background: #1f7a4a; color: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+  }
+  .wa-float:hover { background: #17603a; color: #fff; }
+  .wa-float:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+  .site-footer { padding-bottom: 5.5rem; }
+  @media print { .wa-float { display: none; } }
   /* hamburger: only below 48rem, and only when the script has run */
   .menu-toggle { display: none; }
   @media (max-width: 47.99rem) {
