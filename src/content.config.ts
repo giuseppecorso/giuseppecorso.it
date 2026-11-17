@@ -61,4 +61,16 @@ const prodotti = defineCollection({
   }),
 });
 
-export const collections = { progetti, projectsEn, clienti, clientsEn, prodotti };
+// Blog (Italian only): one Markdown file = one article at /blog/<file-name>/.
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { progetti, projectsEn, clienti, clientsEn, prodotti, blog };

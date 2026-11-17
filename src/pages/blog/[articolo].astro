@@ -1,0 +1,58 @@
+---
+// One page per file in src/content/blog/.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((p) => ({ params: { articolo: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const { Content } = await render(p);
+const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: p.data.title,
+  description: p.data.description,
+  datePublished: iso(p.data.date),
+  dateModified: iso(p.data.updated ?? p.data.date),
+  inLanguage: 'it',
+  mainEntityOfPage: new URL(`/blog/${p.id}/`, Astro.site).href,
+  author: { '@type': 'Person', name: SITE.name, url: 'https://giuseppecorso.it/' },
+};
+---
+
+<BaseLayout title={p.data.seoTitle} description={p.data.description} jsonLd={jsonLd}>
+  <article class="section">
+    <div class="container post">
+      <p class="eyebrow"><a href="/blog/">Blog</a></p>
+      <h1>{p.data.title}</h1>
+      <p class="meta">
+        {SITE.name} · <time datetime={iso(p.data.date)}>{fmt.format(p.data.date)}</time>
+        {p.data.updated && <> · aggiornato il <time datetime={iso(p.data.updated)}>{fmt.format(p.data.updated)}</time></>}
+      </p>
+      <div class="body">
+        <Content />
+      </div>
+      <p class="back"><a href="/blog/">← Tutti gli articoli</a></p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post { max-width: 44rem; }
+  .post h1 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+  .meta { color: var(--muted); margin: 0 0 2rem; }
+  .body :global(h2) { margin-top: 2.25rem; font-size: 1.5rem; }
+  .body :global(li) { margin-bottom: .4rem; }
+  .body :global(table) { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: #fff; }
+  .body :global(th), .body :global(td) { text-align: left; padding: .6rem .8rem; border: 1px solid var(--line); vertical-align: top; }
+  .body :global(th) { background: var(--paper-deep); }
+  .body :global(code) { background: var(--paper-deep); padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+  .back { margin-top: 2.5rem; }
+</style>

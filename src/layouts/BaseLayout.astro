@@ -89,6 +89,7 @@ const current = (itHref: string) => {
             <li><a href={link('/')} aria-current={current('/')}>{t.nav.home}</a></li>
             <li><a href={link('/progetti/')} aria-current={current('/progetti/')}>{t.nav.projects}</a></li>
             <li><a href={link('/servizi/')} aria-current={current('/servizi/')}>{t.nav.services}</a></li>
+            {lang === 'it' && <li><a href="/blog/" aria-current={path.startsWith('/blog/') ? 'page' : undefined}>Blog</a></li>}
             <li><a href={link('/chi-sono/')} aria-current={current('/chi-sono/')}>{t.nav.about}</a></li>
             <li>
               <a class="lang-switch" href={switchHref} hreflang={t.switchTo.lang} lang={t.switchTo.lang} title={t.switchTo.title}>
@@ -182,6 +183,7 @@ const current = (itHref: string) => {
             <li><a href={link('/')}>{t.nav.home}</a></li>
             <li><a href={link('/progetti/')}>{t.nav.projects}</a></li>
             {lang === 'it' && <li><a href="/kit-host-italia/">{t.footer.kitHost}</a></li>}
+            {lang === 'it' && <li><a href="/blog/">Blog</a></li>}
             <li><a href={link('/chi-sono/')}>{t.nav.about}</a></li>
             <li><a href={link('/contatti/')}>{lang === 'it' ? 'Contatti' : 'Contact'}</a></li>
           </ul>

@@ -1,0 +1,41 @@
+---
+// Blog index (Italian only): newest articles first.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Blog — WordPress, e-commerce e automazioni | Giuseppe Corso"
+  description="Guide pratiche su WordPress, WooCommerce, PrestaShop, eBay e automazione dei documenti: come scegliere, aggiornare e risolvere i problemi più comuni."
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Blog</p>
+      <h1>Guide pratiche su siti web, <span class="mark">e-commerce e automazioni</span></h1>
+      <p class="lead">
+        Risposte alle domande che ricevo più spesso: come scegliere una piattaforma, come mantenere un sito WordPress e
+        come ridurre il lavoro manuale.
+      </p>
+      <div class="grid grid--3 posts">
+        {posts.map((p) => (
+          <article class="card card--link card--top">
+            <p class="date"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time></p>
+            <h2 class="h3"><a class="stretch" href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+            <p>{p.data.description}</p>
+            <p class="go" aria-hidden="true">Leggi l'articolo →</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .posts { margin-top: 2.5rem; }
+  .date { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; }
+  .h3 { font-size: 1.25rem; line-height: 1.3; }
+  .go { margin: 0; }
+</style>
