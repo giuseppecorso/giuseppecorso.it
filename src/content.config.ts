@@ -71,6 +71,8 @@ const blog = defineCollection({
     category: z.enum(['WordPress', 'E-commerce', 'Automazioni']),
     // preview image on the blog index (decorative there: the title sits next to it)
     cover: image(),
+    // short keyword shown big on the generated card cover
+    label: z.string().max(30),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
   }),

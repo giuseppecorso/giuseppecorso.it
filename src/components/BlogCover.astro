@@ -1,0 +1,55 @@
+---
+// Generated cover for blog cards: colour and icon by category, a short label per article.
+// Decorative (aria-hidden): the card title next to it carries the meaning.
+interface Props {
+  category: 'WordPress' | 'E-commerce' | 'Automazioni';
+  label: string;
+  class?: string;
+}
+const { category, label, class: extra } = Astro.props;
+const theme = { WordPress: 'wp', 'E-commerce': 'shop', Automazioni: 'auto' }[category];
+---
+
+<div class:list={['cover', `cover--${theme}`, extra]} aria-hidden="true">
+  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    {theme === 'wp' && <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />}
+    {theme === 'shop' && (
+      <>
+        <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" />
+        <circle cx="9.5" cy="20" r="1.4" />
+        <circle cx="17.5" cy="20" r="1.4" />
+      </>
+    )}
+    {theme === 'auto' && (
+      <>
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+        <path d="M14 3v5h5M9 13h6M9 17h4" />
+      </>
+    )}
+  </svg>
+  <span class="cat">{category}</span>
+  <span class="label">{label}</span>
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: .35rem;
+    padding: 1.25rem 1.4rem;
+    aspect-ratio: 16 / 9;
+  }
+  .icon { position: absolute; right: -.6rem; top: -.6rem; width: 46%; height: auto; opacity: .22; }
+  .cat { position: relative; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .label { position: relative; font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.1; font-weight: 600; max-width: 85%; }
+
+  .cover--wp { background: var(--accent); color: #fff; }
+  .cover--wp .cat { color: #fff; opacity: .9; }
+  .cover--shop { background: var(--cta); color: var(--ink); }
+  .cover--shop .cat { color: #6b4a00; }
+  .cover--auto { background: var(--ink); color: #fff; }
+  .cover--auto .cat { color: var(--mint); }
+</style>
