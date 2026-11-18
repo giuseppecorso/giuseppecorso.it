@@ -43,7 +43,29 @@ TOPICS = {
     "altro": "Altro",
 }
 
+# Spam filters (bots post straight to the endpoint, without loading the page).
+MIN_MS = 3000              # a person needs more than 3 s to fill in the form
+URL_RE = re.compile(r"https?://|www\.", re.IGNORECASE)
+CYRILLIC_RE = re.compile("[Ѐ-ӿ]")
+
 recent = defaultdict(deque)  # ip -> timestamps of accepted messages
+
+
+def spam_reason(name: str, message: str, elapsed: str) -> str:
+    """Why a submission looks automated, or "" if it looks human."""
+    try:
+        ms = int(elapsed)  # filled in by the page script at submit time
+    except ValueError:
+        return "no timer"
+    if ms < MIN_MS:
+        return "too fast"
+    if URL_RE.search(name) or "@" in name:
+        return "link in name"
+    if len(URL_RE.findall(message)) > 1:
+        return "links"
+    if CYRILLIC_RE.search(name + message):
+        return "cyrillic"
+    return ""
 
 
 def log(outcome: str) -> None:
@@ -133,6 +155,12 @@ class Handler(BaseHTTPRequestHandler):
         if lang == "en":
             topic += " (EN)"  # tells the owner to reply in English
         message = field("message")[:5000]
+
+        # Same as the honeypot: pretend success, send nothing.
+        reason = spam_reason(name, message, field("elapsed"))
+        if reason:
+            log(f"dropped: {reason}")
+            return self.redirect(ok_url)
 
         if len(name) < 2 or not EMAIL_RE.match(email) or len(message) < 10 or field("consent") != "on":
             log("rejected: validation")

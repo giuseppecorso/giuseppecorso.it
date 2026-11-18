@@ -18,7 +18,7 @@ sent = []
 app.send = lambda name, email, topic, message: sent.append((name, email, topic, message))
 
 VALID = {"name": "Mario Rossi", "email": "mario@example.com", "topic": "sito",
-         "message": "Vorrei un sito per il mio B&B", "consent": "on"}
+         "message": "Vorrei un sito per il mio B&B", "consent": "on", "elapsed": "45000"}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -64,6 +64,29 @@ class ContactTest(unittest.TestCase):
         self.assertEqual(self.post({**VALID, "website": "http://spam"}), (303, app.OK_URL))
         self.assertEqual(sent, [])
 
+    def assert_dropped(self, fields):
+        self.assertEqual(self.post(fields), (303, app.OK_URL))
+        self.assertEqual(sent, [])
+
+    def test_post_without_page_timer_is_dropped(self):
+        self.assert_dropped({k: v for k, v in VALID.items() if k != "elapsed"})
+
+    def test_too_fast_submission_is_dropped(self):
+        self.assert_dropped({**VALID, "elapsed": "800"})
+
+    def test_link_in_name_is_dropped(self):
+        self.assert_dropped({**VALID, "name": "Rnoohegk www.google.com"})
+
+    def test_many_links_in_message_are_dropped(self):
+        self.assert_dropped({**VALID, "message": "Visit https://a.example and www.b.example now"})
+
+    def test_cyrillic_text_is_dropped(self):
+        self.assert_dropped({**VALID, "message": "Вам перевод 199763 руб. забрать тут"})
+
+    def test_one_link_in_message_is_allowed(self):
+        self.post({**VALID, "message": "Il mio sito https://esempio.it mostra un errore critico"})
+        self.assertEqual(len(sent), 1)
+
     def test_missing_consent_is_rejected(self):
         fields = {k: v for k, v in VALID.items() if k != "consent"}
         self.assertEqual(self.post(fields), (303, app.ERROR_URL))
@@ -75,8 +98,8 @@ class ContactTest(unittest.TestCase):
         self.assertEqual(sent, [])
 
     def test_header_injection_is_flattened(self):
-        self.post({**VALID, "name": "Mario\r\nBcc: victim@example.com"})
-        self.assertEqual(sent[0][0], "Mario Bcc: victim@example.com")
+        self.post({**VALID, "name": "Mario\r\nX-Injected: yes"})
+        self.assertEqual(sent[0][0], "Mario X-Injected: yes")
         self.assertNotIn("\n", sent[0][0])
 
     def test_unknown_topic_falls_back(self):

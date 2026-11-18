@@ -1,6 +1,6 @@
 ---
 // Contact form: plain HTML POST to the small endpoint on the VPS (deploy/contact),
-// which emails the message. Works without JavaScript.
+// which emails the message. Needs JavaScript only for the anti-spam timer ("elapsed").
 import { UI, href, langOf } from '../i18n';
 
 interface Props {
@@ -17,6 +17,8 @@ const topics = Object.entries(f.topics);
 <form class="contact-form" method="post" action="/api/contact" id="modulo">
   <!-- tells the endpoint which thank-you / error page to show -->
   <input type="hidden" name="lang" value={lang} />
+  <!-- milliseconds spent on the page, set by the script below: the endpoint drops posts without it (bots) -->
+  <input type="hidden" name="elapsed" value="" />
   <!-- honeypot: must stay empty, bots fill it -->
   <div class="hp" aria-hidden="true">
     <label for="cf-website">{f.honeypot}</label>
@@ -82,6 +84,13 @@ const topics = Object.entries(f.topics);
     };
     form.addEventListener('input', save);
     form.addEventListener('submit', save);
+
+    // anti-spam timer: how long the visitor stayed on the page before sending
+    const start = performance.now();
+    form.addEventListener('submit', () => {
+      const elapsed = control('elapsed');
+      if (elapsed) elapsed.value = String(Math.round(performance.now() - start));
+    });
   }
 </script>
 
