@@ -1,0 +1,120 @@
+---
+// One page per file in src/content/errori/: what the error means, causes, how to fix it.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const errors = await getCollection('errori');
+  return errors.map((e) => ({ params: { errore: e.id }, props: { e } }));
+}
+
+const { e } = Astro.props;
+const { Content } = await render(e);
+
+// up to three other errors of the same group
+const related = (await getCollection('errori'))
+  .filter((o) => o.id !== e.id && o.data.group === e.data.group)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const url = new URL(`/errori-wordpress/${e.id}/`, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      headline: e.data.title,
+      description: e.data.description,
+      dateModified: iso(e.data.updated),
+      inLanguage: 'it',
+      proficiencyLevel: 'Beginner',
+      mainEntityOfPage: url,
+      author: { '@type': 'Person', name: SITE.name, url: 'https://giuseppecorso.it/' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Errori WordPress', item: new URL('/errori-wordpress/', Astro.site).href },
+        { '@type': 'ListItem', position: 2, name: e.data.title, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={e.data.seoTitle} description={e.data.description} jsonLd={jsonLd}>
+  <article class="section">
+    <div class="container sheet">
+      <p class="eyebrow"><a href="/errori-wordpress/">Errori WordPress</a> · {e.data.group}</p>
+      <h1>{e.data.title}</h1>
+      <p class="lead">{e.data.summary}</p>
+      {e.data.variants.length > 0 && (
+        <p class="variants">Lo trovi anche come: {e.data.variants.map((v, i) => <>{i > 0 && ' · '}<q>{v}</q></>)}</p>
+      )}
+
+      <aside class="quick card" aria-label="Assistenza">
+        <p><strong>Sito fermo e nessuna voglia di rischiare?</strong> Individuo la causa e lo rimetto online. Diagnosi e preventivo gratuiti, interventi da 49 €.</p>
+        <a class="btn btn--primary" href="/riparazione-sito-wordpress/">Chiedi una diagnosi</a>
+      </aside>
+
+      <p class="backup">Prima di modificare file o database, fai una copia di sicurezza completa del sito: file e database.</p>
+
+      <div class="body">
+        <Content />
+      </div>
+
+      <aside class="card card--link card--top service" aria-label="Servizio collegato">
+        <p class="eyebrow">Non hai risolto?</p>
+        <h2 class="h3"><a class="stretch" href="/riparazione-sito-wordpress/">Riparazione siti WordPress</a></h2>
+        <p>Mi descrivi il problema, individuo la causa e ti indico costo e tempi prima di intervenire. Lavoro con WordPress dal 2013.</p>
+        <p class="go" aria-hidden="true">Scopri il servizio →</p>
+      </aside>
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="simili">
+          <h2 id="simili" class="h3">Errori simili</h2>
+          <ul>
+            {related.map((o) => <li><a href={`/errori-wordpress/${o.id}/`}>{o.data.title}</a></li>)}
+          </ul>
+        </section>
+      )}
+
+      {e.data.sources.length > 0 && (
+        <p class="sources">
+          <strong>Fonti:</strong> {e.data.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="noopener">{s.label}</a></>)}
+        </p>
+      )}
+      <p class="meta">Aggiornato il <time datetime={iso(e.data.updated)}>{fmt.format(e.data.updated)}</time> · {SITE.name}</p>
+      <p class="back"><a href="/errori-wordpress/">← Tutti gli errori WordPress</a></p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .sheet { max-width: 44rem; }
+  .sheet h1 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); overflow-wrap: anywhere; }
+  .variants { color: var(--muted); font-size: .95rem; }
+  .variants q { font-style: italic; }
+  .quick { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; margin: 1.5rem 0; background: linear-gradient(135deg, #d6eee8 0%, #ecf7f3 60%, #fbf2d9 100%); }
+  .quick p { margin: 0; flex: 1 1 20rem; }
+  .backup { font-size: .95rem; padding: .75rem 1rem; border-left: 4px solid var(--cta); background: var(--sun); border-radius: 0 10px 10px 0; }
+  .body :global(h2) { margin-top: 2.25rem; font-size: 1.5rem; }
+  .body :global(h3) { margin-top: 1.5rem; font-size: 1.15rem; }
+  .body :global(li) { margin-bottom: .4rem; }
+  .body :global(pre) { overflow-x: auto; padding: 1rem; border-radius: 10px; background: var(--ink); color: #f4f1ea; font-size: .88rem; }
+  .body :global(code) { background: var(--paper-deep); padding: .1rem .35rem; border-radius: 4px; font-size: .9em; overflow-wrap: anywhere; }
+  .body :global(pre code) { background: none; padding: 0; color: inherit; overflow-wrap: normal; }
+  .h3 { font-size: 1.3rem; line-height: 1.3; }
+  .service { margin-top: 3rem; }
+  .service .go { margin: 0; }
+  .related { margin-top: 2.5rem; }
+  .related ul { padding-left: 1.2rem; }
+  .related li { margin-bottom: .5rem; }
+  .sources { margin-top: 2rem; font-size: .9rem; color: var(--muted); }
+  .meta { font-size: .9rem; color: var(--muted); }
+  .back { margin-top: 2rem; }
+</style>

@@ -1,6 +1,7 @@
 import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { ERROR_GROUPS } from './errori';
 
 const link = z.object({ label: z.string(), url: z.string() });
 
@@ -77,4 +78,24 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { progetti, projectsEn, clienti, clientsEn, prodotti, blog };
+// WordPress error library (Italian only): one Markdown file = one page at /errori-wordpress/<file-name>/.
+// The body follows a fixed outline: what it means, causes, how to fix.
+const errori = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/errori' }),
+  schema: z.object({
+    // the message as people type it into Google
+    title: z.string(),
+    seoTitle: z.string(),
+    description: z.string(),
+    group: z.enum(ERROR_GROUPS),
+    order: z.number(),
+    // one line shown under the title and in the index
+    summary: z.string(),
+    // other wordings of the same message (other translations, English original)
+    variants: z.array(z.string()).default([]),
+    sources: z.array(link).default([]),
+    updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { progetti, projectsEn, clienti, clientsEn, prodotti, blog, errori };

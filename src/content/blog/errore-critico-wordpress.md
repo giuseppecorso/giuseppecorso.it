@@ -55,6 +55,8 @@ Se il problema persiste, rinomina la cartella del tema attivo in `wp-content/the
 
 Se nessuno dei passi precedenti funziona, ripristina la copia di sicurezza più recente, file e database, fatta prima dell'ultimo aggiornamento. Per evitare che il problema si ripresenti, segui una procedura ordinata negli aggiornamenti: la trovi nell'articolo su [come scegliere e aggiornare i plugin WordPress](/blog/plugin-wordpress-aggiornamenti/).
 
+Se il messaggio che vedi è diverso, consulta la [guida agli errori WordPress più comuni](/errori-wordpress/): cause e soluzioni per ciascuno.
+
 ## Quando conviene chiedere aiuto
 
 Se il sito è un negozio online, se non hai una copia di sicurezza recente o se il registro segnala errori nel database, è meglio non procedere per tentativi. Con la [riparazione di siti WordPress](/riparazione-sito-wordpress/) la diagnosi e il preventivo sono gratuiti, prima di qualsiasi intervento.
