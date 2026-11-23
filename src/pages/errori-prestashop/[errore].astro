@@ -1,0 +1,14 @@
+---
+// One page per file in the erroriPrestashop collection.
+import { getCollection } from 'astro:content';
+import ErrorSheet from '../../components/errori/ErrorSheet.astro';
+
+export async function getStaticPaths() {
+  const errors = await getCollection('erroriPrestashop');
+  return errors.map((e) => ({ params: { errore: e.id }, props: { e } }));
+}
+
+const { e } = Astro.props;
+---
+
+<ErrorSheet lib="prestashop" entry={e} />

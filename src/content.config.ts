@@ -1,7 +1,7 @@
 import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { ERROR_GROUPS } from './errori';
+import { ERROR_GROUPS, PS_ERROR_GROUPS } from './errori';
 
 const link = z.object({ label: z.string(), url: z.string() });
 
@@ -78,16 +78,15 @@ const blog = defineCollection({
   }),
 });
 
-// WordPress error library (Italian only): one Markdown file = one page at /errori-wordpress/<file-name>/.
+// Error libraries (Italian only): one Markdown file = one page at /errori-<platform>/<file-name>/.
 // The body follows a fixed outline: what it means, causes, how to fix.
-const errori = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/errori' }),
-  schema: z.object({
+const errorSchema = <T extends readonly [string, ...string[]]>(groups: T) =>
+  z.object({
     // the message as people type it into Google
     title: z.string(),
     seoTitle: z.string(),
     description: z.string(),
-    group: z.enum(ERROR_GROUPS),
+    group: z.enum(groups),
     order: z.number(),
     // one line shown under the title and in the index
     summary: z.string(),
@@ -95,7 +94,14 @@ const errori = defineCollection({
     variants: z.array(z.string()).default([]),
     sources: z.array(link).default([]),
     updated: z.coerce.date(),
-  }),
+  });
+const errori = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/errori' }),
+  schema: errorSchema(ERROR_GROUPS),
+});
+const erroriPrestashop = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/errori-prestashop' }),
+  schema: errorSchema(PS_ERROR_GROUPS),
 });
 
-export const collections = { progetti, projectsEn, clienti, clientsEn, prodotti, blog, errori };
+export const collections = { progetti, projectsEn, clienti, clientsEn, prodotti, blog, errori, erroriPrestashop };

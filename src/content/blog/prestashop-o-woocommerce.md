@@ -47,4 +47,6 @@ Il software è gratuito in entrambi i casi. I costi reali sono l'hosting, il tem
 | Pochi prodotti, molti contenuti, grafica curata | WordPress con WooCommerce |
 | Migliaia di articoli aggiornati dai listini | PrestaShop |
 
+Hai già un negozio PrestaShop con un problema? Consulta la [guida agli errori PrestaShop più comuni](/errori-prestashop/).
+
 Devi scegliere la piattaforma o migliorare un negozio esistente? Lavoro con WordPress dal 2013 e con PrestaShop su cataloghi di migliaia di articoli: [descrivimi il progetto](/contatti/) e ricevi un preventivo gratuito.
