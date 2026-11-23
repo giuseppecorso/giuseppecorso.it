@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Reviews from '../components/Reviews.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import { SITE } from '../site';
 import { href, langOf } from '../i18n';
 import character from '../assets/personaggio/personaggio-benvenuto.jpg';
@@ -15,6 +16,16 @@ const link = (p: string) => href(p, lang);
 const works = (lang === 'en' ? await getCollection('clientsEn') : await getCollection('clienti'))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
+
+// icon for each card, by destination page
+const ICONS: Record<string, IconName> = {
+  '/riparazione-sito-wordpress/': 'wrench',
+  '/automazioni-pdf-excel/': 'document',
+  '/progetti/': 'code',
+  '/servizi/': 'briefcase',
+  '/kit-host-italia/': 'box',
+  '/chi-sono/': 'user',
+};
 
 const COPY = {
   it: {
@@ -34,6 +45,7 @@ const COPY = {
     alt: 'Giuseppe Corso disegnato a matita che saluta con la mano, con la polo verde',
     focusEyebrow: 'Servizi in evidenza',
     focusTitle: 'Due problemi che risolvo in tempi rapidi',
+    focusLead: 'Interventi con prezzo di partenza chiaro, diagnosi e preventivo gratuiti.',
     focus: [
       { href: '/riparazione-sito-wordpress/', title: 'Il tuo sito WordPress ha un problema?', price: 'da 49 €', text: 'Errori, lentezza, conflitti tra plugin: diagnosi e preventivo gratuiti prima di ogni intervento.' },
       { href: '/automazioni-pdf-excel/', title: 'Ricopi a mano i dati dai PDF?', price: 'da 150 €', text: 'Leggo i tuoi PDF, elaboro i dati con le tue regole e li consegno nel tuo modello Excel o CSV. Prova gratuita sui tuoi documenti.' },
@@ -41,6 +53,9 @@ const COPY = {
     focusGo: 'Scopri il servizio →',
     doorsEyebrow: 'Tre strade',
     doorsTitle: 'Scegli da dove iniziare',
+    doorsLead: 'Applicazioni realizzate, servizi con prezzi chiari e prodotti digitali.',
+    // facts shown next to the drawing: only real data (Fiverr reviews, WordPress since 2013)
+    badges: [['4,8', 'media recensioni Fiverr'], ['Dal 2013', 'siti WordPress'], ['Gratis', 'preventivo e diagnosi']],
     doors: [
       { title: 'Progetti', href: '/progetti/', text: 'Applicazioni progettate e messe in produzione: e-commerce full stack, analisi statistica, automazioni. Ognuna con demo e codice sorgente.', go: 'Vedi i progetti →' },
       { title: 'Servizi', href: '/servizi/', text: 'Riparazione di siti WordPress, automazione documenti PDF, siti per B&B. Prezzi trasparenti e preventivo gratuito.', go: 'Scopri i servizi →' },
@@ -67,6 +82,7 @@ const COPY = {
     alt: 'Pencil drawing of Giuseppe Corso waving, wearing a green polo shirt',
     focusEyebrow: 'Featured services',
     focusTitle: 'Two problems I solve quickly',
+    focusLead: 'Clear starting prices, with a free diagnosis and quote.',
     focus: [
       { href: '/riparazione-sito-wordpress/', title: 'Is your WordPress website broken?', price: 'from €49', text: 'Errors, slow pages, plugin conflicts: free diagnosis and quote before any work begins.' },
       { href: '/automazioni-pdf-excel/', title: 'Still copying data from PDFs by hand?', price: 'from €150', text: 'I read your PDFs, process the data with your rules and deliver it in your own Excel or CSV template. Free trial on your own documents.' },
@@ -74,6 +90,8 @@ const COPY = {
     focusGo: 'See the service →',
     doorsEyebrow: 'Three ways in',
     doorsTitle: 'Choose where to start',
+    doorsLead: 'Applications in production, services with clear prices, and my background.',
+    badges: [['4.8', 'average Fiverr rating'], ['Since 2013', 'WordPress websites'], ['Free', 'quote and diagnosis']],
     doors: [
       { title: 'Projects', href: '/progetti/', text: 'Applications designed and running in production: a full-stack e-commerce, statistical analysis, automations. Each one with a demo and source code.', go: 'See the projects →' },
       { title: 'Services', href: '/servizi/', text: 'WordPress website repair, PDF document automation, B&B websites. Transparent pricing and a free quote.', go: 'Explore the services →' },
@@ -114,25 +132,36 @@ const jsonLd = {
           <a class="btn btn--ghost" href={link('/progetti/')}>{COPY.ctaProjects}</a>
         </div>
       </div>
-      <Image
-        src={character}
-        alt={COPY.alt}
-        widths={[360, 720]}
-        sizes="(min-width: 48rem) 360px, 70vw"
-        loading="eager"
-        fetchpriority="high"
-        class="character"
-      />
+      <div class="hero-visual">
+        <Image
+          src={character}
+          alt={COPY.alt}
+          widths={[360, 720]}
+          sizes="(min-width: 48rem) 360px, 70vw"
+          loading="eager"
+          fetchpriority="high"
+          class="character"
+        />
+        <ul class="badges">
+          {COPY.badges.map(([big, small], i) => (
+            <li class={`badge badge--${i + 1}`}><strong>{big}</strong> <span>{small}</span></li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="section section--soft" aria-labelledby="in-evidenza">
     <div class="container">
-      <p class="eyebrow">{COPY.focusEyebrow}</p>
-      <h2 id="in-evidenza">{COPY.focusTitle}</h2>
+      <div class="section-head">
+        <p class="eyebrow">{COPY.focusEyebrow}</p>
+        <h2 id="in-evidenza">{COPY.focusTitle}</h2>
+        <p class="lead">{COPY.focusLead}</p>
+      </div>
       <div class="grid grid--2 focus">
         {COPY.focus.map((f) => (
-          <article class="card card--link card--top">
+          <article class="card card--link">
+            <Icon name={ICONS[f.href]} />
             <h3><a class="stretch" href={link(f.href)}>{f.title}</a></h3>
             <p class="price">{f.price}</p>
             <p>{f.text}</p>
@@ -145,12 +174,15 @@ const jsonLd = {
 
   <section class="section band" aria-labelledby="ingressi">
     <div class="container">
-      <p class="eyebrow">{COPY.doorsEyebrow}</p>
-      <h2 id="ingressi">{COPY.doorsTitle}</h2>
+      <div class="section-head">
+        <p class="eyebrow">{COPY.doorsEyebrow}</p>
+        <h2 id="ingressi">{COPY.doorsTitle}</h2>
+        <p class="lead">{COPY.doorsLead}</p>
+      </div>
       <div class="grid grid--3 doors">
-        {COPY.doors.map((d, i) => (
+        {COPY.doors.map((d) => (
           <article class="card card--link">
-            <p class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+            <Icon name={ICONS[d.href]} />
             <h3><a class="stretch" href={d.href.startsWith('/kit-host') ? d.href : link(d.href)}>{d.title}</a></h3>
             <p>{'strong' in d && d.strong && <><strong>{d.strong}</strong>: </>}{d.text}</p>
             <p class="go" aria-hidden="true">{d.go}</p>
@@ -216,14 +248,34 @@ const jsonLd = {
   .hero { padding-top: 4.5rem; padding-bottom: 4.5rem; }
   .hero-inner { display: grid; gap: 2.5rem; align-items: center; }
   .hero h1 { font-size: clamp(2.1rem, 4.3vw, 3.2rem); max-width: 17em; }
-  .character { justify-self: center; width: min(70vw, 360px); height: auto; mix-blend-mode: multiply; }
+  .character { display: block; width: min(70vw, 360px); height: auto; mix-blend-mode: multiply; }
   @media (min-width: 48rem) {
     .hero-inner { grid-template-columns: 1fr auto; gap: 3rem; }
   }
-  .focus { margin-top: 2rem; }
+  .focus { margin-top: 0; }
+
+  /* real facts floating around the drawing */
+  .hero-visual { position: relative; justify-self: center; }
+  .badges { list-style: none; margin: 0; padding: 0; }
+  .badge {
+    position: absolute; display: flex; flex-direction: column; line-height: 1.15;
+    background: #fff; border: 1px solid #ece5d9; border-radius: 12px;
+    padding: .55rem .85rem; box-shadow: 0 10px 26px rgba(35, 38, 43, .12);
+    font-size: .8rem; color: var(--muted); white-space: nowrap;
+  }
+  .badge strong { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent-dark); }
+  .badge--1 { top: 8%; left: -12%; }
+  .badge--2 { top: 42%; right: -14%; }
+  .badge--3 { bottom: 8%; left: -6%; }
+  @media (max-width: 30rem) {
+    .badge { font-size: .72rem; padding: .45rem .65rem; }
+    .badge strong { font-size: 1.1rem; }
+    .badge--1 { left: -4%; }
+    .badge--2 { right: -4%; }
+    .badge--3 { left: 0; }
+  }
   .focus .price { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; margin: .25rem 0 .75rem; color: var(--accent-dark); }
-  .doors { margin-top: 2rem; }
-  .num { font-family: var(--font-display); font-size: 1rem; color: var(--accent); margin: 0 0 1.25rem; letter-spacing: .08em; }
+  .doors { margin-top: 0; }
   .go { margin: 0; }
 
   .works-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; margin-bottom: 2rem; }

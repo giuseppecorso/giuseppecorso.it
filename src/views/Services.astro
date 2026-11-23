@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Reviews from '../components/Reviews.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import character from '../assets/personaggio/personaggio-presenta.jpg';
 import { SITE, whatsappLink } from '../site';
 import { UI, href, langOf, tel } from '../i18n';
@@ -28,6 +29,9 @@ const c = {
     ],
     pricedEyebrow: 'Con prezzo chiaro',
     pricedTitle: 'Tre servizi pronti da chiedere',
+    pricedLead: "Prezzi di partenza chiari: l'importo definitivo è indicato nel preventivo gratuito, prima di iniziare.",
+    featured: 'Prova gratuita',
+    quoteLead: 'Progetti più ampi, da valutare insieme con un preventivo su misura.',
     go: "Scopri l'offerta →",
     quoteEyebrow: 'Su preventivo',
     quoteTitle: 'Altri servizi offerti',
@@ -54,6 +58,9 @@ const c = {
     ],
     pricedEyebrow: 'Clear starting prices',
     pricedTitle: 'Three services, ready to order',
+    pricedLead: 'Clear starting prices: the final amount is stated in the free quote, before any work begins.',
+    featured: 'Free trial',
+    quoteLead: 'Larger projects, scoped together with a tailored quote.',
     go: 'See the offer →',
     quoteEyebrow: 'On quote',
     quoteTitle: 'More services',
@@ -65,6 +72,14 @@ const c = {
     fiverr: ['Prefer a job with payment handled by a platform? The same services are available', 'on my Fiverr profile'],
   },
 }[lang];
+
+// icons: priced services by page, the others in order (WordPress, PrestaShop)
+const SERVICE_ICON: Record<string, IconName> = {
+  '/riparazione-sito-wordpress/': 'wrench',
+  '/automazioni-pdf-excel/': 'document',
+  '/sito-web-bb/': 'home',
+};
+const OTHER_ICONS: IconName[] = ['layout', 'cart'];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -103,13 +118,18 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="section band" aria-labelledby="prezzo-chiaro">
+  <section class="section section--soft" aria-labelledby="prezzo-chiaro">
     <div class="container">
-      <p class="eyebrow">{c.pricedEyebrow}</p>
-      <h2 id="prezzo-chiaro">{c.pricedTitle}</h2>
-      <div class="grid grid--3 services">
-        {c.services.map((s) => (
-          <div class="card card--link card--top service">
+      <div class="section-head">
+        <p class="eyebrow">{c.pricedEyebrow}</p>
+        <h2 id="prezzo-chiaro">{c.pricedTitle}</h2>
+        <p class="lead">{c.pricedLead}</p>
+      </div>
+      <div class="grid grid--3 services priced">
+        {c.services.map((s, i) => (
+          <div class:list={['card card--link service', { featured: i === 1 }]}>
+            {i === 1 && <p class="ribbon">{c.featured}</p>}
+            <Icon name={SERVICE_ICON[s.href]} />
             <h3><a class="stretch" href={link(s.href)}>{s.title}</a></h3>
             <p class="price">{s.price}</p>
             <p>{s.text}</p>
@@ -121,18 +141,23 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="section section--soft" aria-labelledby="preventivo">
+  <section class="section" aria-labelledby="preventivo">
     <div class="container">
-      <p class="eyebrow">{c.quoteEyebrow}</p>
-      <h2 id="preventivo">{c.quoteTitle}</h2>
+      <div class="section-head">
+        <p class="eyebrow">{c.quoteEyebrow}</p>
+        <h2 id="preventivo">{c.quoteTitle}</h2>
+        <p class="lead">{c.quoteLead}</p>
+      </div>
       <div class="grid grid--3 services">
-        {c.others.map((o) => (
+        {c.others.map((o, i) => (
           <div class="card">
+            <Icon name={OTHER_ICONS[i]} />
             <h3>{o.title}</h3>
             <p>{o.text}</p>
           </div>
         ))}
         <div class="card">
+          <Icon name="code" />
           <h3>{c.apps.title}</h3>
           <p>{c.apps.text} <a href={link('/progetti/')}>{c.apps.link}</a>.</p>
         </div>
@@ -171,10 +196,17 @@ const jsonLd = {
   .btn--whatsapp { background: #1f7a4a; border-color: #1f7a4a; color: #fff; }
   .btn--whatsapp:hover { background: #17603a; border-color: #17603a; color: #fff; }
 
-  .services { margin-top: 2rem; }
+  .services { margin-top: 0; }
+  .priced { align-items: stretch; padding-top: .9rem; }
+  /* the middle offer stands out, as in a pricing table */
+  .service.featured { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 16px 40px rgba(15, 110, 102, .28); }
+  .service.featured a.stretch, .service.featured .price { color: #fff; }
+  .service.featured .go { color: var(--cta); }
+  .service.featured :global(.icon-badge) { background: #fff; color: var(--accent); }
+  .ribbon { position: absolute; top: -.85rem; left: 50%; transform: translateX(-50%); margin: 0; padding: .25rem .9rem; border-radius: 999px; background: var(--cta); color: var(--ink); font-size: .8rem; font-weight: 700; white-space: nowrap; }
   .service .price { font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; margin: .25rem 0 .75rem; color: var(--accent-dark); }
   .service .go { margin: 0; }
-  .note { margin: 1.5rem 0 0; color: #e9f5f3; }
+  .note { margin: 1.75rem 0 0; color: var(--muted); text-align: center; }
   .fiverr { margin: 1.75rem 0 0; max-width: 46rem; }
 
   .kit { display: grid; gap: 1.5rem; align-items: center; }
