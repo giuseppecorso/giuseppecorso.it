@@ -56,6 +56,7 @@ const COPY = {
     doorsLead: 'Applicazioni realizzate, servizi con prezzi chiari e prodotti digitali.',
     // facts shown next to the drawing: only real data (Fiverr reviews, WordPress since 2013)
     badges: [['4,8', 'media recensioni Fiverr'], ['Dal 2013', 'siti WordPress'], ['Gratis', 'preventivo e diagnosi']],
+    facts: [['★ 4,8', 'su Fiverr'], ['Dal 2013', 'WordPress'], ['Gratis', 'il preventivo']],
     doors: [
       { title: 'Progetti', href: '/progetti/', text: 'Applicazioni progettate e messe in produzione: e-commerce full stack, analisi statistica, automazioni. Ognuna con demo e codice sorgente.', go: 'Vedi i progetti →' },
       { title: 'Servizi', href: '/servizi/', text: 'Riparazione di siti WordPress, automazione documenti PDF, siti per B&B. Prezzi trasparenti e preventivo gratuito.', go: 'Scopri i servizi →' },
@@ -92,6 +93,7 @@ const COPY = {
     doorsTitle: 'Choose where to start',
     doorsLead: 'Applications in production, services with clear prices, and my background.',
     badges: [['4.8', 'average Fiverr rating'], ['Since 2013', 'WordPress websites'], ['Free', 'quote and diagnosis']],
+    facts: [['★ 4.8', 'on Fiverr'], ['Since 2013', 'WordPress'], ['Free', 'quotes']],
     doors: [
       { title: 'Projects', href: '/progetti/', text: 'Applications designed and running in production: a full-stack e-commerce, statistical analysis, automations. Each one with a demo and source code.', go: 'See the projects →' },
       { title: 'Services', href: '/servizi/', text: 'WordPress website repair, PDF document automation, B&B websites. Transparent pricing and a free quote.', go: 'Explore the services →' },
@@ -122,6 +124,10 @@ const jsonLd = {
       <div>
         <p class="eyebrow">{COPY.eyebrow}</p>
         <h1>{COPY.h1[0]} <span class="mark">{COPY.h1[1]}</span>.</h1>
+        <!-- phones: the same facts as a row of chips right under the title (the floating badges are hidden there) -->
+        <ul class="facts">
+          {COPY.facts.map(([big, small]) => <li><strong>{big}</strong> {small}</li>)}
+        </ul>
         <p class="lead">{COPY.lead}</p>
         <ul class="checklist">
           {COPY.points.map((x) => <li>{x}</li>)}
@@ -131,10 +137,6 @@ const jsonLd = {
           <a class="btn btn--primary" href={link('/servizi/')}>{COPY.ctaServices}</a>
           <a class="btn btn--ghost" href={link('/progetti/')}>{COPY.ctaProjects}</a>
         </div>
-        <!-- phones: the same facts as a row of chips (the floating badges are hidden there) -->
-        <ul class="facts">
-          {COPY.badges.map(([big, small]) => <li><strong>{big}</strong> {small}</li>)}
-        </ul>
       </div>
       <div class="hero-visual">
         <Image
@@ -274,8 +276,8 @@ const jsonLd = {
   .facts { display: none; }
   @media (max-width: 47.99rem) {
     .badges { display: none; }
-    .facts { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
-    .facts li { background: #fff; border: 1px solid #ece5d9; border-radius: 999px; padding: .3rem .8rem; font-size: .85rem; color: var(--muted); box-shadow: 0 4px 12px rgba(35, 38, 43, .06); }
+    .facts { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1rem 0 .5rem; }
+    .facts li { background: #fff; border: 1px solid #ece5d9; border-radius: 999px; padding: .3rem .75rem; font-size: .82rem; color: var(--muted); box-shadow: 0 4px 12px rgba(35, 38, 43, .06); }
     .facts strong { color: var(--accent-dark); }
   }
   .focus .price { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; margin: .25rem 0 .75rem; color: var(--accent-dark); }

@@ -141,10 +141,10 @@ section.hero, section.intro {
   :is(.hero-inner, .intro-inner, div.intro, .lost) { grid-template-columns: 1fr auto; column-gap: .75rem !important; row-gap: 0 !important; align-items: start; }
   :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child { display: contents; }
   :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child > * { grid-column: 1 / -1; }
-  :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child > :first-child { grid-column: 1; grid-row: 1; align-self: end; justify-self: start; }
-  :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child > h1 { grid-column: 1; grid-row: 2; }
+  :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child > :first-child { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
+  :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child > h1 { grid-column: 1; grid-row: 2; align-self: center; margin-bottom: 0; }
   :is(.hero-inner, .intro-inner, div.intro, .lost) > :is(.character, .hero-visual) {
-    grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end;
+    grid-column: 2; grid-row: 2; align-self: center; justify-self: end;
     width: min(32vw, 140px) !important; margin: 0 !important;
   }
   .hero-visual .character { width: 100% !important; }
