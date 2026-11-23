@@ -46,10 +46,14 @@ const theme = { WordPress: 'wp', 'E-commerce': 'shop', Automazioni: 'auto' }[cat
   .cat { position: relative; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .label { position: relative; font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.1; font-weight: 600; max-width: 85%; }
 
-  .cover--wp { background: var(--accent); color: #fff; }
-  .cover--wp .cat { color: #fff; opacity: .9; }
-  .cover--shop { background: var(--cta); color: var(--ink); }
+  .cover { color: var(--ink); }
+  .icon { color: var(--accent); }
+  .cover--wp { background: linear-gradient(135deg, #cfeae3 0%, #eef8f5 100%); }
+  .cover--wp .cat { color: var(--accent-dark); }
+  .cover--shop { background: linear-gradient(135deg, #ffe7a3 0%, #fff7e0 100%); }
   .cover--shop .cat { color: #6b4a00; }
-  .cover--auto { background: var(--ink); color: #fff; }
-  .cover--auto .cat { color: var(--mint); }
+  .cover--shop .icon { color: #a87400; }
+  .cover--auto { background: linear-gradient(135deg, #dfe3ea 0%, #f5f6f9 100%); }
+  .cover--auto .cat { color: #3d4350; }
+  .cover--auto .icon { color: #3d4350; }
 </style>

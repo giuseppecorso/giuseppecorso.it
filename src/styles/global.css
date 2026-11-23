@@ -122,6 +122,26 @@ h3 { font-size: 1.4rem; margin: 0 0 .5rem; }
   box-shadow: 0 4px 18px rgba(35, 38, 43, .06);
 }
 
+/* soft colour glow behind the opening section of a page */
+section.hero, section.intro {
+  background:
+    radial-gradient(ellipse 45% 55% at 88% 30%, rgba(15, 110, 102, .10), transparent 70%),
+    radial-gradient(ellipse 35% 45% at 5% 95%, rgba(255, 194, 51, .14), transparent 70%);
+}
+
+/* phones: buttons full width, so they read as part of the block above */
+@media (max-width: 40rem) {
+  .btn-row .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+}
+
+/* phones: the drawing goes above the text it faces, a little smaller */
+@media (max-width: 47.99rem) {
+  .character, .hero-visual { order: -1; }
+  .character { width: min(52vw, 220px) !important; }
+  .hero-visual .character { width: min(48vw, 200px) !important; }
+  .hero { padding-top: 2.5rem; }
+}
+
 /* centred section heading with a short intro */
 .section-head { text-align: center; max-width: 44rem; margin: 0 auto 2.5rem; }
 .section-head h2 { margin-bottom: 0; }
@@ -131,14 +151,16 @@ h3 { font-size: 1.4rem; margin: 0 0 .5rem; }
 .icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--accent); color: #fff; margin-bottom: 1.1rem; }
 .icon-badge svg { width: 1.5rem; height: 1.5rem; }
 
-/* ---------- colour bands ---------- */
-.band { background: var(--accent); color: #fff; }
-.band h2, .band h3 { color: #fff; }
-.band .eyebrow { color: #d6f5f0; }
-.band .lead { color: #e9f5f3; }
+/* ---------- colour bands ----------
+   Large surfaces use a soft pastel gradient of the brand teal with dark text;
+   the full teal stays for small accents (buttons, links, icons). */
+.band { background: linear-gradient(135deg, #d6eee8 0%, #ecf7f3 55%, #fbf2d9 100%); color: var(--ink); }
+.band h2, .band h3 { color: var(--ink); }
+.band .eyebrow { color: var(--accent-dark); }
+.band .lead { color: var(--ink); }
 .band .card, .band .card h3 { color: var(--ink); }
 .band--ink { background: var(--ink); }
-.band--sun { background: var(--sun); color: var(--ink); }
+.band--sun { background: linear-gradient(135deg, #fff0c4 0%, #fff8e6 55%, #e3f3ee 100%); color: var(--ink); }
 .band--sun h2, .band--sun h3 { color: var(--ink); }
 .band--sun .eyebrow { color: var(--accent-dark); }
 .band--sun .lead { color: var(--ink); }
@@ -152,7 +174,7 @@ h3 { font-size: 1.4rem; margin: 0 0 .5rem; }
   width: 1.25rem; height: 1.25rem; border-radius: 50%;
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
-.band .checklist li::before { background-color: var(--cta); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2323262b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.band--ink .checklist li::before { background-color: var(--cta); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2323262b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* a card that is one big link: lifts on hover */
 .card--link { position: relative; color: var(--ink); transition: transform .18s, box-shadow .18s, border-color .18s; }
