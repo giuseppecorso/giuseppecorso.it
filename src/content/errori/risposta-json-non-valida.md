@@ -1,6 +1,6 @@
 ---
 title: "Aggiornamento non riuscito. La risposta non è una risposta JSON valida"
-seoTitle: "«La risposta non è una risposta JSON valida» WordPress: soluzioni"
+seoTitle: "«Risposta JSON non valida» su WordPress: come risolvere"
 description: "Salvando un articolo WordPress mostra «Aggiornamento non riuscito. La risposta non è una risposta JSON valida»? Permalink, API REST, indirizzi e plugin."
 group: "Accesso e pannello"
 order: 20

@@ -1,6 +1,6 @@
 ---
 title: "Si è verificato un errore critico sul tuo sito web"
-seoTitle: "«Si è verificato un errore critico» su WordPress: come risolvere"
+seoTitle: "«Si è verificato un errore critico» WordPress: soluzioni"
 description: "WordPress mostra «Si è verificato un errore critico sul tuo sito web»? Cosa significa, le cause più comuni e come rimettere online il sito passo per passo."
 group: "Sito non raggiungibile"
 order: 1

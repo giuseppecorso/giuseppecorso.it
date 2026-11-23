@@ -1,7 +1,7 @@
 ---
 title: "Spiacente, questo tipo di file non è permesso per motivi di sicurezza"
 seoTitle: "«Tipo di file non permesso per motivi di sicurezza» WordPress"
-description: "WordPress rifiuta un file con «Spiacente, questo tipo di file non è permesso per motivi di sicurezza»? Perché succede (SVG, font, file rinominati) e come fare."
+description: "WordPress rifiuta un file «per motivi di sicurezza»? Perché succede con SVG, font e file rinominati, e come caricarli in modo sicuro."
 group: "Caricamenti e risorse"
 order: 12
 summary: "WordPress accetta solo alcuni tipi di file. SVG, font e file con estensione non corrispondente al contenuto vengono rifiutati."

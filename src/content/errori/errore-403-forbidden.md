@@ -1,7 +1,7 @@
 ---
 title: "Errore 403 Forbidden su WordPress"
 seoTitle: "Errore 403 Forbidden su WordPress: cause e soluzioni"
-description: "Il sito WordPress o il pannello rispondono «403 Forbidden» o «Accesso negato»? Permessi dei file, .htaccess, plugin di sicurezza e firewall: come risolvere."
+description: "Il sito WordPress o il pannello rispondono «403 Forbidden»? Permessi dei file, .htaccess, plugin di sicurezza e firewall: come risolvere."
 group: "Sito non raggiungibile"
 order: 9
 summary: "Il server rifiuta l'accesso alla pagina. Le cause tipiche sono permessi dei file errati, il file .htaccess o un plugin di sicurezza."

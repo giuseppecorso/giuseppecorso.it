@@ -1,7 +1,7 @@
 ---
 title: "Fatal error: Allowed memory size exhausted"
-seoTitle: "«Allowed memory size exhausted» WordPress: aumentare la memoria"
-description: "WordPress segnala «Allowed memory size of … bytes exhausted»? Cosa significa e come aumentare la memoria PHP con WP_MEMORY_LIMIT o dal pannello dell'hosting."
+seoTitle: "«Allowed memory size exhausted» su WordPress: soluzioni"
+description: "WordPress segnala «Allowed memory size exhausted»? Cosa significa e come aumentare la memoria PHP con WP_MEMORY_LIMIT o dal pannello dell'hosting."
 group: "Caricamenti e risorse"
 order: 5
 summary: "Uno script ha superato la memoria PHP disponibile. Si risolve aumentando il limite, ma conviene capire quale plugin la consuma."
