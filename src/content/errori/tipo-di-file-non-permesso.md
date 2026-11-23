@@ -1,6 +1,6 @@
 ---
 title: "Spiacente, questo tipo di file non è permesso per motivi di sicurezza"
-seoTitle: "«Tipo di file non permesso per motivi di sicurezza» WordPress"
+seoTitle: "«Tipo di file non permesso» su WordPress: come risolvere"
 description: "WordPress rifiuta un file «per motivi di sicurezza»? Perché succede con SVG, font e file rinominati, e come caricarli in modo sicuro."
 group: "Caricamenti e risorse"
 order: 12

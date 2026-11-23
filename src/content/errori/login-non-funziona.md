@@ -1,7 +1,7 @@
 ---
 title: "Non riesco ad accedere a WordPress: il login si ricarica"
-seoTitle: "Login WordPress che si ricarica o non funziona: come risolvere"
-description: "Inserisci le credenziali ma WordPress ripresenta il login, o non ricordi la password? Cookie, indirizzi del sito, plugin e reimpostazione della password."
+seoTitle: "Login WordPress che si ricarica o non funziona: soluzioni"
+description: "WordPress ti riporta sempre al login o non ricordi la password? Cookie, indirizzi del sito, plugin e reimpostazione della password."
 group: "Accesso e pannello"
 order: 18
 summary: "Dopo aver inserito le credenziali torni alla pagina di accesso, oppure la password non viene accettata. Cookie, indirizzi del sito o un plugin."

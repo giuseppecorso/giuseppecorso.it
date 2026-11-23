@@ -1,7 +1,7 @@
 ---
 title: "La pagina non funziona: troppi reindirizzamenti"
 seoTitle: "WordPress «troppi reindirizzamenti» (ERR_TOO_MANY_REDIRECTS)"
-description: "Il sito WordPress va in errore ERR_TOO_MANY_REDIRECTS, «troppi reindirizzamenti»? Indirizzi del sito, HTTPS, Cloudflare e plugin: come risolvere."
+description: "WordPress in errore ERR_TOO_MANY_REDIRECTS, «troppi reindirizzamenti»? Indirizzi del sito, HTTPS, Cloudflare e plugin da controllare."
 group: "Sito non raggiungibile"
 order: 10
 summary: "Il sito rimanda il browser da un indirizzo all'altro in un ciclo infinito. Di solito dipende da HTTPS o dagli indirizzi del sito."

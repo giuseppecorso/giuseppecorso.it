@@ -1,7 +1,7 @@
 ---
 title: "Si è verificato un errore critico sul tuo sito web"
 seoTitle: "«Si è verificato un errore critico» WordPress: soluzioni"
-description: "WordPress mostra «Si è verificato un errore critico sul tuo sito web»? Cosa significa, le cause più comuni e come rimettere online il sito passo per passo."
+description: "«Si è verificato un errore critico sul tuo sito web»? Le cause più comuni e come rimettere online il sito WordPress passo per passo."
 group: "Sito non raggiungibile"
 order: 1
 summary: "Un errore fatale di PHP blocca il caricamento delle pagine. Quasi sempre la causa è un plugin, il tema o una versione di PHP incompatibile."

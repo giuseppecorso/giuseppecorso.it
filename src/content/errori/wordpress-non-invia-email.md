@@ -1,7 +1,7 @@
 ---
 title: "WordPress non invia le email"
 seoTitle: "WordPress non invia le email: cause e soluzioni"
-description: "Le email di WordPress non arrivano: moduli di contatto, ordini WooCommerce, recupero password? Perché succede e come risolvere con SMTP, SPF e DKIM."
+description: "Moduli, ordini e recupero password non arrivano? Perché WordPress non invia le email e come risolvere con SMTP, SPF e DKIM."
 group: "Accesso e pannello"
 order: 19
 summary: "Moduli di contatto, ordini e recupero password non arrivano, o finiscono nello spam. La soluzione stabile è inviare tramite SMTP."

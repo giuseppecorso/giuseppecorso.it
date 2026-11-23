@@ -1,7 +1,7 @@
 ---
 title: "Errore 500 Internal Server Error su WordPress"
-seoTitle: "Errore 500 Internal Server Error su WordPress: come risolvere"
-description: "Il sito WordPress risponde con «500 Internal Server Error»? Le cause più comuni, dal file .htaccess ai plugin, e come risolvere passo per passo."
+seoTitle: "Errore 500 Internal Server Error WordPress: come risolvere"
+description: "WordPress risponde «500 Internal Server Error»? Le cause più comuni, dal file .htaccess ai plugin, e come risolvere passo per passo."
 group: "Sito non raggiungibile"
 order: 3
 summary: "Il server non riesce a completare la richiesta. Le cause più comuni sono un file .htaccess danneggiato, un plugin o la memoria PHP."

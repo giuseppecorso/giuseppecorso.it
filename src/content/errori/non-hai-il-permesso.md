@@ -1,7 +1,7 @@
 ---
 title: "Non hai il permesso di accedere a questa pagina"
 seoTitle: "«Non hai il permesso di accedere a questa pagina» WordPress"
-description: "Anche da amministratore WordPress risponde «Non hai il permesso di accedere a questa pagina»? Ruoli, prefisso delle tabelle e plugin: come risolvere."
+description: "Anche da amministratore vedi «Non hai il permesso di accedere a questa pagina»? Ruoli, prefisso delle tabelle e plugin da controllare."
 group: "Accesso e pannello"
 order: 17
 summary: "L'utente non ha i permessi per quella sezione del pannello. Se succede a un amministratore, spesso c'entra il prefisso delle tabelle o un plugin."

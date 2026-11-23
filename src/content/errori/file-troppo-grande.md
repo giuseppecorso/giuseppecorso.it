@@ -1,7 +1,7 @@
 ---
 title: "Il file caricato supera la direttiva upload_max_filesize in php.ini"
-seoTitle: "upload_max_filesize WordPress: aumentare la dimensione massima"
-description: "WordPress rifiuta il file perché «supera la direttiva upload_max_filesize in php.ini» o risponde 413? Come aumentare la dimensione massima di caricamento."
+seoTitle: "upload_max_filesize su WordPress: come aumentare il limite"
+description: "Il file «supera la direttiva upload_max_filesize in php.ini» o ricevi un 413? Come aumentare la dimensione massima di caricamento."
 group: "Caricamenti e risorse"
 order: 13
 summary: "Il file supera la dimensione massima di caricamento impostata sul server. Il limite si alza dal pannello dell'hosting."

@@ -1,6 +1,6 @@
 ---
 title: "Dati delle fatture PDF in Excel: tre metodi a confronto"
-seoTitle: "Fatture PDF in Excel: tre metodi a confronto — Giuseppe Corso"
+seoTitle: "Da fatture PDF a Excel: tre metodi — Giuseppe Corso"
 description: "Copia manuale, Power Query o uno strumento automatico: come portare in Excel i dati di fatture, bolle ed estratti conto in PDF."
 category: Automazioni
 cover: "../../assets/blog/cover-fatture-pdf-excel.jpg"

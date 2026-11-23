@@ -1,7 +1,7 @@
 ---
 title: "Errore 404 su articoli e pagine WordPress"
 seoTitle: "Articoli e pagine WordPress in errore 404: come risolvere"
-description: "La home funziona ma articoli e pagine danno errore 404 «Pagina non trovata»? Come rigenerare i permalink e il file .htaccess di WordPress."
+description: "Home funzionante ma articoli e pagine in errore 404? Come rigenerare i permalink e il file .htaccess di WordPress."
 group: "Sito non raggiungibile"
 order: 8
 summary: "La home si apre, ma articoli e pagine rispondono «Pagina non trovata». Quasi sempre si risolve rigenerando i permalink."

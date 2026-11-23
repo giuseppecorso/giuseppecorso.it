@@ -1,7 +1,7 @@
 ---
 title: "Errore HTTP nel caricamento delle immagini"
-seoTitle: "«Errore HTTP» caricando immagini su WordPress: come risolvere"
-description: "Caricando un'immagine nella libreria media WordPress mostra solo «Errore HTTP»? Dimensioni, memoria, nome del file e librerie grafiche: come risolvere."
+seoTitle: "«Errore HTTP» nel caricamento immagini WordPress: soluzioni"
+description: "Caricando un'immagine WordPress mostra solo «Errore HTTP»? Dimensioni, memoria, nome del file e librerie grafiche: come risolvere."
 group: "Caricamenti e risorse"
 order: 11
 summary: "Il caricamento si interrompe con un generico «Errore HTTP». Di solito l'immagine è troppo pesante per la memoria o i limiti del server."

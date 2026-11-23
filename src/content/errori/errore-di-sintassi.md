@@ -1,7 +1,7 @@
 ---
 title: "Parse error: syntax error, unexpected"
 seoTitle: "«Parse error: syntax error» su WordPress: come risolvere"
-description: "WordPress mostra «Parse error: syntax error, unexpected…» dopo una modifica al codice? Come leggere il messaggio e correggere il file via FTP."
+description: "«Parse error: syntax error, unexpected» dopo una modifica al codice? Come leggere il messaggio e correggere il file via FTP."
 group: "Sito non raggiungibile"
 order: 7
 summary: "Nel codice PHP manca o avanza un carattere, di solito dopo una modifica a functions.php. Il messaggio indica file e riga."

@@ -1,7 +1,7 @@
 ---
 title: "Fatal error: Maximum execution time of 30 seconds exceeded"
 seoTitle: "«Maximum execution time exceeded» WordPress: come risolvere"
-description: "WordPress si ferma con «Maximum execution time of 30 seconds exceeded»? Cosa significa e come aumentare max_execution_time o alleggerire l'operazione."
+description: "«Maximum execution time of 30 seconds exceeded» su WordPress? Come aumentare max_execution_time o alleggerire l'operazione."
 group: "Caricamenti e risorse"
 order: 14
 summary: "Un'operazione ha superato il tempo massimo concesso dal server. Succede con importazioni, aggiornamenti e backup pesanti."

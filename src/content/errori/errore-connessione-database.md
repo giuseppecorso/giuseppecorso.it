@@ -1,7 +1,7 @@
 ---
 title: "Errore nello stabilire una connessione al database"
-seoTitle: "«Errore nello stabilire una connessione al database» WordPress"
-description: "WordPress mostra «Errore nello stabilire una connessione al database»? Come verificare wp-config.php, il server del database e le tabelle danneggiate."
+seoTitle: "Errore connessione al database WordPress: come risolvere"
+description: "«Errore nello stabilire una connessione al database»? Come verificare wp-config.php, il server del database e le tabelle danneggiate."
 group: "Sito non raggiungibile"
 order: 4
 summary: "WordPress non riesce a collegarsi al database: credenziali errate in wp-config.php, server del database fermo o tabelle danneggiate."

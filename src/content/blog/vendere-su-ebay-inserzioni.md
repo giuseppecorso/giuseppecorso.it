@@ -1,7 +1,7 @@
 ---
 title: "Vendere su eBay, tre accorgimenti per inserzioni più efficaci"
 seoTitle: "Vendere su eBay: tre accorgimenti — Giuseppe Corso"
-description: "Descrizioni leggibili da smartphone, foto complete e spedizione chiara: tre accorgimenti per le inserzioni eBay e come gestirle in quantità."
+description: "Tre accorgimenti per inserzioni eBay più efficaci: descrizioni leggibili da smartphone, foto complete e spese di spedizione chiare."
 category: E-commerce
 cover: "../../assets/blog/cover-vendere-su-ebay-inserzioni.jpg"
 date: 2026-11-17

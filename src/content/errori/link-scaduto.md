@@ -1,7 +1,7 @@
 ---
 title: "Il link che hai seguito è scaduto"
-seoTitle: "«Il link che hai seguito è scaduto» WordPress: come risolvere"
-description: "Caricando un tema o un plugin WordPress risponde «Il link che hai seguito è scaduto»? Perché succede e come aumentare i limiti di caricamento."
+seoTitle: "«Il link che hai seguito è scaduto» WordPress: soluzione"
+description: "Caricando un tema o un plugin compare «Il link che hai seguito è scaduto»? Perché succede e come aumentare i limiti di caricamento."
 group: "Caricamenti e risorse"
 order: 15
 summary: "Compare quasi sempre caricando un tema o un plugin: il file supera i limiti di caricamento o di tempo del server."

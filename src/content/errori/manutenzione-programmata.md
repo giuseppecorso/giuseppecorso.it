@@ -1,7 +1,7 @@
 ---
 title: "Momentaneamente non disponibile per manutenzione programmata"
 seoTitle: "WordPress bloccato in manutenzione: come sbloccarlo"
-description: "Dopo un aggiornamento WordPress resta su «Momentaneamente non disponibile per manutenzione programmata. Ricontrolla tra un minuto»? Come sbloccarlo."
+description: "WordPress bloccato su «Momentaneamente non disponibile per manutenzione programmata» dopo un aggiornamento? Come sbloccarlo."
 group: "Sito non raggiungibile"
 order: 6
 summary: "Un aggiornamento si è interrotto e il file .maintenance è rimasto nella cartella del sito. Eliminandolo il sito torna online."

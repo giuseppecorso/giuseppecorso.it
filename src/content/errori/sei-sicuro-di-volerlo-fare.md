@@ -1,7 +1,7 @@
 ---
 title: "Sei sicuro di volerlo fare?"
 seoTitle: "«Sei sicuro di volerlo fare?» su WordPress: cosa significa"
-description: "WordPress blocca un'operazione con «Sei sicuro di volerlo fare?» e un link per riprovare? Cos'è la verifica di sicurezza (nonce) e come risolvere."
+description: "WordPress blocca un'operazione con «Sei sicuro di volerlo fare?»? Cos'è la verifica di sicurezza (nonce) e come risolvere."
 group: "Accesso e pannello"
 order: 16
 summary: "WordPress non riesce a verificare che la richiesta venga davvero da te. Di solito la pagina era aperta da troppo tempo o un plugin la gestisce male."

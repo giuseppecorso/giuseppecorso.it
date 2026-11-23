@@ -1,7 +1,7 @@
 ---
 title: "Schermata bianca su WordPress (pagina vuota)"
 seoTitle: "Schermata bianca WordPress: cause e soluzioni"
-description: "Il sito WordPress mostra una pagina completamente bianca, senza messaggi? Le cause più comuni della schermata bianca e come risolverla passo per passo."
+description: "Il sito WordPress mostra una pagina completamente bianca, senza messaggi? Le cause più comuni e come risolvere passo per passo."
 group: "Sito non raggiungibile"
 order: 2
 summary: "La pagina resta vuota, senza alcun messaggio. È un errore PHP nascosto: di solito un plugin, il tema o la memoria esaurita."
