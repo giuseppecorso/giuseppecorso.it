@@ -6,6 +6,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://giuseppecorso.it',
   trailingSlash: 'always',
+  // the site stylesheet is small: inline it to save a render-blocking request
+  build: { inlineStylesheets: 'always' },
   // the form's "thank you" and "error" pages are not for search engines
   integrations: [
     sitemap({
