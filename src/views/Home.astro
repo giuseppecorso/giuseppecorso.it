@@ -105,16 +105,22 @@ const COPY = {
   },
 }[lang];
 
+// WebSite tells Google the site name to show in results; Person links the site to the profiles
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.name,
-  url: 'https://giuseppecorso.it/',
-  email: `mailto:${SITE.email}`,
-  jobTitle: COPY.jobTitle,
-  knowsAbout: ['Java', 'Spring Boot', 'Python', 'Angular', 'SQL', 'WordPress', 'WooCommerce', 'PrestaShop', 'Excel VBA'],
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Università degli Studi di Palermo' },
-  sameAs: [SITE.github, SITE.linkedin, SITE.fiverr],
+  '@graph': [
+    { '@type': 'WebSite', name: SITE.name, url: 'https://giuseppecorso.it/' },
+    {
+      '@type': 'Person',
+      name: SITE.name,
+      url: 'https://giuseppecorso.it/',
+      email: `mailto:${SITE.email}`,
+      jobTitle: COPY.jobTitle,
+      knowsAbout: ['Java', 'Spring Boot', 'Python', 'Angular', 'SQL', 'WordPress', 'WooCommerce', 'PrestaShop', 'Excel VBA'],
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Università degli Studi di Palermo' },
+      sameAs: [SITE.github, SITE.linkedin, SITE.fiverr],
+    },
+  ],
 };
 ---
 
