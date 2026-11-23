@@ -131,6 +131,10 @@ const jsonLd = {
           <a class="btn btn--primary" href={link('/servizi/')}>{COPY.ctaServices}</a>
           <a class="btn btn--ghost" href={link('/progetti/')}>{COPY.ctaProjects}</a>
         </div>
+        <!-- phones: the same facts as a row of chips (the floating badges are hidden there) -->
+        <ul class="facts">
+          {COPY.badges.map(([big, small]) => <li><strong>{big}</strong> {small}</li>)}
+        </ul>
       </div>
       <div class="hero-visual">
         <Image
@@ -267,12 +271,12 @@ const jsonLd = {
   .badge--1 { top: 8%; left: -12%; }
   .badge--2 { top: 42%; right: -14%; }
   .badge--3 { bottom: 8%; left: -6%; }
-  @media (max-width: 30rem) {
-    .badge { font-size: .72rem; padding: .45rem .65rem; }
-    .badge strong { font-size: 1.1rem; }
-    .badge--1 { left: -4%; }
-    .badge--2 { right: -4%; }
-    .badge--3 { left: 0; }
+  .facts { display: none; }
+  @media (max-width: 47.99rem) {
+    .badges { display: none; }
+    .facts { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
+    .facts li { background: #fff; border: 1px solid #ece5d9; border-radius: 999px; padding: .3rem .8rem; font-size: .85rem; color: var(--muted); box-shadow: 0 4px 12px rgba(35, 38, 43, .06); }
+    .facts strong { color: var(--accent-dark); }
   }
   .focus .price { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; margin: .25rem 0 .75rem; color: var(--accent-dark); }
   .doors { margin-top: 0; }

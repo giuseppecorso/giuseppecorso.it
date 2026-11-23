@@ -134,12 +134,21 @@ section.hero, section.intro {
   .btn-row .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
 }
 
-/* phones: the drawing goes above the text it faces, a little smaller */
+/* phones: the drawing shrinks and sits to the right of the eyebrow and title it faces;
+   the rest of the text runs full width below. The text column is "opened" with display: contents
+   so its children become items of the page-intro grid. */
 @media (max-width: 47.99rem) {
-  .character, .hero-visual { order: -1; }
-  .character { width: min(52vw, 220px) !important; }
-  .hero-visual .character { width: min(48vw, 200px) !important; }
-  .hero { padding-top: 2.5rem; }
+  :is(.hero-inner, .intro-inner, div.intro, .lost) { grid-template-columns: 1fr auto; column-gap: .75rem !important; row-gap: 0 !important; align-items: start; }
+  :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child { display: contents; }
+  :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child > * { grid-column: 1 / -1; }
+  :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child > :first-child { grid-column: 1; grid-row: 1; align-self: end; justify-self: start; }
+  :is(.hero-inner, .intro-inner, div.intro, .lost) > div:first-child > h1 { grid-column: 1; grid-row: 2; }
+  :is(.hero-inner, .intro-inner, div.intro, .lost) > :is(.character, .hero-visual) {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end;
+    width: min(32vw, 140px) !important; margin: 0 !important;
+  }
+  .hero-visual .character { width: 100% !important; }
+  section.hero, section.intro { padding-top: 2rem; }
 }
 
 /* centred section heading with a short intro */
