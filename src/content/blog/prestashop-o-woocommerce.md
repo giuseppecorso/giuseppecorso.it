@@ -3,8 +3,7 @@ title: "PrestaShop o WordPress con WooCommerce? Come scegliere la piattaforma de
 seoTitle: "PrestaShop o WooCommerce? Come scegliere — Giuseppe Corso"
 description: "PrestaShop e WooCommerce a confronto: catalogo, contenuti, costi e manutenzione. Le domande da porsi prima di scegliere la piattaforma del negozio."
 category: E-commerce
-label: "PrestaShop o WooCommerce?"
-cover: "../../assets/blog/prestashop-woocommerce.svg"
+cover: "../../assets/blog/cover-prestashop-o-woocommerce.jpg"
 date: 2026-11-17
 ---
 

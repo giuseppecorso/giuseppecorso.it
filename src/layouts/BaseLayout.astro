@@ -14,14 +14,16 @@ interface Props {
   noindex?: boolean;
   /** closing call-to-action band above the footer (off on contact/legal pages) */
   cta?: boolean;
+  /** page-specific social preview image (default: /og.jpg, 1200x630) */
+  og?: { url: string; width: number; height: number };
 }
 
-const { title, description, jsonLd, noindex = false, cta = true } = Astro.props;
+const { title, description, jsonLd, noindex = false, cta = true, og } = Astro.props;
 const path = Astro.url.pathname;
 const lang = langOf(path);
 const t = UI[lang];
 const canonical = new URL(path, Astro.site);
-const ogImageUrl = new URL('/og.jpg', Astro.site);
+const ogImage = og ?? { url: new URL('/og.jpg', Astro.site).href, width: 1200, height: 630 };
 
 // the same page in the other language (hreflang), and where the language switch leads
 const alternate = alternateOf(path);
@@ -63,9 +65,9 @@ const current = (itHref: string) => {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content={ogImage.url} />
+    <meta property="og:image:width" content={String(ogImage.width)} />
+    <meta property="og:image:height" content={String(ogImage.height)} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Umami: self-hosted, cookieless analytics -->

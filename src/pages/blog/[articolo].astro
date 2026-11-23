@@ -1,6 +1,7 @@
 ---
 // One page per file in src/content/blog/.
 import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../site';
 
@@ -27,6 +28,10 @@ const SERVICE = {
 const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
+// social preview (Open Graph) from the article illustration
+const ogImg = await getImage({ src: p.data.cover, width: 1200, format: 'jpg' });
+const og = { url: new URL(ogImg.src, Astro.site).href, width: Number(ogImg.attributes.width), height: Number(ogImg.attributes.height) };
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -35,13 +40,14 @@ const jsonLd = {
   datePublished: iso(p.data.date),
   dateModified: iso(p.data.updated ?? p.data.date),
   inLanguage: 'it',
+  image: og.url,
   articleSection: p.data.category,
   mainEntityOfPage: new URL(`/blog/${p.id}/`, Astro.site).href,
   author: { '@type': 'Person', name: SITE.name, url: 'https://giuseppecorso.it/' },
 };
 ---
 
-<BaseLayout title={p.data.seoTitle} description={p.data.description} jsonLd={jsonLd}>
+<BaseLayout title={p.data.seoTitle} description={p.data.description} jsonLd={jsonLd} og={og}>
   <article class="section">
     <div class="container post">
       <p class="eyebrow"><a href="/blog/">Blog</a></p>
@@ -50,6 +56,15 @@ const jsonLd = {
         <a class="cat" href={`/blog/?categoria=${encodeURIComponent(p.data.category)}`}>{p.data.category}</a> {SITE.name} · <time datetime={iso(p.data.date)}>{fmt.format(p.data.date)}</time>
         {p.data.updated && <> · aggiornato il <time datetime={iso(p.data.updated)}>{fmt.format(p.data.updated)}</time></>}
       </p>
+      <Image
+        src={p.data.cover}
+        alt=""
+        widths={[720, 1344]}
+        sizes="(min-width: 48rem) 704px, 92vw"
+        loading="eager"
+        fetchpriority="high"
+        class="cover"
+      />
       <div class="body">
         <Content />
       </div>
@@ -88,6 +103,7 @@ const jsonLd = {
   .body :global(th) { background: var(--paper-deep); }
   .body :global(code) { background: var(--paper-deep); padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
   .back { margin-top: 2.5rem; }
+  .cover { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #ece5d9; margin: 0 0 2rem; }
   a.cat { text-decoration: none; }
   .cat { display: inline-block; margin-right: .5rem; padding: .1rem .6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; font-size: .8rem; }
   .h3 { font-size: 1.3rem; line-height: 1.3; }

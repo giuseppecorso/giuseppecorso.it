@@ -3,7 +3,6 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import BlogCover from '../../components/BlogCover.astro';
 import character from '../../assets/personaggio/personaggio-scrittura.jpg';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -52,7 +51,14 @@ const count = (c: string) => posts.filter((p) => p.data.category === c).length;
       <div class="posts" data-posts data-page={PAGE}>
         {posts.map((p, i) => (
           <article class:list={['card card--link post-card', { featured: i === 0 }]} data-cat={p.data.category}>
-            <BlogCover category={p.data.category} label={p.data.label} class="thumb" />
+            <Image
+              src={p.data.cover}
+              alt=""
+              widths={[480, 960]}
+              sizes={i === 0 ? '(min-width: 64rem) 420px, (min-width: 48rem) 50vw, 92vw' : '(min-width: 48rem) 380px, 92vw'}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              class="thumb"
+            />
             <div class="post-body">
               <p class="date"><span class="cat">{p.data.category}</span> <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time></p>
               <h2 class="h3"><a class="stretch" href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
@@ -101,12 +107,12 @@ const count = (c: string) => posts.filter((p) => p.data.category === c).length;
   }
   .post-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; background: #fff; border: 1px solid #d3c9b8; border-radius: 12px; box-shadow: 0 2px 10px rgba(35, 38, 43, .07); }
   .post-card[hidden] { display: none; }
-  .post-card :global(.thumb) { width: 100%; }
+  .post-card :global(.thumb) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid #ece5d9; }
   .post-body { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
   .post-body .go { margin-top: auto; }
   @media (min-width: 48rem) {
     .featured { grid-column: 1 / -1; flex-direction: row; }
-    .featured :global(.thumb) { width: 50%; aspect-ratio: auto; min-height: 16rem; }
+    .featured :global(.thumb) { width: 50%; aspect-ratio: auto; min-height: 16rem; border-bottom: 0; border-right: 1px solid #ece5d9; }
     .featured .post-body { justify-content: center; padding: 2rem 2.25rem; }
     .featured .h3 { font-size: 1.6rem; }
   }
