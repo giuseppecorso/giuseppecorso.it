@@ -4,7 +4,8 @@ order: 3
 summary: Strumento in Excel/VBA, in uso quotidiano in un team, che automatizza la gestione delle comunicazioni di malattia, ferie e permessi.
 problem: Ogni comunicazione di malattia richiedeva passaggi manuali tra posta, portale INPS, gestionale e risposte ai lavoratori. Vincoli — niente da installare, solo strumenti Microsoft, dati sanitari che non escono dall'azienda.
 tech: [Excel, VBA, Outlook, Word, Python (prototipo)]
-links: []
+links:
+  - { label: Codice del prototipo Python, url: 'https://github.com/giuseppecorso/assenze-desk' }
 note: Progetto AI-assisted. Requisiti, regole, collaudi e decisioni sono miei.
 ---
 
