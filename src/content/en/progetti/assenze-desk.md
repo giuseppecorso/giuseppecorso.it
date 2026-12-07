@@ -4,8 +4,7 @@ order: 3
 summary: An Excel/VBA tool, used daily by a team, that automates the handling of sick-leave, holiday and time-off notices.
 problem: Every sick-leave notice required manual steps across email, the Italian social security (INPS) portal, the HR system and replies to employees. Constraints — nothing to install, Microsoft tools only, health data that never leaves the company.
 tech: [Excel, VBA, Outlook, Word, Python (prototype)]
-links:
-  - { label: Python prototype code, url: 'https://github.com/giuseppecorso/assenze-desk' }
+links: []
 note: AI-assisted project. Requirements, rules, testing and decisions are mine.
 ---
 
